@@ -382,14 +382,115 @@
         .rb-mid { background: #fef3c7; color: #92400e; }
         .rb-ctrl { background: #e0e7ff; color: #3730a3; }
 
+        /* 梅大案例紧凑动态演练模块 */
+        .sim-box {
+            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
+            padding: 11px 13px; margin-bottom: 10px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        }
+        .sim-head {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 8px; gap: 8px; flex-wrap: wrap;
+        }
+        .sim-title { font-size: 13.5px; font-weight: 800; color: var(--primary-dark); }
+        .sim-ctrls { display: flex; align-items: center; gap: 7px; }
+        .sim-clock {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #0f172a; color: #ffffff; padding: 3px 9px; border-radius: 5px;
+            font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700;
+        }
+        .sim-clock .st { color: #fde68a; font-weight: 800; }
+        .sim-clock .sg {
+            font-size: 10.5px; background: rgba(245, 158, 11, 0.24); color: #fcd34d;
+            padding: 1px 5px; border-radius: 3px;
+        }
+        .sim-play-btn {
+            border: 1px solid var(--primary); background: var(--primary); color: #ffffff;
+            font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 5px;
+            cursor: pointer; transition: all 0.15s ease;
+        }
+        .sim-play-btn:hover { background: var(--primary-dark); }
+        .sim-play-btn.playing { background: #d97706; border-color: #d97706; }
+        .sim-rail {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 9px;
+        }
+        .sim-step {
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 5px;
+            padding: 4px 8px; cursor: pointer; font-size: 11px;
+            display: flex; align-items: center; justify-content: space-between;
+            position: relative; overflow: hidden; transition: all 0.2s ease;
+        }
+        .sim-step:hover { border-color: #93c5fd; }
+        .sim-step.done { background: #f8fbff; border-color: #bfdbfe; }
+        .sim-step.active {
+            background: var(--primary-light); border-color: var(--primary);
+            box-shadow: 0 1px 6px rgba(15, 76, 129, 0.12);
+        }
+        .sim-step.active::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: #d97706;
+        }
+        .sim-step b { color: var(--primary-dark); }
+        .sim-step .stag {
+            font-size: 9.5px; font-weight: 700; color: #b45309;
+            background: #fef3c7; padding: 0 4px; border-radius: 3px;
+        }
+        .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .sim-pane {
+            border-radius: 7px; border: 1px solid var(--border); overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        .sim-pane.old { border-color: #fecaca; border-top: 3px solid #dc2626; background: #fffafa; }
+        .sim-pane.new { border-color: #bfdbfe; border-top: 3px solid var(--primary); background: #f8fbff; }
+        .sim-pane-head {
+            padding: 6px 10px; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 800;
+        }
+        .sim-pane.old .sim-pane-head { color: #991b1b; }
+        .sim-pane.new .sim-pane-head { color: var(--primary-dark); }
+        .sim-kpi { font-size: 13px; font-weight: 800; transition: all 0.25s ease; }
+        .sim-kpi.pend { opacity: 0.65; font-size: 11.5px; }
+        .sim-bp {
+            display: grid; grid-template-columns: 1fr 164px; height: 106px; background: #ffffff;
+        }
+        .sim-svg { width: 100%; height: 100%; display: block; border-right: 1px solid #e2e8f0; }
+        .sim-tel {
+            padding: 6px 8px; background: #f8fafc;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .sim-tel-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: var(--text-dark); }
+        .sim-map {
+            border-radius: 4px; padding: 4px 6px; font-size: 10.2px; line-height: 1.3; font-weight: 700;
+            border: 1px solid #cbd5e1; transition: all 0.28s ease;
+        }
+        .sim-map.green { background: #f0fdf4; border-color: #86efac; color: #166534; }
+        .sim-map.blue { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+        .sim-map.red { background: #dc2626; border-color: #991b1b; color: #ffffff; animation: simGlow 0.9s infinite alternate; }
+        @keyframes simGlow {
+            from { box-shadow: 0 0 0 0 rgba(220,38,38,0.28); }
+            to { box-shadow: 0 0 8px 1px rgba(220,38,38,0.45); }
+        }
+        .sim-bar-bg { height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 2px; }
+        .sim-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #059669); transition: width 0.6s ease; }
+        .sim-fiber { stroke-dasharray: 6 3; animation: simFlow 0.6s linear infinite; }
+        @keyframes simFlow { to { stroke-dashoffset: -18; } }
+        .sim-caption {
+            padding: 5px 10px; font-size: 11px; line-height: 1.38; color: var(--text-main);
+            border-top: 1px solid #f1f5f9; background: rgba(255,255,255,0.7);
+        }
+        #meidaTbl tbody tr { cursor: pointer; transition: background 0.25s ease; }
+        #meidaTbl tbody tr.sim-active td { background: #fffbeb !important; box-shadow: inset 0 1px 0 #fcd34d, inset 0 -1px 0 #fcd34d; }
+        #meidaTbl tbody tr.sim-active td:first-child { border-left: 3px solid #d97706; }
+
         @media (max-width: 820px) {
-            .grid-3, .gap-grid, .grid-2, .grid-4, .thesis-grid, .mode-strip { grid-template-columns: 1fr; }
+            .grid-3, .gap-grid, .grid-2, .grid-4, .thesis-grid, .mode-strip, .sim-grid { grid-template-columns: 1fr; }
+            .sim-rail { grid-template-columns: repeat(2, 1fr); }
             .content { padding: 16px; }
             .hero { padding: 18px 16px; }
         }
         @media print {
             body { background: #fff; padding: 0; }
             .page { box-shadow: none; border-radius: 0; }
+            .sim-play-btn { display: none !important; }
             .hero, .sec-num, .status, .tag, .risk-badge, .col-old, .col-new {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
@@ -492,7 +593,107 @@
             <span class="loop-node loop-end">⑥ 微网收益反哺【一筋】扩点与运维 ↺ 回到①</span>
         </div>
 
-        <table class="tbl">
+        <!-- 梅大案例紧凑动态演练台（联动下方对比表） -->
+        <div class="sim-box" id="meidaSimBox">
+            <div class="sim-head">
+                <span class="sim-title">动态演练：梅大路基灾变复盘 vs【一筋一机】事前 30 分钟清路面（点击时刻或行表联动）</span>
+                <div class="sim-ctrls">
+                    <div class="sim-clock">
+                        <span class="st" id="simClock">前日 17:30</span>
+                        <span class="sg" id="simGap">日常巡查</span>
+                    </div>
+                    <button class="sim-play-btn" id="simPlayBtn" type="button">▶ 自动推演对比</button>
+                </div>
+            </div>
+            <div class="sim-rail" id="simRail">
+                <div class="sim-step active" data-s="0"><b>① 前日 17:30</b><span class="stag">底座锚定</span></div>
+                <div class="sim-step" data-s="1"><b>② 01:25:00</b><span class="stag">前35分·28με</span></div>
+                <div class="sim-step" data-s="2"><b>③ 01:25:10</b><span class="stag">10秒事前阻断</span></div>
+                <div class="sim-step" data-s="3"><b>④ 01:40:00</b><span class="stag">前20分·避险</span></div>
+                <div class="sim-step" data-s="4"><b>⑤ 02:00:00</b><span class="stag">结局对照</span></div>
+            </div>
+            <div class="sim-grid">
+                <div class="sim-pane old">
+                    <div class="sim-pane-head">
+                        <span>传统模式 · 重“事后上报”缺“事前判断”</span>
+                        <span class="sim-kpi pend" id="simLKpi" style="color:#dc2626;">隐患潜伏中…</span>
+                    </div>
+                    <div class="sim-bp">
+                        <svg class="sim-svg" viewBox="0 0 360 104" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="33" width="360" height="7" fill="#64748b"/>
+                            <path d="M0,40 L360,40 L360,104 L0,104 Z" fill="#f8fafc"/>
+                            <rect x="218" y="74" width="26" height="16" rx="2.5" fill="#e2e8f0" stroke="#64748b"/>
+                            <text x="231" y="85" text-anchor="middle" fill="#475569" font-size="8" font-weight="700">暗涵</text>
+                            <path id="simLSeep" d="M231,40 Q238,57 231,74" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 2" opacity="0.3"/>
+                            <path id="simLCrack" d="M192,40 C206,66 228,80 272,100" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="100" stroke-dashoffset="100" style="transition: stroke-dashoffset 0.7s ease;"/>
+                            <text x="10" y="15" fill="#64748b" font-size="9" font-weight="700" id="simLScene">路基剖面 · 地下无监测黑箱</text>
+                            <g id="simLCollapse" opacity="0" style="transition: opacity 0.3s;">
+                                <path d="M192,33 L276,33 L264,96 L204,96 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+                                <text x="234" y="64" text-anchor="middle" fill="#991b1b" font-size="10" font-weight="800">17.9m 坍塌</text>
+                                <rect x="224" y="72" width="18" height="8" rx="1.5" fill="#dc2626" transform="rotate(26 233 76)"/>
+                            </g>
+                            <g id="simLCar" transform="translate(26, 19)" style="transition: transform 0.75s ease, opacity 0.25s;">
+                                <rect x="0" y="0" width="26" height="11" rx="2" fill="#f59e0b" stroke="#b45309"/>
+                                <text x="13" y="-3" text-anchor="middle" fill="#b91c1c" font-size="8" font-weight="800" id="simLCarLbl">80km/h</text>
+                            </g>
+                        </svg>
+                        <div class="sim-tel">
+                            <div class="sim-tel-top"><span>图商 &amp; 报送</span><span style="color:#dc2626;" id="simLStatus">未触发</span></div>
+                            <div class="sim-map green" id="simLMap">高德/百度：绿线畅通<br><span style="font-size:9px;opacity:0.85;">事前零预警信号</span></div>
+                            <div style="font-size:9.5px; color:var(--text-muted);" id="simLFoot">交通部阻断报送：未触发</div>
+                        </div>
+                    </div>
+                    <div class="sim-caption" id="simLCap"><strong>① 前日 17:30：</strong>巡查手写“积水”按小修留存，15+ 年年报仅作年度上报未联动。</div>
+                </div>
+
+                <div class="sim-pane new">
+                    <div class="sim-pane-head">
+                        <span>【一筋一机】模式 · 补齐“事前”可信判断</span>
+                        <span class="sim-kpi pend" id="simRKpi" style="color:#0f766e;">底座锚定盯防</span>
+                    </div>
+                    <div class="sim-bp">
+                        <svg class="sim-svg" viewBox="0 0 360 104" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="3" width="90" height="17" rx="3" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+                            <text x="51" y="14.5" text-anchor="middle" fill="#0f766e" font-size="8" font-weight="800" id="simRHub">大槐服务区微网</text>
+                            <path id="simRDivert" d="M108,25 Q86,25 70,25" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.25"/>
+                            <rect x="0" y="33" width="360" height="7" fill="#475569"/>
+                            <path d="M0,40 L360,40 L360,104 L0,104 Z" fill="#f8fafc"/>
+                            <rect x="232" y="74" width="26" height="16" rx="2.5" fill="#e2e8f0" stroke="#64748b"/>
+                            <text x="245" y="85" text-anchor="middle" fill="#475569" font-size="8" font-weight="700">暗涵</text>
+                            <path id="simRFiber" d="M0,60 L198,60 C216,60 226,67 270,67 L360,67" fill="none" stroke="#0284c7" stroke-width="2.2" class="sim-fiber"/>
+                            <circle id="simRNode" cx="245" cy="67" r="4" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+                            <text x="10" y="54" fill="#0f4c81" font-size="8.5" font-weight="800">【一筋】传感网（锚定年报标准桩号）</text>
+                            <g id="simRCollapse" opacity="0" style="transition: opacity 0.3s;">
+                                <path d="M206,33 L286,33 L274,96 L218,96 Z" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+                                <text x="246" y="64" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="800">塌方(已清场)</text>
+                            </g>
+                            <g id="simRGate" opacity="0" transform="translate(178, 18)" style="transition: opacity 0.3s;">
+                                <rect x="0" y="2" width="4" height="14" fill="#dc2626"/>
+                                <circle cx="2" cy="2" r="3.5" fill="#dc2626"/>
+                                <text x="8" y="9" fill="#dc2626" font-size="8" font-weight="800">封控截流</text>
+                            </g>
+                            <g id="simRCar" transform="translate(140, 19)" style="transition: transform 0.75s ease-in-out;">
+                                <rect x="0" y="0" width="26" height="11" rx="2" fill="#059669" stroke="#065f46"/>
+                                <text x="13" y="-3" text-anchor="middle" fill="#065f46" font-size="8" font-weight="800" id="simRCarLbl">正常护航</text>
+                            </g>
+                            <polyline id="simRWave" points="10,96 48,96 86,95 124,96 162,95 200,96 245,95 295,96 345,95" fill="none" stroke="#0284c7" stroke-width="1.6" style="transition: all 0.4s ease;"/>
+                            <text x="10" y="88" fill="#64748b" font-size="8" font-weight="700" id="simRWaveLbl">应变波形：6 με 定向加密采样</text>
+                        </svg>
+                        <div class="sim-tel">
+                            <div class="sim-tel-top"><span>【一机】通道</span><span id="simRPill" style="background:#d1fae5;color:#065f46;padding:0 5px;border-radius:3px;">6 με ↑</span></div>
+                            <div class="sim-map blue" id="simRMap">年报桩号已对齐<br><span style="font-size:9px;opacity:0.9;">高填方+暗涵定向加密</span></div>
+                            <div>
+                                <div style="display:flex; justify-content:space-between; font-size:9px; font-weight:700; color:var(--primary-dark);"><span>白名单推图商</span><span id="simRPushLbl">已开启加密</span></div>
+                                <div class="sim-bar-bg"><div class="sim-bar-fill" id="simRBar" style="width:15%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sim-caption" id="simRCap"><strong>① 前日 17:30：</strong>工单接入【一机】对齐年报语义库与档案，定向加密高危桩号【一筋】频次。</div>
+                </div>
+            </div>
+        </div>
+
+        <table class="tbl" id="meidaTbl">
             <thead>
                 <tr>
                     <th style="width: 13%;">时间节点</th>
@@ -894,5 +1095,152 @@
         </table>
     </div>
 </div>
+<script>
+(function(){
+    const box = document.getElementById('meidaSimBox');
+    if (!box) return;
+    const tblRows = document.querySelectorAll('#meidaTbl tbody tr');
+    const frames = [
+        {
+            clock: '前日 17:30', gap: '日常巡查',
+            lKpi: '隐患潜伏中…', lPend: true, lSeep: 0.3, lCrack: 100, lCol: 0, lCarX: 'translate(26, 19)', lCarOp: 1, lCarLbl: '80km/h',
+            lScene: '路基剖面 · 地下无监测黑箱', lStatus: '未触发', lMapCls: 'green', lMap: '高德/百度：绿线畅通<br><span style="font-size:9px;opacity:0.85;">事前零预警信号</span>', lFoot: '交通部阻断报送：未触发',
+            lCap: '<strong>① 前日 17:30：</strong>巡查手写“局部积水”按小修留存，15+ 年年报仅作年度上报未联动。',
+            rKpi: '底座锚定盯防', rPend: true, rFCol: '#0284c7', rDiv: 0.25, rGate: 0, rCol: 0,
+            rCarX: 'translate(140, 19)', rCarLbl: '正常护航', rHub: '大槐服务区微网',
+            rWave: '10,96 48,96 86,95 124,96 162,95 200,96 245,95 295,96 345,95', rWCol: '#0284c7', rWLbl: '应变波形：6 με 定向加密采样',
+            rPill: '6 με ↑', rPillStyle: 'background:#d1fae5;color:#065f46;', rMapCls: 'blue', rMap: '年报桩号已对齐<br><span style="font-size:9px;opacity:0.9;">高填方+暗涵定向加密</span>', rBar: '15%', rPush: '已开启加密',
+            rCap: '<strong>① 前日 17:30：</strong>工单接入【一机】对齐年报语义库与定检档案，定向加密高危点【一筋】。'
+        },
+        {
+            clock: '01:25:00', gap: '事发前 35 分',
+            lKpi: '内部黑箱恶化', lPend: true, lSeep: 0.85, lCrack: 42, lCol: 0, lCarX: 'translate(92, 19)', lCarOp: 1, lCarLbl: '80km/h',
+            lScene: '暴雨潜蚀暗涵 · 地下剪切滑移扩展', lStatus: '缺物证', lMapCls: 'green', lMap: '高德/百度：仍显示绿灯<br><span style="font-size:9px;opacity:0.85;">地表无异状，不敢发预警</span>', lFoot: '部门与委办台账未联动',
+            lCap: '<strong>② 事发前 35 分：</strong>暴雨潜蚀暗涵无物证，规划/工程/养护/运营与委办局事前不敢发预警。',
+            rKpi: '提前 35 分定性 ✓', rPend: false, rFCol: '#dc2626', rDiv: 0.55, rGate: 0, rCol: 0,
+            rCarX: 'translate(122, 19)', rCarLbl: '准备减速', rHub: '微网：准备应急功率池',
+            rWave: '10,96 48,96 86,95 124,96 162,94 200,93 232,76 260,74 345,75', rWCol: '#dc2626', rWLbl: '⚠ 28 με 突变！AI 因果定性失稳',
+            rPill: '28 με !', rPillStyle: 'background:#fee2e2;color:#b91c1c;', rMapCls: 'blue', rMap: 'AI 因果定性完成<br><span style="font-size:9px;opacity:0.9;">生成带物证可免责指令</span>', rBar: '55%', rPush: '接入白名单中',
+            rCap: '<strong>② 事发前 35 分：</strong>【一筋】测得 28 με 突变，【一机】生成式 AI 因果长链精准定性并输出物证。'
+        },
+        {
+            clock: '01:25:10', gap: '10 秒事前阻断',
+            lKpi: '防线失守中…', lPend: true, lSeep: 0.95, lCrack: 14, lCol: 0, lCarX: 'translate(152, 19)', lCarOp: 1, lCarLbl: '高速驶近',
+            lScene: '临近贯通 · 车流仍在雨夜高速涌入', lStatus: '无信号', lMapCls: 'green', lMap: '高德/百度：绿线误导<br><span style="font-size:9px;opacity:0.85;">未发生阻断，通道不发</span>', lFoot: '交通部阻断报送：未触发',
+            lCap: '<strong>③ 事发前 34 分：</strong>交通部阻断报送偏事后，内部无指令推送，地图保持全绿正常行驶。',
+            rKpi: '10 秒全网切红 ✓', rPend: false, rFCol: '#dc2626', rDiv: 1, rGate: 1, rCol: 0,
+            rCarX: 'translate(88, 19)', rCarLbl: '减速改道', rHub: '微网：暂停外售保供',
+            rWave: '10,96 48,96 86,95 124,96 162,94 200,92 232,73 260,71 345,71', rWCol: '#dc2626', rWLbl: '物证锁存：10 秒白名单直推图商+交管',
+            rPill: '28 με !', rPillStyle: 'background:#fee2e2;color:#b91c1c;', rMapCls: 'red', rMap: '⚠ 图商 AI 导航标红警示<br><span style="font-size:9px;">语音强提醒：前方封控分流</span>', rBar: '100%', rPush: '✓ 10 秒直达',
+            rCap: '<strong>③ 事发前 34 分：</strong>经既有白名单通道 10 秒直推图商 AI 导航标红+语音警示，联动情报板与交管。'
+        },
+        {
+            clock: '01:40:00', gap: '事发前 20 分',
+            lKpi: '倒计时最后 20 分', lPend: true, lSeep: 1, lCrack: 2, lCol: 0, lCarX: 'translate(198, 19)', lCarOp: 1, lCarLbl: '冲向高危段',
+            lScene: '临界滑移 · 多车逼近高填方路段', lStatus: '失明', lMapCls: 'green', lMap: '高德/百度：仍显示畅通<br><span style="font-size:9px;opacity:0.85;">缺触达车端的主动截流</span>', lFoot: '距 02:00 塌方仅剩 20 分钟',
+            lCap: '<strong>④ 事发前 20 分：</strong>雨夜视线受阻，无车端警示与服务区导流，车辆继续高速驶入危险区。',
+            rKpi: '路面提前清空 ✓', rPend: false, rFCol: '#d97706', rDiv: 1, rGate: 1, rCol: 0,
+            rCarX: 'translate(36, 19)', rCarLbl: '进站避险 ✓', rHub: '⚡ 应急保供池运行中',
+            rWave: '10,96 48,96 86,95 124,96 162,93 200,90 232,70 260,69 345,69', rWCol: '#d97706', rWLbl: '34 με 持续预警 · 在途重卡已全部截流',
+            rPill: '已清路 ✓', rPillStyle: 'background:#d1fae5;color:#065f46;', rMapCls: 'blue', rMap: '已引导进大槐服务区避险<br><span style="font-size:9px;opacity:0.9;">高危段进入零车辆状态</span>', rBar: '100%', rPush: '✓ 全量分流完成',
+            rCap: '<strong>④ 事发前 20 分：</strong>在途重卡提前减速驶入大槐零碳服务区避险，微网切入应急保供池不断电。'
+        },
+        {
+            clock: '02:00:00', gap: '结局对照',
+            lKpi: '23 车坠落 · 48 遇难', lPend: false, lSeep: 1, lCrack: 0, lCol: 1, lCarX: 'translate(220, 19)', lCarOp: 0, lCarLbl: '',
+            lScene: '02:00 路基垮塌 · 事后报送才启动', lStatus: '事后激活', lMapCls: 'red', lMap: '02:00 后才事后标红<br><span style="font-size:9px;">仅能用于善后与后续绕行</span>', lFoot: '事后报送：悲剧已成难挽回',
+            lCap: '<strong>⑤ 02:00:00：</strong>17.9m 路基坍塌后才启动事后阻断报送与救援——<strong>23 辆车坠落、48 人遇难</strong>。',
+            rKpi: '0 坠落 · 0 伤亡', rPend: false, rFCol: '#059669', rDiv: 1, rGate: 1, rCol: 1,
+            rCarX: 'translate(36, 19)', rCarLbl: '全员安全 ✓', rHub: '微网盈利养灾 ↺',
+            rWave: '10,96 48,96 86,95 124,96 162,93 200,90 232,70 260,69 345,69', rWCol: '#059669', rWLbl: '实证闭环归档：自动更新年报与免责台账',
+            rPill: '0 伤亡 ✓', rPillStyle: 'background:#d1fae5;color:#065f46;', rMapCls: 'blue', rMap: '高危区零误入 · 零伤亡<br><span style="font-size:9px;opacity:0.9;">以电养灾反哺运维 ↺ 回到①</span>', rBar: '100%', rPush: '✓ 事前闭环验证',
+            rCap: '<strong>⑤ 02:00:00：</strong>路基同样坍塌，但前方早已清空——<strong>0 坠落·0 伤亡</strong>，自动更新年报与免责台账 ↺'
+        }
+    ];
+    let simIdx = 0, simTimer = null, simPlaying = false, autoPlayedOnce = false;
+    function renderSim(step) {
+        simIdx = step;
+        const f = frames[step];
+        document.getElementById('simClock').textContent = f.clock;
+        document.getElementById('simGap').textContent = f.gap;
+        document.querySelectorAll('#simRail .sim-step').forEach((el, i) => {
+            el.classList.toggle('active', i === step);
+            el.classList.toggle('done', i < step);
+        });
+        tblRows.forEach((tr, i) => tr.classList.toggle('sim-active', i === step));
+
+        const lk = document.getElementById('simLKpi');
+        lk.textContent = f.lKpi; lk.classList.toggle('pend', f.lPend);
+        document.getElementById('simLSeep').setAttribute('opacity', f.lSeep);
+        document.getElementById('simLCrack').setAttribute('stroke-dashoffset', f.lCrack);
+        document.getElementById('simLCollapse').setAttribute('opacity', f.lCol);
+        document.getElementById('simLCar').setAttribute('transform', f.lCarX);
+        document.getElementById('simLCar').setAttribute('opacity', f.lCarOp);
+        document.getElementById('simLCarLbl').textContent = f.lCarLbl;
+        document.getElementById('simLScene').textContent = f.lScene;
+        document.getElementById('simLStatus').textContent = f.lStatus;
+        const lm = document.getElementById('simLMap');
+        lm.className = `sim-map ${f.lMapCls}`; lm.innerHTML = f.lMap;
+        document.getElementById('simLFoot').textContent = f.lFoot;
+        document.getElementById('simLCap').innerHTML = f.lCap;
+
+        const rk = document.getElementById('simRKpi');
+        rk.textContent = f.rKpi; rk.classList.toggle('pend', f.rPend);
+        document.getElementById('simRFiber').setAttribute('stroke', f.rFCol);
+        document.getElementById('simRNode').setAttribute('fill', f.rFCol);
+        document.getElementById('simRDivert').setAttribute('opacity', f.rDiv);
+        document.getElementById('simRGate').setAttribute('opacity', f.rGate);
+        document.getElementById('simRCollapse').setAttribute('opacity', f.rCol);
+        document.getElementById('simRCar').setAttribute('transform', f.rCarX);
+        document.getElementById('simRCarLbl').textContent = f.rCarLbl;
+        document.getElementById('simRHub').textContent = f.rHub;
+        document.getElementById('simRWave').setAttribute('points', f.rWave);
+        document.getElementById('simRWave').setAttribute('stroke', f.rWCol);
+        document.getElementById('simRWaveLbl').textContent = f.rWLbl;
+        const rp = document.getElementById('simRPill');
+        rp.textContent = f.rPill; rp.setAttribute('style', f.rPillStyle + 'padding:0 5px;border-radius:3px;');
+        const rm = document.getElementById('simRMap');
+        rm.className = `sim-map ${f.rMapCls}`; rm.innerHTML = f.rMap;
+        document.getElementById('simRBar').style.width = f.rBar;
+        document.getElementById('simRPushLbl').textContent = f.rPush;
+        document.getElementById('simRCap').innerHTML = f.rCap;
+    }
+    function stopSim() {
+        if (simTimer) { clearInterval(simTimer); simTimer = null; }
+        simPlaying = false;
+        const b = document.getElementById('simPlayBtn');
+        b.textContent = '▶ 自动推演对比'; b.classList.remove('playing');
+    }
+    function startSim() {
+        stopSim(); simPlaying = true;
+        const b = document.getElementById('simPlayBtn');
+        b.textContent = '⏸ 暂停推演'; b.classList.add('playing');
+        if (simIdx === frames.length - 1) renderSim(0);
+        simTimer = setInterval(() => {
+            if (simIdx < frames.length - 1) renderSim(simIdx + 1);
+            else stopSim();
+        }, 2800);
+    }
+    document.querySelectorAll('#simRail .sim-step').forEach(el => {
+        el.addEventListener('click', () => { stopSim(); renderSim(parseInt(el.dataset.s, 10)); });
+    });
+    tblRows.forEach((tr, i) => {
+        if (i < 5) tr.addEventListener('click', () => { stopSim(); renderSim(i); });
+    });
+    document.getElementById('simPlayBtn').addEventListener('click', () => {
+        if (simPlaying) stopSim(); else startSim();
+    });
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !autoPlayedOnce) {
+                autoPlayedOnce = true; renderSim(0); startSim(); io.disconnect();
+            }
+        }, { threshold: 0.35 });
+        io.observe(box);
+    }
+    window.addEventListener('beforeprint', () => { stopSim(); renderSim(4); });
+    renderSim(4);
+})();
+</script>
 </body>
 </html>
