@@ -3,1167 +3,706 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>梅大高速复盘 vs 【一筋一机】事前 30 分钟清路面 - 动态汇报演示</title>
+    <title>梅大高速灾害复盘 vs【一筋一机】事前 30 分钟清路面 - 汇报动画页</title>
     <style>
         :root {
             --navy: #0a355c;
             --primary: #0f4c81;
-            --sky: #0284c7;
+            --blue-soft: #eff6ff;
+            --blue-line: #bfdbfe;
             --teal: #0f766e;
             --green: #059669;
             --green-soft: #ecfdf5;
             --amber: #d97706;
-            --amber-soft: #fffbeb;
             --red: #dc2626;
             --red-dark: #991b1b;
             --red-soft: #fef2f2;
-            --slate-900: #0f172a;
-            --slate-700: #334155;
-            --slate-500: #64748b;
+            --red-line: #fecaca;
+            --dark: #0f172a;
+            --text: #334155;
+            --muted: #64748b;
             --border: #e2e8f0;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html, body {
-            width: 100%; height: 100%;
-            overflow: hidden;
+            width: 100%; height: 100%; overflow: hidden;
             background: #e2e8f0;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-            color: var(--slate-700);
+            color: var(--text);
         }
 
         .stage-wrap {
-            width: 100vw;
-            height: calc(100vh - 50px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 100vw; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
             padding: 10px;
         }
 
-        .deck {
-            width: 1280px;
-            height: 720px;
+        .slide {
+            width: 1280px; height: 720px;
             background: #ffffff;
             border-radius: 10px;
             border: 1px solid #cbd5e1;
-            box-shadow: 0 20px 52px rgba(15, 23, 42, 0.16);
-            position: relative;
-            transform-origin: center center;
+            box-shadow: 0 20px 48px rgba(15, 23, 42, 0.14);
+            padding: 20px 30px 18px;
             display: flex;
             flex-direction: column;
+            gap: 10px;
+            transform-origin: center center;
             overflow: hidden;
+            position: relative;
         }
 
-        /* 顶部汇报页眉 */
-        .slide-header {
-            height: 62px;
-            padding: 0 24px;
-            border-bottom: 1px solid var(--border);
-            background: linear-gradient(90deg, #ffffff 65%, #f0f7ff 100%);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        /* 1. 紧凑页眉 + 内嵌播放控制 */
+        .slide-head {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f5f9;
             flex-shrink: 0;
         }
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .head-left { display: flex; align-items: center; gap: 10px; }
+        .pill-num {
+            background: var(--navy); color: #ffffff;
+            font-size: 12px; font-weight: 700;
+            padding: 4px 10px; border-radius: 4px;
         }
-        .header-badge {
-            background: var(--navy);
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 4px;
-            letter-spacing: 0.5px;
-        }
-        .header-title {
-            font-size: 19px;
-            font-weight: 800;
-            color: var(--navy);
+        .slide-title {
+            font-size: 20.5px; font-weight: 800; color: var(--dark);
             letter-spacing: -0.2px;
         }
-        .header-sub {
-            font-size: 12px;
-            color: var(--slate-500);
-            margin-left: 6px;
+        .head-controls {
+            display: flex; align-items: center; gap: 8px;
         }
-        .master-clock-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: #0f172a;
-            color: #ffffff;
-            padding: 6px 14px;
-            border-radius: 8px;
+        .clock-chip {
+            display: flex; align-items: center; gap: 7px;
+            background: var(--dark); color: #ffffff;
+            padding: 5px 11px; border-radius: 6px;
             font-variant-numeric: tabular-nums;
         }
-        .clock-label {
-            font-size: 11px;
-            color: #94a3b8;
+        .clock-chip .t-val { font-size: 14px; font-weight: 800; color: #fde68a; }
+        .clock-chip .t-gap {
+            font-size: 11px; font-weight: 700;
+            padding: 1px 6px; border-radius: 4px;
+            background: rgba(245, 158, 11, 0.24); color: #fcd34d;
         }
-        .clock-time {
-            font-size: 18px;
-            font-weight: 800;
-            color: #fde68a;
-            letter-spacing: 0.5px;
+        .btn {
+            border: 1px solid #cbd5e1; background: #ffffff; color: var(--dark);
+            font-size: 12px; font-weight: 700;
+            padding: 5px 11px; border-radius: 6px;
+            cursor: pointer; transition: all 0.18s ease;
         }
-        .clock-delta {
-            font-size: 11.5px;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 4px;
-            background: rgba(245, 158, 11, 0.22);
-            color: #fcd34d;
+        .btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+        .btn.play {
+            background: var(--primary); color: #ffffff; border-color: var(--primary);
+        }
+        .btn.play:hover { background: var(--navy); }
+        .btn.playing { background: var(--amber); border-color: var(--amber); }
+
+        /* 2. 紧凑单行时间轴轨道 */
+        .rail-wrap {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+            position: relative; flex-shrink: 0;
+        }
+        .rail-step {
+            background: #f8fafc; border: 1px solid var(--border);
+            border-radius: 6px; padding: 5px 10px;
+            cursor: pointer; transition: all 0.22s ease;
+            display: flex; align-items: center; justify-content: space-between;
+            position: relative; overflow: hidden;
+        }
+        .rail-step:hover { border-color: #93c5fd; }
+        .rail-step.done { background: #f8fbff; border-color: var(--blue-line); }
+        .rail-step.active {
+            background: var(--blue-soft); border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(15, 76, 129, 0.12);
+        }
+        .rail-step.active::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+            height: 2.5px; background: var(--amber);
+        }
+        .rail-t { font-size: 11.5px; font-weight: 800; color: var(--navy); }
+        .rail-n { font-size: 11.5px; font-weight: 600; color: var(--text); }
+        .rail-tag {
+            font-size: 10px; font-weight: 700; color: var(--amber);
+            background: #fffbeb; padding: 1px 5px; border-radius: 3px;
         }
 
-        /* 5阶段交互时间轴 */
-        .timeline-bar {
-            height: 54px;
-            padding: 6px 24px;
-            background: #f8fafc;
-            border-bottom: 1px solid var(--border);
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-            flex-shrink: 0;
-        }
-        .step-btn {
-            border: 1px solid #cbd5e1;
-            background: #ffffff;
-            border-radius: 7px;
-            padding: 4px 10px;
-            cursor: pointer;
-            text-align: left;
-            transition: all 0.25s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .step-btn:hover { border-color: var(--primary); background: #f8fafc; }
-        .step-btn.active {
-            border-color: var(--navy);
-            background: #eff6ff;
-            box-shadow: 0 2px 8px rgba(10, 53, 92, 0.14);
-        }
-        .step-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            height: 3px;
-            background: var(--amber);
-        }
-        .step-btn.done {
-            border-color: #93c5fd;
-            background: #f8fbff;
-        }
-        .step-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--navy);
-        }
-        .step-tag {
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--amber);
-        }
-        .step-name {
-            font-size: 11.5px;
-            color: var(--slate-700);
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-top: 1px;
-        }
-
-        /* 主对比舞台 */
-        .split-stage {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            padding: 12px 20px;
-            background: #f1f5f9;
+        /* 3. 左右对照主舞台 */
+        .vs-grid {
+            flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
             min-height: 0;
         }
-
-        .panel {
-            background: #ffffff;
-            border-radius: 10px;
-            border: 1.5px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-            position: relative;
+        .vs-card {
+            border-radius: 8px; border: 1px solid var(--border);
+            padding: 12px 14px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            gap: 8px; min-height: 0;
+            transition: border-color 0.3s ease;
         }
-        .panel-left { border-color: #fca5a5; }
-        .panel-right { border-color: #7dd3fc; }
+        .vs-old {
+            background: linear-gradient(180deg, #fffafa 0%, #ffffff 28%);
+            border-color: var(--red-line);
+            border-top: 3px solid var(--red);
+        }
+        .vs-new {
+            background: linear-gradient(180deg, #f5f9ff 0%, #ffffff 28%);
+            border-color: var(--blue-line);
+            border-top: 3px solid var(--primary);
+        }
 
-        .panel-head {
-            height: 40px;
-            padding: 0 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 13.5px;
-            font-weight: 800;
+        /* 顶部 KPI + 实时遥测条 */
+        .card-banner {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-bottom: 8px; border-bottom: 1px solid #f1f5f9;
             flex-shrink: 0;
         }
-        .panel-left .panel-head {
-            background: linear-gradient(90deg, #fef2f2, #ffffff);
-            color: var(--red-dark);
-            border-bottom: 1px solid #fecaca;
+        .badge {
+            display: inline-block; font-size: 11.5px; font-weight: 800;
+            padding: 2px 8px; border-radius: 4px;
         }
-        .panel-right .panel-head {
-            background: linear-gradient(90deg, #eff6ff, #f0fdfa);
-            color: var(--navy);
-            border-bottom: 1px solid #bfdbfe;
+        .b-red { background: var(--red-soft); color: var(--red-dark); border: 1px solid var(--red-line); }
+        .b-blue { background: var(--blue-soft); color: var(--primary); border: 1px solid var(--blue-line); }
+        .card-desc { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+        .kpi-box { text-align: right; }
+        .kpi-num {
+            font-size: 20px; font-weight: 800; line-height: 1.1;
+            transition: transform 0.3s ease, opacity 0.3s ease;
         }
-        .panel-pill {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 2px 9px;
-            border-radius: 999px;
-        }
-        .pill-red { background: #fee2e2; color: #b91c1c; }
-        .pill-blue { background: #dbeafe; color: #1d4ed8; }
+        .kpi-num.pending { opacity: 0.42; font-size: 15px; }
+        .kpi-red { color: var(--red); }
+        .kpi-green { color: var(--green); }
+        .kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
 
-        .panel-body {
-            flex: 1;
-            padding: 10px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            min-height: 0;
+        /* 4. 5行同步演进清单 */
+        .tl-list {
+            display: flex; flex-direction: column; gap: 5px;
+            flex: 1; justify-content: center;
         }
-
-        /* 物理路基剖面动画框 */
-        .scene-box {
-            border-radius: 8px;
-            border: 1px solid var(--border);
+        .tl-item {
+            display: grid; grid-template-columns: 82px 1fr;
+            gap: 8px; align-items: start;
+            padding: 6px 9px; border-radius: 6px;
+            border: 1px solid transparent;
             background: #f8fafc;
+            opacity: 0.36;
+            transform: translateX(0);
+            transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            font-size: 12.2px; line-height: 1.42;
+        }
+        .tl-item.done { opacity: 0.85; background: #ffffff; border-color: #e2e8f0; }
+        .vs-old .tl-item.active {
+            opacity: 1; background: #fef2f2; border-color: #fca5a5;
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.08);
+            transform: translateX(2px);
+        }
+        .vs-new .tl-item.active {
+            opacity: 1; background: #eff6ff; border-color: #60a5fa;
+            box-shadow: 0 2px 10px rgba(15, 76, 129, 0.10);
+            transform: translateX(2px);
+        }
+        .tl-time {
+            font-weight: 800; font-size: 11px; padding-top: 1px;
+            font-variant-numeric: tabular-nums;
+        }
+        .vs-old .tl-time { color: var(--red); }
+        .vs-new .tl-time { color: var(--primary); }
+        .tl-item strong { color: var(--dark); }
+
+        /* 右侧行内微控件（28 με 徽章 + 10秒进度） */
+        .inline-pill {
+            display: inline-block; font-size: 10.5px; font-weight: 800;
+            padding: 0 6px; border-radius: 4px; margin-left: 4px;
+            vertical-align: middle;
+        }
+        .p-strain { background: #fee2e2; color: #b91c1c; }
+        .p-ok { background: #d1fae5; color: #065f46; }
+
+        /* 5. 紧凑型工程蓝图剖面 + 实时遥测条 */
+        .blueprint-box {
+            height: 128px; flex-shrink: 0;
+            border-radius: 7px; border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            display: grid; grid-template-columns: 1fr 186px;
             overflow: hidden;
-            position: relative;
-            height: 214px;
-            flex-shrink: 0;
         }
-        .scene-svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        /* 中间状态联动区 */
-        .mid-grid {
-            display: grid;
-            grid-template-columns: 1.12fr 0.88fr;
-            gap: 8px;
-            height: 152px;
-            flex-shrink: 0;
-        }
-        .info-card {
-            border: 1px solid var(--border);
-            border-radius: 8px;
+        .bp-svg-wrap { position: relative; background: #ffffff; border-right: 1px solid #e2e8f0; }
+        .bp-svg { width: 100%; height: 100%; display: block; }
+        .bp-telemetry {
             padding: 8px 10px;
-            background: #ffffff;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
+            display: flex; flex-direction: column; justify-content: space-between;
+            background: #f8fafc;
         }
-        .card-title {
-            font-size: 11.5px;
-            font-weight: 800;
-            color: var(--slate-900);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 4px;
+        .tel-head {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 10.5px; font-weight: 800; color: var(--dark);
         }
-
-        /* 司机手机图商界面模拟 */
-        .nav-sim {
-            border-radius: 8px;
-            padding: 8px 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border: 1.5px solid #cbd5e1;
-            transition: all 0.45s ease;
-        }
-        .nav-sim.safe-green {
-            background: #f0fdf4;
-            border-color: #86efac;
-        }
-        .nav-sim.danger-red {
-            background: #fef2f2;
-            border-color: #ef4444;
-            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
-        }
-        .nav-sim.divert-amber {
-            background: #eff6ff;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-        }
-        .nav-screen {
-            background: #0f172a;
-            color: #ffffff;
-            border-radius: 6px;
-            padding: 6px 8px;
-            font-size: 11px;
-            line-height: 1.4;
-            transition: background 0.35s ease;
-        }
-        .nav-screen.alert-mode {
-            background: linear-gradient(135deg, #991b1b, #dc2626);
-            animation: pulseAlert 1.1s infinite alternate;
-        }
-        @keyframes pulseAlert {
-            from { box-shadow: inset 0 0 0 1px rgba(254, 202, 202, 0.4); }
-            to { box-shadow: inset 0 0 14px rgba(254, 202, 202, 0.85); }
-        }
-
-        /* 因果推理链动画 */
-        .chain-wrap {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .chain-nodes {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            flex-wrap: wrap;
-        }
-        .c-node {
-            font-size: 10px;
-            font-weight: 700;
-            padding: 3px 5px;
-            border-radius: 4px;
-            background: #f1f5f9;
-            color: #64748b;
-            border: 1px solid #cbd5e1;
+        .map-chip {
+            border-radius: 5px; padding: 6px 8px;
+            font-size: 11px; line-height: 1.35; font-weight: 600;
+            border: 1px solid #cbd5e1; background: #ffffff;
             transition: all 0.35s ease;
         }
-        .c-node.lit {
-            background: #0f2b5b;
-            color: #fde68a;
-            border-color: #f59e0b;
-            transform: translateY(-1px);
-            box-shadow: 0 2px 6px rgba(15, 43, 91, 0.25);
+        .map-chip.green { background: #f0fdf4; border-color: #86efac; color: #166534; }
+        .map-chip.blue { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+        .map-chip.red {
+            background: #dc2626; border-color: #991b1b; color: #ffffff;
+            animation: alertGlow 0.9s infinite alternate;
         }
-        .c-arr {
-            font-size: 10px;
-            color: #94a3b8;
-            font-weight: 800;
+        @keyframes alertGlow {
+            from { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+            to { box-shadow: 0 0 12px 1px rgba(220, 38, 38, 0.5); }
+        }
+        .mini-bar-bg {
+            height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 3px;
+        }
+        .mini-bar-fill {
+            height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #059669);
+            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* 底部结果卡 */
-        .outcome-box {
-            flex: 1;
-            border-radius: 8px;
-            padding: 9px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            border: 1.5px solid var(--border);
-            transition: all 0.45s ease;
-            min-height: 68px;
-        }
-        .outcome-left-idle { background: #f8fafc; border-color: #e2e8f0; }
-        .outcome-left-crash {
-            background: linear-gradient(135deg, #991b1b, #b91c1c);
-            border-color: #7f1d1d;
-            color: #ffffff;
-        }
-        .outcome-right-ready { background: #f0f9ff; border-color: #bae6fd; }
-        .outcome-right-win {
-            background: linear-gradient(135deg, #065f46, #059669);
-            border-color: #047857;
-            color: #ffffff;
-        }
-        .out-main {
-            font-size: 13px;
-            font-weight: 800;
-            line-height: 1.35;
-        }
-        .out-sub {
-            font-size: 11px;
-            opacity: 0.92;
-            margin-top: 2px;
-        }
-        .stat-chips {
-            display: flex;
-            gap: 6px;
+        /* 6. 底部结论横条 */
+        .bottom-bar {
+            background: var(--blue-soft);
+            border-left: 4px solid var(--primary);
+            padding: 8px 14px; border-radius: 0 6px 6px 0;
+            font-size: 13px; font-weight: 600; color: var(--navy);
+            display: flex; justify-content: space-between; align-items: center;
             flex-shrink: 0;
         }
-        .stat-chip {
-            padding: 5px 9px;
-            border-radius: 6px;
-            text-align: center;
-            min-width: 74px;
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-        }
-        .stat-chip strong { display: block; font-size: 15px; line-height: 1.1; }
-        .stat-chip span { font-size: 10px; opacity: 0.9; }
+        .kbd-tip { font-size: 11px; color: var(--muted); font-weight: 500; }
 
-        /* 10秒推送进度条 */
-        .push-bar-wrap {
-            background: #e2e8f0;
-            height: 7px;
-            border-radius: 999px;
-            overflow: hidden;
-            margin-top: 4px;
-        }
-        .push-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #f59e0b, #10b981);
-            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        /* 波形条 */
-        .strain-meter {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 11px;
-            font-weight: 700;
-        }
-        .strain-val {
-            font-variant-numeric: tabular-nums;
-            padding: 1px 6px;
-            border-radius: 4px;
-            background: #e0f2fe;
-            color: #0369a1;
-            transition: all 0.3s ease;
-        }
-        .strain-val.high {
-            background: #fee2e2;
-            color: #b91c1c;
-            animation: blinkVal 0.7s infinite alternate;
-        }
-        @keyframes blinkVal {
-            from { transform: scale(1); }
-            to { transform: scale(1.06); }
-        }
-
-        /* 物理动画关键帧 */
-        @keyframes rainFall {
-            0% { transform: translateY(-10px) translateX(2px); opacity: 0; }
-            30% { opacity: 0.7; }
-            100% { transform: translateY(38px) translateX(-6px); opacity: 0; }
-        }
-        .rain-drop { animation: rainFall 0.9s linear infinite; }
-        .rain-drop.d2 { animation-delay: 0.3s; }
-        .rain-drop.d3 { animation-delay: 0.6s; }
-
-        @keyframes fiberPulse {
-            0% { stroke-dashoffset: 48; }
+        @keyframes pulseFlow {
+            0% { stroke-dashoffset: 24; }
             100% { stroke-dashoffset: 0; }
         }
-        .fiber-active {
-            stroke-dasharray: 8 4;
-            animation: fiberPulse 1s linear infinite;
-        }
-        .fiber-dense {
-            stroke-dasharray: 6 3;
-            animation: fiberPulse 0.35s linear infinite;
-        }
-
-        @keyframes crackGrow {
-            0% { stroke-dashoffset: 120; }
-            100% { stroke-dashoffset: 0; }
-        }
-
-        @keyframes truckDrive {
-            0% { transform: translateX(0px); }
-            100% { transform: translateX(460px); }
-        }
-        .truck-moving {
-            animation: truckDrive 5.5s linear infinite;
-        }
-
-        @keyframes barrierBlink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-        }
-        .blink-red { animation: barrierBlink 0.6s infinite; }
-
-        /* 底部播放控制台 */
-        .control-dock {
-            height: 50px;
-            background: #0f172a;
-            color: #e2e8f0;
-            padding: 0 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 12.5px;
-        }
-        .ctrl-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .ctrl-btn {
-            background: #1e293b;
-            color: #f8fafc;
-            border: 1px solid #334155;
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .ctrl-btn:hover { background: #334155; }
-        .ctrl-btn.primary {
-            background: #d97706;
-            border-color: #f59e0b;
-            color: #ffffff;
-        }
-        .ctrl-btn.primary:hover { background: #b45309; }
-        .ctrl-hint {
-            color: #94a3b8;
-            font-size: 11.5px;
-        }
+        .flow-anim { stroke-dasharray: 6 3; animation: pulseFlow 0.6s linear infinite; }
     </style>
 </head>
 <body>
-
 <div class="stage-wrap">
-    <div class="deck" id="deck">
-        <!-- 顶部页眉 -->
-        <div class="slide-header">
-            <div class="header-left">
-                <span class="header-badge">案例对比动态推演</span>
-                <span class="header-title">梅大高速灾害复盘 vs【一筋一机】事前 30 分钟清路面</span>
-                <span class="header-sub">把“事后报阻断”变为“事前救命分流”</span>
+    <div class="slide" id="slide">
+
+        <!-- 顶部：标题 + 同步时钟 + 控制按钮 -->
+        <div class="slide-head">
+            <div class="head-left">
+                <span class="pill-num">04 · 梅大复盘动画</span>
+                <h1 class="slide-title">同样会塌：传统“事后报阻断” vs 【一筋一机】事前 30 分钟清路面</h1>
             </div>
-            <div class="master-clock-box">
-                <span class="clock-label">推演时刻</span>
-                <span class="clock-time" id="clockTime">前日 17:30</span>
-                <span class="clock-delta" id="clockDelta">隐患初现</span>
-            </div>
-        </div>
-
-        <!-- 5阶段交互时间轴 -->
-        <div class="timeline-bar" id="timelineBar">
-            <button class="step-btn active" onclick="goStep(0)">
-                <div class="step-top"><span>① 前日 17:30</span><span class="step-tag">日常巡查联动</span></div>
-                <div class="step-name">积水工单锚定年报底座</div>
-            </button>
-            <button class="step-btn" onclick="goStep(1)">
-                <div class="step-top"><span>② 01:25:00</span><span class="step-tag">事发前 35 分</span></div>
-                <div class="step-name">28 με异常 · AI因果定性</div>
-            </button>
-            <button class="step-btn" onclick="goStep(2)">
-                <div class="step-top"><span>③ 01:25:10</span><span class="step-tag">10 秒事前阻断</span></div>
-                <div class="step-name">白名单直推图商与交管</div>
-            </button>
-            <button class="step-btn" onclick="goStep(3)">
-                <div class="step-top"><span>④ 01:40:00</span><span class="step-tag">事发前 20 分</span></div>
-                <div class="step-name">在途重卡进服务区避险</div>
-            </button>
-            <button class="step-btn" onclick="goStep(4)">
-                <div class="step-top"><span>⑤ 02:00:00</span><span class="step-tag">零伤亡对比</span></div>
-                <div class="step-name">同刻塌方 vs 路面提前清空</div>
-            </button>
-        </div>
-
-        <!-- 左右分屏对比主体 -->
-        <div class="split-stage">
-
-            <!-- ========== 左屏：传统事后模式（梅大悲剧复盘） ========== -->
-            <div class="panel panel-left">
-                <div class="panel-head">
-                    <span>传统管养模式 · 重“事后报送”缺“事前判断”</span>
-                    <span class="panel-pill pill-red" id="leftBadge">人工巡查 · 割裂响应</span>
+            <div class="head-controls">
+                <div class="clock-chip">
+                    <span class="t-val" id="clockVal">前日 17:30</span>
+                    <span class="t-gap" id="clockGap">日常巡查</span>
                 </div>
-                <div class="panel-body">
-                    <!-- 物理路基剖面 SVG -->
-                    <div class="scene-box">
-                        <svg class="scene-svg" viewBox="0 0 580 214" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#1e293b"/>
-                                    <stop offset="100%" stop-color="#334155"/>
-                                </linearGradient>
-                                <linearGradient id="soilLeft" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#78563a"/>
-                                    <stop offset="100%" stop-color="#452c1a"/>
-                                </linearGradient>
-                            </defs>
-                            <!-- 夜空 -->
-                            <rect x="0" y="0" width="580" height="86" fill="url(#skyNight)"/>
-                            <!-- 雨滴 -->
-                            <g stroke="#93c5fd" stroke-width="1.3" opacity="0.75">
-                                <line x1="70" y1="12" x2="64" y2="26" class="rain-drop"/>
-                                <line x1="150" y1="8" x2="144" y2="22" class="rain-drop d2"/>
-                                <line x1="250" y1="14" x2="244" y2="28" class="rain-drop d3"/>
-                                <line x1="360" y1="10" x2="354" y2="24" class="rain-drop"/>
-                                <line x1="460" y1="12" x2="454" y2="26" class="rain-drop d2"/>
-                                <line x1="530" y1="8" x2="524" y2="22" class="rain-drop d3"/>
+                <button class="btn play" id="playBtn" onclick="togglePlay()">▶ 自动推演</button>
+                <button class="btn" onclick="stepMove(-1)">◀</button>
+                <button class="btn" onclick="stepMove(1)">▶</button>
+                <button class="btn" onclick="goStep(0)">↺</button>
+            </div>
+        </div>
+
+        <!-- 5 幕时间轴导航 -->
+        <div class="rail-wrap">
+            <div class="rail-step active" onclick="goStep(0)">
+                <div><span class="rail-t">① 前日 17:30</span> <span class="rail-n">巡查触发</span></div>
+                <span class="rail-tag">底座锚定</span>
+            </div>
+            <div class="rail-step" onclick="goStep(1)">
+                <div><span class="rail-t">② 01:25:00</span> <span class="rail-n">28 με 报警</span></div>
+                <span class="rail-tag">前35分</span>
+            </div>
+            <div class="rail-step" onclick="goStep(2)">
+                <div><span class="rail-t">③ 01:25:10</span> <span class="rail-n">白名单推图商</span></div>
+                <span class="rail-tag">10秒阻断</span>
+            </div>
+            <div class="rail-step" onclick="goStep(3)">
+                <div><span class="rail-t">④ 01:40:00</span> <span class="rail-n">重卡进站避险</span></div>
+                <span class="rail-tag">前20分</span>
+            </div>
+            <div class="rail-step" onclick="goStep(4)">
+                <div><span class="rail-t">⑤ 02:00:00</span> <span class="rail-n">塌方瞬间对照</span></div>
+                <span class="rail-tag">结局逆转</span>
+            </div>
+        </div>
+
+        <!-- 左右双屏对照卡片 -->
+        <div class="vs-grid">
+
+            <!-- ===== 左屏：传统模式 ===== -->
+            <div class="vs-card vs-old">
+                <div class="card-banner">
+                    <div>
+                        <span class="badge b-red">传统模式 · 重“事后上报”缺“事前判断”</span>
+                        <div class="card-desc">年报仅做静态年度上报 · 监管/企事业/委办台账割裂</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-num kpi-red pending" id="leftKpi">隐患潜伏中…</div>
+                        <div class="kpi-sub" id="leftKpiSub">2024.5.1 02:00 梅大 17.9m 路基垮塌</div>
+                    </div>
+                </div>
+
+                <!-- 5 步同步清单 -->
+                <div class="tl-list" id="leftList">
+                    <div class="tl-item active">
+                        <span class="tl-time">① 前日 17:30</span>
+                        <div><strong>✕ 孤立工单：</strong>手写“局部积水”按小修处理；15+年年报<strong>仅作年度上报</strong>，未联动高填方病史。</div>
+                    </div>
+                    <div class="tl-item">
+                        <span class="tl-time">② 前 35 分</span>
+                        <div><strong>✕ 无物证黑箱：</strong>暴雨潜蚀暗涵，地下无实据，规划/工程/养护/运营与委办局<strong>事前不敢发</strong>。</div>
+                    </div>
+                    <div class="tl-item">
+                        <span class="tl-time">③ 前 34 分</span>
+                        <div><strong>✕ 事后通道未触发：</strong>交通部阻断报送面向<strong>已发生阻断</strong>，高德/百度地图保持全绿正常行驶。</div>
+                    </div>
+                    <div class="tl-item">
+                        <span class="tl-time">④ 前 20 分</span>
+                        <div><strong>✕ 无车端导流：</strong>雨夜视线受阻，无图商强警示与服务区导流，车辆 80 km/h 直冲危险段。</div>
+                    </div>
+                    <div class="tl-item">
+                        <span class="tl-time">⑤ 02:00:00</span>
+                        <div><strong>✕ 悲剧后才报阻断：</strong>17.9m 路基坍塌后才启动<strong>事后报送</strong>与救援，<strong>23 车坠落、48 人遇难</strong>。</div>
+                    </div>
+                </div>
+
+                <!-- 紧凑工程蓝图剖面 + 图商状态 -->
+                <div class="blueprint-box">
+                    <div class="bp-svg-wrap">
+                        <svg class="bp-svg" viewBox="0 0 380 126" xmlns="http://www.w3.org/2000/svg">
+                            <!-- 工程线稿背景网格 -->
+                            <path d="M0,38 L380,38" stroke="#e2e8f0" stroke-width="1"/>
+                            <rect x="0" y="38" width="380" height="8" fill="#64748b"/>
+                            <path d="M0,46 L380,46 L380,126 L0,126 Z" fill="#f8fafc"/>
+                            <!-- 高填方边坡标高线 -->
+                            <line x1="190" y1="46" x2="190" y2="118" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+                            <!-- 暗涵 -->
+                            <rect x="232" y="88" width="30" height="18" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+                            <text x="247" y="100" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="700">暗涵</text>
+                            <!-- 渗流与剪切裂纹 -->
+                            <path id="lSeep" d="M247,46 Q256,68 247,88" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 3" opacity="0.3"/>
+                            <path id="lCrack" d="M204,46 C220,76 245,92 292,118" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="110" stroke-dashoffset="110" style="transition: stroke-dashoffset 0.8s ease;"/>
+                            <text x="12" y="18" fill="#64748b" font-size="9.5" font-weight="700" id="lSceneLbl">路基剖面示意 · 地下无监测黑箱</text>
+                            <!-- 塌方缺口 -->
+                            <g id="lCollapse" opacity="0" style="transition: opacity 0.35s;">
+                                <path d="M204,38 L296,38 L282,114 L216,114 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+                                <text x="250" y="74" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="800">17.9m 坍塌</text>
+                                <rect x="240" y="84" width="20" height="9" rx="1.5" fill="#dc2626" transform="rotate(28 250 88)"/>
                             </g>
-                            <text x="14" y="22" fill="#e2e8f0" font-size="11" font-weight="700" id="leftWeather">傍晚表观巡查：局部积水</text>
-
-                            <!-- 深谷高填方土体 -->
-                            <path d="M0,86 L580,86 L580,214 L0,214 Z" fill="url(#soilLeft)"/>
-                            <!-- 路面层 -->
-                            <rect x="0" y="80" width="580" height="10" fill="#475569"/>
-                            <line x1="0" y1="85" x2="580" y2="85" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="10 8"/>
-                            <!-- 表面局部积水 -->
-                            <ellipse cx="380" cy="83" rx="34" ry="3.5" fill="#38bdf8" opacity="0.85"/>
-                            <text x="380" y="75" text-anchor="middle" fill="#bae6fd" font-size="9.5">表观仅见局部积水</text>
-
-                            <!-- 基底暗涵渗流 -->
-                            <rect x="362" y="156" width="38" height="24" rx="4" fill="#1e293b" stroke="#64748b"/>
-                            <text x="381" y="172" text-anchor="middle" fill="#94a3b8" font-size="9">暗涵</text>
-                            <path id="leftSeepage" d="M380,88 Q396,120 382,155" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4" opacity="0.35"/>
-
-                            <!-- 内部剪切裂纹（逐步恶化） -->
-                            <path id="leftCrack" d="M312,88 C332,126 355,150 422,196" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="130" stroke-dashoffset="130"/>
-                            <text id="leftBlindTxt" x="200" y="136" fill="#fde68a" font-size="11" font-weight="700">地下无监测 · 内部“黑箱”</text>
-
-                            <!-- 坍塌缺口（第5步显示） -->
-                            <g id="leftCollapseGroup" opacity="0" style="transition: opacity 0.4s;">
-                                <path d="M312,80 L446,80 L430,192 L322,192 Z" fill="#1e293b"/>
-                                <path d="M312,80 L330,130 L322,192" fill="none" stroke="#ef4444" stroke-width="2.5"/>
-                                <path d="M446,80 L422,138 L430,192" fill="none" stroke="#ef4444" stroke-width="2.5"/>
-                                <text x="379" y="128" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="800">17.9m 路基突然坍塌</text>
-                                <!-- 坠落车辆示意 -->
-                                <g transform="translate(358, 144) rotate(28)">
-                                    <rect x="0" y="0" width="32" height="14" rx="2" fill="#dc2626" stroke="#fecaca"/>
-                                    <rect x="22" y="2" width="12" height="10" rx="2" fill="#ef4444"/>
-                                </g>
-                            </g>
-
-                            <!-- 在途重卡（左屏持续高速驶向危险段） -->
-                            <g id="leftTruckGroup">
-                                <g id="leftTruck" transform="translate(26, 61)">
-                                    <rect x="0" y="0" width="40" height="16" rx="2" fill="#e2e8f0" stroke="#64748b"/>
-                                    <rect x="41" y="3" width="14" height="13" rx="2" fill="#f59e0b"/>
-                                    <circle cx="10" cy="17" r="3.5" fill="#0f172a"/>
-                                    <circle cx="32" cy="17" r="3.5" fill="#0f172a"/>
-                                    <circle cx="48" cy="17" r="3.5" fill="#0f172a"/>
-                                    <text x="27" y="-4" text-anchor="middle" fill="#fef08a" font-size="9" font-weight="700" id="leftTruckSpeed">80 km/h 保持行驶</text>
-                                </g>
+                            <!-- 在途车流点 -->
+                            <g id="lCar" transform="translate(24, 24)" style="transition: transform 0.85s ease, opacity 0.25s;">
+                                <rect x="0" y="0" width="28" height="12" rx="2" fill="#f59e0b" stroke="#b45309"/>
+                                <text x="14" y="-3" text-anchor="middle" fill="#b91c1c" font-size="8.5" font-weight="800" id="lCarLbl">80km/h</text>
                             </g>
                         </svg>
                     </div>
-
-                    <!-- 中部两卡：部门链路现状 + 司机导航视角 -->
-                    <div class="mid-grid">
-                        <div class="info-card">
-                            <div class="card-title">
-                                <span>年报与业务协同状态</span>
-                                <span style="font-size:10px; color:#dc2626;">无事前通道</span>
-                            </div>
-                            <div style="font-size: 11px; line-height: 1.5; color: var(--slate-700);" id="leftSysDesc">
-                                • 15+年公路养护年报<strong>只做年度上报</strong>，未与现场巡检联动；<br>
-                                • 表观积水按常规小修处理，规划/工程/养护/运营与应急委办台账割裂。
-                            </div>
-                            <div style="font-size: 10.5px; font-weight: 700; color: #b91c1c; background: #fef2f2; padding: 4px 7px; border-radius: 4px;" id="leftGapTag">
-                                卡点：有通道，但缺深层物证，事前不敢发
-                            </div>
+                    <div class="bp-telemetry">
+                        <div class="tel-head">
+                            <span>图商 &amp; 报送通道</span>
+                            <span style="color:var(--red);" id="lTelStatus">未触发</span>
                         </div>
-
-                        <div class="nav-sim safe-green" id="leftNavSim">
-                            <div class="card-title" style="margin-bottom:2px;">
-                                <span>司机车端地图（百度/高德）</span>
-                                <span style="font-size:10px; font-weight:700;" id="leftNavTag">绿线 · 正常</span>
-                            </div>
-                            <div class="nav-screen" id="leftNavScreen">
-                                <div>路线状态：<strong style="color:#4ade80;" id="leftNavRoute">前方全线绿灯畅通</strong></div>
-                                <div style="margin-top:3px; color:#cbd5e1;" id="leftNavMsg">未收到任何阻断事件，继续高速直行…</div>
-                            </div>
-                            <div style="font-size:10px; color:#64748b;" id="leftNavFoot">交通部阻断报送：尚未触发</div>
+                        <div class="map-chip green" id="lMapChip">
+                            高德/百度：绿线畅通<br><span style="font-size:10px;opacity:0.85;">事前零预警信号</span>
                         </div>
-                    </div>
-
-                    <!-- 底部结果区 -->
-                    <div class="outcome-box outcome-left-idle" id="leftOutcome">
-                        <div>
-                            <div class="out-main" id="leftOutTitle">隐患未识别：雨夜正常放行</div>
-                            <div class="out-sub" id="leftOutSub">地下潜蚀持续累积，车流在不知情中驶向高危填方段</div>
-                        </div>
-                        <div class="stat-chips" id="leftStats" style="display:none;">
-                            <div class="stat-chip"><strong>23 辆</strong><span>车辆坠落</span></div>
-                            <div class="stat-chip"><strong>48 人</strong><span>不幸遇难</span></div>
-                        </div>
+                        <div style="font-size:10px; color:var(--muted);" id="lTelFoot">交通部阻断报送：事后才触发</div>
                     </div>
                 </div>
             </div>
 
-            <!-- ========== 右屏：本课题方案（【一筋一机】事前清路面） ========== -->
-            <div class="panel panel-right">
-                <div class="panel-head">
-                    <span>【一筋一机】模式 · 激活年报语义库，事前 30 分钟清路面</span>
-                    <span class="panel-pill pill-blue" id="rightBadge">年报底座 × 深层实据</span>
+            <!-- ===== 右屏：【一筋一机】模式 ===== -->
+            <div class="vs-card vs-new">
+                <div class="card-banner">
+                    <div>
+                        <span class="badge b-blue">【一筋一机】模式 · 补齐“事前”可信判断</span>
+                        <div class="card-desc">激活 15+ 年年报 AI 标准语义库（基础版即用 / 高级版并入 CBMS·CPMS·交通量）</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-num kpi-green pending" id="rightKpi">事前盯防中…</div>
+                        <div class="kpi-sub" id="rightKpiSub">同样塌方，但提前 20 分钟完成全路清场</div>
+                    </div>
                 </div>
-                <div class="panel-body">
-                    <!-- 物理路基剖面 SVG（含一筋光纤 + 服务区微网） -->
-                    <div class="scene-box">
-                        <svg class="scene-svg" viewBox="0 0 580 214" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="skyBlue" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#0a2540"/>
-                                    <stop offset="100%" stop-color="#1e3a5f"/>
-                                </linearGradient>
-                                <linearGradient id="soilRight" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#6b4f35"/>
-                                    <stop offset="100%" stop-color="#3b2618"/>
-                                </linearGradient>
-                            </defs>
-                            <!-- 夜空 -->
-                            <rect x="0" y="0" width="580" height="86" fill="url(#skyBlue)"/>
-                            <g stroke="#93c5fd" stroke-width="1.3" opacity="0.75">
-                                <line x1="90" y1="12" x2="84" y2="26" class="rain-drop"/>
-                                <line x1="210" y1="8" x2="204" y2="22" class="rain-drop d2"/>
-                                <line x1="330" y1="14" x2="324" y2="28" class="rain-drop d3"/>
-                                <line x1="470" y1="10" x2="464" y2="24" class="rain-drop"/>
+
+                <!-- 5 步同步清单 -->
+                <div class="tl-list" id="rightList">
+                    <div class="tl-item active">
+                        <span class="tl-time">① 前日 17:30</span>
+                        <div><strong>✓ 底座锚定：</strong>工单接入<strong>【一机】</strong>对齐<strong>年报权威桩号与 AI 标准语义库</strong>，定向加密高危点【一筋】采样。</div>
+                    </div>
+                    <div class="tl-item">
+                        <span class="tl-time">② 前 35 分</span>
+                        <div><strong>✓ 因果定性：</strong>【一筋】测得 <span class="inline-pill p-strain">28 με</span> 突变，【一机】推理“高填方+暗涵+重卡动载”，输出<strong>可免责物证</strong>。</div>
+                    </div>
+                    <div class="tl-item">
+                        <span class="tl-time">③ 前 34 分</span>
+                        <div><strong>✓ 10 秒事前阻断：</strong>沿既有授权白名单 <strong>≤10 秒直推图商 AI 导航</strong>标红+语音强警示，同步联动交警与情报板。</div>
+                    </div>
+                    <div class="tl-item">
+                        <span class="tl-time">④ 前 20 分</span>
+                        <div><strong>✓ 进站保供：</strong>在途重卡提前减速驶入<strong>零碳充储服务区</strong>避险，微网切入<strong>应急保供池</strong>不断电。</div>
+                    </div>
+                    <div class="tl-item">
+                        <span class="tl-time">⑤ 02:00:00</span>
+                        <div><strong>✓ 零伤亡验证：</strong>路基同样坍塌，但前方空路，<strong>0 坠落·0 伤亡</strong>；自动回写年报台账并由微网盈利养灾 ↺</div>
+                    </div>
+                </div>
+
+                <!-- 紧凑工程蓝图剖面 + 【一机】实时指标 -->
+                <div class="blueprint-box">
+                    <div class="bp-svg-wrap">
+                        <svg class="bp-svg" viewBox="0 0 380 126" xmlns="http://www.w3.org/2000/svg">
+                            <!-- 零碳服务区停靠区 -->
+                            <rect x="8" y="3" width="94" height="19" rx="3" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.1"/>
+                            <text x="55" y="15.5" text-anchor="middle" fill="#0f766e" font-size="8.5" font-weight="800" id="rHubLbl">零碳服务区微网</text>
+                            <path id="rDivert" d="M114,30 Q92,30 74,30" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="3 2" opacity="0.2"/>
+                            <!-- 路基与路面 -->
+                            <rect x="0" y="38" width="380" height="8" fill="#475569"/>
+                            <path d="M0,46 L380,46 L380,126 L0,126 Z" fill="#f8fafc"/>
+                            <!-- 暗涵 -->
+                            <rect x="246" y="88" width="28" height="18" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+                            <text x="260" y="100" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="700">暗涵</text>
+                            <!-- 【一筋】传感光缆 -->
+                            <path id="rFiber" d="M0,70 L210,70 C230,70 240,78 286,78 L380,78" fill="none" stroke="#0284c7" stroke-width="2.5" class="flow-anim"/>
+                            <circle id="rNode" cx="260" cy="78" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
+                            <text x="12" y="64" fill="#0f4c81" font-size="9" font-weight="800">【一筋】传感网（对齐年报标准桩号）</text>
+                            <!-- 塌方（前方无车） -->
+                            <g id="rCollapse" opacity="0" style="transition: opacity 0.35s;">
+                                <path d="M220,38 L302,38 L290,114 L232,114 Z" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+                                <text x="261" y="72" text-anchor="middle" fill="#b45309" font-size="10" font-weight="800">塌方(已清场)</text>
                             </g>
-
-                            <!-- 大槐零碳服务区（左侧安全避险区） -->
-                            <g id="serviceAreaGroup" transform="translate(12, 10)">
-                                <rect x="0" y="0" width="128" height="34" rx="4" fill="#0f766e" stroke="#5eead4" stroke-width="1.2"/>
-                                <text x="64" y="15" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">零碳充储服务区</text>
-                                <text x="64" y="28" text-anchor="middle" fill="#ccfbf1" font-size="9" id="microgridTxt">常态削峰降费</text>
-                                <!-- 避险停靠港湾 & 入口匝道 -->
-                                <rect x="10" y="38" width="108" height="32" rx="4" fill="rgba(16,185,129,0.14)" stroke="#34d399" stroke-width="1" stroke-dasharray="3 2"/>
-                                <path d="M120,66 L154,66" stroke="#34d399" stroke-width="2" stroke-dasharray="3 2" id="divertArrow" opacity="0.25"/>
+                            <!-- 提前封控红闸 -->
+                            <g id="rGate" opacity="0" transform="translate(188, 22)" style="transition: opacity 0.3s;">
+                                <rect x="0" y="2" width="5" height="16" fill="#dc2626"/>
+                                <circle cx="2.5" cy="2" r="4" fill="#dc2626"/>
+                                <text x="10" y="10" fill="#dc2626" font-size="8.5" font-weight="800">封控截流</text>
                             </g>
-
-                            <!-- 路面情报板（中间安全边界前） -->
-                            <g transform="translate(212, 34)">
-                                <rect x="0" y="0" width="84" height="24" rx="3" fill="#0f172a" stroke="#64748b"/>
-                                <rect x="39" y="24" width="6" height="22" fill="#64748b"/>
-                                <text x="42" y="15" text-anchor="middle" fill="#4ade80" font-size="9.5" font-weight="800" id="vmsText">常态监测</text>
+                            <!-- 重卡进站避险动画 -->
+                            <g id="rCar" transform="translate(150, 24)" style="transition: transform 0.9s ease-in-out;">
+                                <rect x="0" y="0" width="28" height="12" rx="2" fill="#059669" stroke="#065f46"/>
+                                <text x="14" y="-3" text-anchor="middle" fill="#065f46" font-size="8.5" font-weight="800" id="rCarLbl">正常护航</text>
                             </g>
-
-                            <!-- 深谷高填方土体 -->
-                            <path d="M0,86 L580,86 L580,214 L0,214 Z" fill="url(#soilRight)"/>
-                            <rect x="0" y="80" width="580" height="10" fill="#475569"/>
-                            <line x1="0" y1="85" x2="580" y2="85" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="10 8"/>
-                            <!-- 表面积水 -->
-                            <ellipse cx="420" cy="83" rx="32" ry="3.5" fill="#38bdf8" opacity="0.85"/>
-
-                            <!-- 暗涵与渗流 -->
-                            <rect x="402" y="156" width="36" height="22" rx="4" fill="#1e293b" stroke="#64748b"/>
-                            <text x="420" y="171" text-anchor="middle" fill="#94a3b8" font-size="9">暗涵</text>
-                            <path id="rightSeepage" d="M420,88 Q436,120 422,155" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4" opacity="0.45"/>
-
-                            <!-- 【一筋】分布式感知光缆（地下持续在线） -->
-                            <path id="fiberLine" d="M0,118 L340,118 C370,118 395,134 450,134 L580,134" fill="none" stroke="#22d3ee" stroke-width="3.5" class="fiber-active"/>
-                            <!-- 光纤微应变感测热点 -->
-                            <circle id="strainHotspot" cx="420" cy="134" r="6" fill="#22d3ee" stroke="#ffffff" stroke-width="1.5"/>
-                            <text x="200" y="111" fill="#67e8f9" font-size="10.5" font-weight="800">【一筋】地下分布式传感网 · 锚定年报标准桩号</text>
-                            <text id="strainPopup" x="420" y="148" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="800">基线 4 με</text>
-
-                            <!-- 右侧同样发生的坍塌（第5步显示，但前方无人车！） -->
-                            <g id="rightCollapseGroup" opacity="0" style="transition: opacity 0.4s;">
-                                <path d="M358,80 L488,80 L472,190 L368,190 Z" fill="#1e293b"/>
-                                <path d="M358,80 L376,132 L368,190" fill="none" stroke="#f59e0b" stroke-width="2"/>
-                                <path d="M488,80 L464,136 L472,190" fill="none" stroke="#f59e0b" stroke-width="2"/>
-                                <text x="423" y="128" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">路基同样坍塌 · 但前方为空路段！</text>
-                            </g>
-
-                            <!-- 提前拦阻红灯闸口（第3步升起） -->
-                            <g id="stopGate" opacity="0" transform="translate(298, 56)" style="transition: opacity 0.35s;">
-                                <rect x="0" y="0" width="8" height="24" fill="#dc2626"/>
-                                <line x1="4" y1="6" x2="36" y2="6" stroke="#ef4444" stroke-width="4" stroke-dasharray="6 3"/>
-                                <circle cx="4" cy="0" r="5" fill="#ef4444" class="blink-red"/>
-                                <text x="16" y="-4" fill="#fca5a5" font-size="9.5" font-weight="800">提前管控清路</text>
-                            </g>
-
-                            <!-- 在途重卡（右屏在步骤3减速、步骤4驶入服务区避险） -->
-                            <g id="rightTruck" transform="translate(230, 61)" style="transition: transform 1.2s ease-in-out;">
-                                <rect x="0" y="0" width="38" height="16" rx="2" fill="#e2e8f0" stroke="#0284c7"/>
-                                <rect x="39" y="3" width="13" height="13" rx="2" fill="#10b981"/>
-                                <circle cx="9" cy="17" r="3.5" fill="#0f172a"/>
-                                <circle cx="30" cy="17" r="3.5" fill="#0f172a"/>
-                                <circle cx="45" cy="17" r="3.5" fill="#0f172a"/>
-                                <text x="26" y="-4" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="700" id="rightTruckTag">常态通行</text>
-                            </g>
+                            <!-- 底部微观应变波形迷你图 -->
+                            <polyline id="rWave" points="12,115 50,115 90,114 130,115 170,114 210,115 260,115 310,114 360,115" fill="none" stroke="#0284c7" stroke-width="1.8" style="transition: all 0.45s ease;"/>
+                            <text x="12" y="105" fill="#64748b" font-size="8.5" font-weight="700" id="rWaveLbl">实时应变波形：4 με 基线平稳</text>
                         </svg>
                     </div>
-
-                    <!-- 中部两卡：【一机】判断引擎 + 10秒图商直连 -->
-                    <div class="mid-grid">
-                        <div class="info-card" style="border-color:#93c5fd; background:#f8fbff;">
-                            <div class="card-title">
-                                <span style="color:#0a355c;">【一机】事前因果判断中枢</span>
-                                <div class="strain-meter">
-                                    <span>应变</span>
-                                    <span class="strain-val" id="strainBadge">4 με</span>
-                                </div>
-                            </div>
-                            <div class="chain-wrap">
-                                <div class="chain-nodes" id="chainNodes">
-                                    <span class="c-node lit">15+年年报语义库</span><span class="c-arr">→</span>
-                                    <span class="c-node">暗涵渗流</span><span class="c-arr">→</span>
-                                    <span class="c-node">重卡动载</span><span class="c-arr">→</span>
-                                    <span class="c-node">剪切贯通</span><span class="c-arr">→</span>
-                                    <span class="c-node">可信预警(免责)</span>
-                                </div>
-                                <div style="font-size:10.5px; color:#334155;" id="rightAiDesc">
-                                    对齐<strong>年报权威桩号</strong>（基础版即用 / 高级版并入 CBMS·CPMS·交通量），识别高危填方，触发定向加密监测。
-                                </div>
-                            </div>
-                            <div>
-                                <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:700; color:#0f2b5b;">
-                                    <span>授权白名单通道 → 图商/交管/微网</span>
-                                    <span id="pushTimeTxt">待命</span>
-                                </div>
-                                <div class="push-bar-wrap"><div class="push-bar-fill" id="pushBar"></div></div>
-                            </div>
+                    <div class="bp-telemetry">
+                        <div class="tel-head">
+                            <span>【一机】通道推演</span>
+                            <span class="inline-pill p-ok" id="rStrainPill">6 με</span>
                         </div>
-
-                        <div class="nav-sim divert-amber" id="rightNavSim">
-                            <div class="card-title" style="margin-bottom:2px;">
-                                <span>图商 AI 导航 + 服务区协同</span>
-                                <span style="font-size:10px; font-weight:700; color:#0f4c81;" id="rightNavTag">在线伴随</span>
-                            </div>
-                            <div class="nav-screen" id="rightNavScreen">
-                                <div>引擎状态：<strong style="color:#38bdf8;" id="rightNavTitle">常态伴随监测中</strong></div>
-                                <div style="margin-top:3px; color:#e2e8f0;" id="rightNavMsg">已关联年报基线档案，实时订阅【一机】风险指令…</div>
-                            </div>
-                            <div style="font-size:10px; font-weight:700; color:#0f766e;" id="rightNavFoot">零碳微网：削峰降费运行中</div>
+                        <div class="map-chip blue" id="rMapChip">
+                            年报底座已对齐<br><span style="font-size:10px;opacity:0.88;">定向加密采样中</span>
                         </div>
-                    </div>
-
-                    <!-- 底部结果区 -->
-                    <div class="outcome-box outcome-right-ready" id="rightOutcome">
                         <div>
-                            <div class="out-main" id="rightOutTitle">事前定向体检：高危隐患不漏过</div>
-                            <div class="out-sub" id="rightOutSub">用活 15+ 年公路养护统计年报底座 + 【一筋】深层复核</div>
-                        </div>
-                        <div class="stat-chips" id="rightStats" style="display:none;">
-                            <div class="stat-chip"><strong>0 辆</strong><span>车辆坠落</span></div>
-                            <div class="stat-chip"><strong>0 人</strong><span>人员伤亡</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:9.5px; font-weight:700; color:var(--navy);">
+                                <span>白名单直推图商</span><span id="rPushLbl">待命</span>
+                            </div>
+                            <div class="mini-bar-bg"><div class="mini-bar-fill" id="rPushBar"></div></div>
                         </div>
                     </div>
                 </div>
             </div>
 
         </div>
-    </div>
-</div>
 
-<!-- 底部播放控制台 -->
-<div class="control-dock">
-    <div class="ctrl-group">
-        <button class="ctrl-btn primary" id="playBtn" onclick="togglePlay()">▶ 自动推演对比</button>
-        <button class="ctrl-btn" onclick="prevStep()">◀ 上一步</button>
-        <button class="ctrl-btn" onclick="nextStep()">下一步 ▶</button>
-        <button class="ctrl-btn" onclick="goStep(0)">↺ 重置</button>
-    </div>
-    <div class="ctrl-hint">
-        快捷键：空格 播放/暂停 ｜ ← → 切换时刻 ｜ 1–5 跳转节点 ｜ 当前步骤：<strong id="stepIndicator" style="color:#fde68a;">1 / 5</strong>
+        <!-- 底部结论栏 -->
+        <div class="bottom-bar">
+            <span><strong>核心结论：</strong>不另造通道、不浪费 15+ 年年报完整底座——<strong>【一机】</strong>补齐“事前 30 分钟判断”，把交通部“事后报阻断”升级为<strong>“10 秒事前清路面”</strong>。</span>
+            <span class="kbd-tip">空格：播放/暂停 ｜ ← →：切换步骤 ｜ 1–5：跳转</span>
+        </div>
+
     </div>
 </div>
 
 <script>
-    // 16:9 舞台自适应缩放
-    function scaleDeck() {
-        const deck = document.getElementById('deck');
-        const wrap = document.querySelector('.stage-wrap');
-        const scale = Math.min(wrap.clientWidth / 1280, wrap.clientHeight / 720, 1.05);
-        deck.style.transform = `scale(${scale})`;
+    function scaleSlide() {
+        const s = document.getElementById('slide');
+        const w = document.querySelector('.stage-wrap');
+        const ratio = Math.min(w.clientWidth / 1280, w.clientHeight / 720, 1.05);
+        s.style.transform = `scale(${ratio})`;
     }
-    window.addEventListener('resize', scaleDeck);
-    scaleDeck();
+    window.addEventListener('resize', scaleSlide);
+    scaleSlide();
 
-    const steps = [
+    const frames = [
         {
-            clock: '前日 17:30',
-            delta: '隐患初现 · 日常巡查',
-            leftBadge: '工单孤立 · 按小修处理',
-            leftWeather: '傍晚表观巡查：局部积水',
-            leftSeepOpacity: 0.35,
-            leftCrackOffset: 130,
-            leftCollapse: 0,
-            leftTruckAnim: 'translate(35, 61)',
-            leftTruckSpeed: '80 km/h 正常通行',
-            leftSysDesc: '• 15+年公路养护年报<strong>仅做年度上报</strong>，未与现场巡检联动；<br>• 表观“积水”按常规小修处理，工单未触发深层复核。',
-            leftGapTag: '卡点：有年报底座但未用起来，跨部门台账割裂',
-            leftNavMode: 'safe-green', leftNavTag: '绿线 · 正常', leftNavRoute: '前方全线绿灯畅通', leftNavMsg: '地图无异常提示，车辆正常驶入山区路段…', leftNavFoot: '交通部阻断报送：无阻断事件',
-            leftOutClass: 'outcome-left-idle', leftOutTitle: '表观积水被忽略：隐患沉入地下黑箱', leftOutSub: '工单与高填方、暗涵历史台账完全脱节', leftStatsShow: false,
+            clock: '前日 17:30', gap: '日常巡查',
+            leftKpi: '隐患潜伏中…', leftKpiPending: true,
+            lSeep: 0.3, lCrack: 110, lCollapse: 0, lCarX: 'translate(34, 24)', lCarOp: 1, lCarLbl: '80km/h',
+            lSceneLbl: '路基剖面示意 · 表观积水按小修处理',
+            lMapMode: 'green', lMapHtml: '高德/百度：绿线畅通<br><span style="font-size:10px;opacity:0.85;">事前零预警信号</span>',
+            lTelStatus: '未触发', lTelFoot: '年报未联动 · 通道待命',
 
-            rightBadge: '年报语义底座 · 定向加密',
-            fiberClass: 'fiber-active',
-            strainColor: '#22d3ee', strainText: '基线 6 με · 定向加密中', strainBadge: '6 με ↑', strainHigh: false,
-            litNodes: 1,
-            rightAiDesc: '巡检“积水”工单锚定<strong>年报权威桩号</strong>（基础版即用 / 高级版并入 CBMS·CPMS），自动识别高填方+暗涵高危点，<strong>加密【一筋】频次</strong>。',
-            pushWidth: '15%', pushTimeTxt: '定向加密采样已开启',
-            vmsText: '加密监测中', vmsColor: '#38bdf8',
-            stopGate: 0, rightCollapse: 0,
-            rightTruckTransform: 'translate(245, 61)', rightTruckTag: '常态通行 · 在线护航',
-            divertOpacity: 0.2, microgridTxt: '常态削峰降费',
-            rightNavMode: 'divert-amber', rightNavTag: '底座对齐', rightNavTitle: '高危桩号已重点标记', rightNavMsg: '已关联 15+年年报高填方病史，持续监测深层应变…', rightNavFoot: '零碳微网：削峰降费运行中',
-            rightOutClass: 'outcome-right-ready', rightOutTitle: '事前定向体检：不再把致命隐患当小修', rightOutSub: '把沉睡的年报变成 AI 判断先验，精准盯防高危点位', rightStatsShow: false
+            rightKpi: '底座锚定盯防', rightKpiPending: true,
+            rFiberCol: '#0284c7', rDivertOp: 0.25, rGateOp: 0, rCollapse: 0,
+            rCarX: 'translate(148, 24)', rCarLbl: '正常护航', rHubLbl: '零碳微网：常态削峰',
+            rWavePts: '12,115 50,115 90,114 130,115 170,114 210,115 260,114 310,115 360,114',
+            rWaveCol: '#0284c7', rWaveLbl: '实时应变波形：6 με 定向加密采样',
+            rPill: '6 με ↑', rPillClass: 'p-ok',
+            rMapMode: 'blue', rMapHtml: '年报桩号已对齐<br><span style="font-size:10px;opacity:0.9;">高填方+暗涵定向加密</span>',
+            rPushPct: '15%', rPushLbl: '已开启加密'
         },
         {
-            clock: '01:25:00',
-            delta: '事发前 35 分钟 · 因果定性',
-            leftBadge: '地下潜蚀 · 无监测黑箱',
-            leftWeather: '深夜暴雨 · 基底渗流加剧',
-            leftSeepOpacity: 0.85,
-            leftCrackOffset: 45,
-            leftCollapse: 0,
-            leftTruckAnim: 'translate(165, 61)',
-            leftTruckSpeed: '80 km/h 雨夜直行',
-            leftSysDesc: '• 暴雨潜蚀高填方基底暗涵，地表尚无明显坍塌迹象；<br>• 孤立传感器（即便有）也难区分正常扰动与结构失稳。',
-            leftGapTag: '卡点：规划/工程/养护/运营与应急委办不敢发预警',
-            leftNavMode: 'safe-green', leftNavTag: '绿线 · 正常', leftNavRoute: '前方仍显示绿色畅通', leftNavMsg: '路面暂未中断，既有阻断上报渠道无法触发…', leftNavFoot: '交通部阻断报送：未达事后上报条件',
-            leftOutClass: 'outcome-left-idle', leftOutTitle: '致命 35 分钟悄然流逝：内部零判断', leftOutSub: '剪切面正在地下快速贯通，车流毫无察觉', leftStatsShow: false,
+            clock: '01:25:00', gap: '事发前 35 分',
+            leftKpi: '内部黑箱恶化', leftKpiPending: true,
+            lSeep: 0.85, lCrack: 45, lCollapse: 0, lCarX: 'translate(105, 24)', lCarOp: 1, lCarLbl: '80km/h',
+            lSceneLbl: '暴雨潜蚀暗涵 · 地下剪切滑移扩展',
+            lMapMode: 'green', lMapHtml: '高德/百度：仍显示绿灯<br><span style="font-size:10px;opacity:0.85;">地表无异状，不敢发预警</span>',
+            lTelStatus: '缺物证', lTelFoot: '规划/工程/养护/运营未联动',
 
-            rightBadge: '28 με 突变 · AI 长链推理',
-            fiberClass: 'fiber-dense',
-            strainColor: '#ef4444', strainText: '异常 28 με !（突破阈值）', strainBadge: '28 με !', strainHigh: true,
-            litNodes: 5,
-            rightAiDesc: '<strong>【一筋】</strong>测得 28 με 突变，<strong>【一机】</strong>串联“年报高填方→暗涵渗流→积水→重卡动载→剪切贯通”，输出<strong>带物理实据、可免责</strong>预警！',
-            pushWidth: '55%', pushTimeTxt: '因果定性完成 · 签发指令',
-            vmsText: '高危预警中', vmsColor: '#fbbf24',
-            stopGate: 0, rightCollapse: 0,
-            rightTruckTransform: 'translate(195, 61)', rightTruckTag: '即将接收分流指令',
-            divertOpacity: 0.5, microgridTxt: '准备应急功率池',
-            rightNavMode: 'divert-amber', rightNavTag: 'AI 定性完成', rightNavTitle: '生成带物证高危预警包', rightNavMsg: '桩号 KXX+XXX 深层失稳风险确认，正在接入白名单通道…', rightNavFoot: '零碳微网：启动应急预留模式',
-            rightOutClass: 'outcome-right-ready', rightOutTitle: '补齐“事前判断”：有物证、敢签发、可免责', rightOutSub: '距路基坍塌还有整整 35 分钟黄金窗口', rightStatsShow: false
+            rightKpi: '提前 35 分定性 ✓', rightKpiPending: false,
+            rFiberCol: '#dc2626', rDivertOp: 0.55, rGateOp: 0, rCollapse: 0,
+            rCarX: 'translate(132, 24)', rCarLbl: '准备减速', rHubLbl: '微网：准备应急功率池',
+            rWavePts: '12,115 50,115 90,114 130,115 170,113 210,112 245,92 275,90 360,91',
+            rWaveCol: '#dc2626', rWaveLbl: '⚠ 28 με 突变！AI 因果推理定性失稳',
+            rPill: '28 με !', rPillClass: 'p-strain',
+            rMapMode: 'blue', rMapHtml: 'AI 因果定性完成<br><span style="font-size:10px;opacity:0.9;">生成带物证可免责指令</span>',
+            rPushPct: '55%', rPushLbl: '正在接入白名单'
         },
         {
-            clock: '01:25:10',
-            delta: '事发前 34分50秒 · 10秒直达',
-            leftBadge: '零预警 · 车流继续涌入',
-            leftWeather: '深夜暴雨 · 剪切接近贯通',
-            leftSeepOpacity: 0.95,
-            leftCrackOffset: 15,
-            leftCollapse: 0,
-            leftTruckAnim: 'translate(260, 61)',
-            leftTruckSpeed: '80 km/h 驶向断崖点',
-            leftSysDesc: '• 因无事前发布指令，百度、高德地图保持全绿正常通行；<br>• 路段情报板无任何封控警示，交警路政未介入。',
-            leftGapTag: '卡点：既有通道只能等坍塌后“事后报送”',
-            leftNavMode: 'safe-green', leftNavTag: '绿线 · 误导', leftNavRoute: '导航继续推荐高速通过', leftNavMsg: '雨夜视线受阻，司机按正常车速继续向前…', leftNavFoot: '交通部阻断报送：无推送',
-            leftOutClass: 'outcome-left-idle', leftOutTitle: '最后 34 分钟防线失守', leftOutSub: '几十辆车仍在雨夜沿着导航直奔塌方危险区', leftStatsShow: false,
+            clock: '01:25:10', gap: '10 秒事前阻断',
+            leftKpi: '防线失守中…', leftKpiPending: true,
+            lSeep: 0.95, lCrack: 15, lCollapse: 0, lCarX: 'translate(168, 24)', lCarOp: 1, lCarLbl: '高速驶近',
+            lSceneLbl: '临近贯通 · 车流仍在雨夜高速涌入',
+            lMapMode: 'green', lMapHtml: '高德/百度：绿线误导<br><span style="font-size:10px;opacity:0.85;">未发生阻断，通道不发</span>',
+            lTelStatus: '无信号', lTelFoot: '交通部阻断报送：未触发',
 
-            rightBadge: '10 秒直推 · 既有通道升级',
-            fiberClass: 'fiber-dense',
-            strainColor: '#ef4444', strainText: '28 με 持续报警（物证留痕）', strainBadge: '28 με !', strainHigh: true,
-            litNodes: 5,
-            rightAiDesc: '经既有<strong>交通部阻断报送授权白名单</strong>，<strong>【一机】10 秒内</strong>直推图商 AI 导航，把“事后阻断通道”升级为<strong>事前避险通道</strong>！',
-            pushWidth: '100%', pushTimeTxt: '✓ 10 秒直达图商/交管/服务区',
-            vmsText: '前方封控分流', vmsColor: '#ef4444',
-            stopGate: 1, rightCollapse: 0,
-            rightTruckTransform: 'translate(145, 61)', rightTruckTag: '提前减速准备进站',
-            divertOpacity: 1, microgridTxt: '应急功率池已就绪',
-            rightNavMode: 'danger-red', rightNavTag: '10秒全屏标红', rightNavTitle: '⚠ AI 语音强警示：前方高危封控', rightNavMsg: '“前方路基深层失稳高危，已自动重算路线，请就近进服务区避险！”', rightNavFoot: '零碳微网：暂停外售，预留保供电',
-            rightOutClass: 'outcome-right-ready', rightOutTitle: '10 秒跨端阻断：图商 + 情报板 + 交管同步切红', rightOutSub: '在路基彻底垮塌前 34 分钟锁住危险路段入口', rightStatsShow: false
+            rightKpi: '10 秒全网切红 ✓', rightKpiPending: false,
+            rFiberCol: '#dc2626', rDivertOp: 1, rGateOp: 1, rCollapse: 0,
+            rCarX: 'translate(98, 24)', rCarLbl: '减速改道', rHubLbl: '微网：暂停外售保供',
+            rWavePts: '12,115 50,115 90,114 130,115 170,113 210,110 245,88 275,86 360,86',
+            rWaveCol: '#dc2626', rWaveLbl: '物证锁存：10 秒白名单直推图商+交管',
+            rPill: '28 με !', rPillClass: 'p-strain',
+            rMapMode: 'red', rMapHtml: '⚠ 图商 AI 导航标红警示<br><span style="font-size:10px;">语音强提醒：前方封控分流</span>',
+            rPushPct: '100%', rPushLbl: '✓ 10 秒直达'
         },
         {
-            clock: '01:40:00',
-            delta: '事发前 20 分钟 · 避险保供',
-            leftBadge: '雨夜失明 · 接近临界',
-            leftWeather: '深夜暴雨 · 塌方前最后 20 分钟',
-            leftSeepOpacity: 1,
-            leftCrackOffset: 2,
-            leftCollapse: 0,
-            leftTruckAnim: 'translate(320, 61)',
-            leftTruckSpeed: '即将冲入高危区',
-            leftSysDesc: '• 毫无征兆的情况下，多辆社会车辆与重卡先后逼近深谷高填方路段；<br>• 无人知道 20 分钟后路面将整体垮塌。',
-            leftGapTag: '卡点：无车端警示，无服务区导流，无可救时间窗',
-            leftNavMode: 'safe-green', leftNavTag: '绿线 · 危险', leftNavRoute: '导航仍显示“前方畅通”', leftNavMsg: '距事故点不足 20 分钟车程，车速未降…', leftNavFoot: '交通部阻断报送：未触发',
-            leftOutClass: 'outcome-left-idle', leftOutTitle: '不可逆倒计时：高危路段仍在通车', leftOutSub: '距离 02:00:00 坍塌仅剩 20 分钟', leftStatsShow: false,
+            clock: '01:40:00', gap: '事发前 20 分',
+            leftKpi: '倒计时最后 20 分', leftKpiPending: true,
+            lSeep: 1, lCrack: 2, lCollapse: 0, lCarX: 'translate(214, 24)', lCarOp: 1, lCarLbl: '直奔塌方点',
+            lSceneLbl: '临界滑移 · 几十辆车已逼近填方区',
+            lMapMode: 'green', lMapHtml: '高德/百度：仍显示畅通<br><span style="font-size:10px;opacity:0.85;">无可触达车端的阻断方式</span>',
+            lTelStatus: '失明', lTelFoot: '距 02:00 塌方仅剩 20 分钟',
 
-            rightBadge: '进站避险 · 微网保供',
-            fiberClass: 'fiber-dense',
-            strainColor: '#f59e0b', strainText: '持续监测 · 危险区已清车', strainBadge: '34 με !', strainHigh: true,
-            litNodes: 5,
-            rightAiDesc: '重卡沿图商 AI 改道指令驶入<strong>大槐零碳服务区模式微网</strong>避险；<strong>【一机】</strong>指令微网切入<strong>应急保供池</strong>保障补能与安全停靠。',
-            pushWidth: '100%', pushTimeTxt: '✓ 在途车流已全部截留分流',
-            vmsText: '危险区已封控', vmsColor: '#ef4444',
-            stopGate: 1, rightCollapse: 0,
-            rightTruckTransform: 'translate(38, 61)', rightTruckTag: '已进服务区安全避险 ✓',
-            divertOpacity: 1, microgridTxt: '⚡ 应急保供池运行中',
-            rightNavMode: 'divert-amber', rightNavTag: '已安全导流', rightNavTitle: '已引导驶入零碳服务区避险', rightNavMsg: '前方 KXX+XXX 路段已清空禁行；服务区充电/停车位引导已就绪。', rightNavFoot: '零碳微网：应急保供不断电',
-            rightOutClass: 'outcome-right-ready', rightOutTitle: '提前 20 分钟完成“清路面 + 服务区保供”', rightOutSub: '危险路段前方进入零车辆状态，重卡安稳补能停靠', rightStatsShow: false
+            rightKpi: '路面已提前清空 ✓', rightKpiPending: false,
+            rFiberCol: '#d97706', rDivertOp: 1, rGateOp: 1, rCollapse: 0,
+            rCarX: 'translate(42, 24)', rCarLbl: '进站避险 ✓', rHubLbl: '⚡ 应急保供池运行中',
+            rWavePts: '12,115 50,115 90,114 130,115 170,112 210,108 245,84 275,83 360,83',
+            rWaveCol: '#d97706', rWaveLbl: '34 με 持续预警 · 在途重卡已全部截流',
+            rPill: '已清路 ✓', rPillClass: 'p-ok',
+            rMapMode: 'blue', rMapHtml: '已引导驶入服务区避险<br><span style="font-size:10px;opacity:0.9;">高危段进入零车辆状态</span>',
+            rPushPct: '100%', rPushLbl: '✓ 全量分流完成'
         },
         {
-            clock: '02:00:00',
-            delta: '事发时刻 · 生死对照',
-            leftBadge: '惨剧发生 · 事后报送才启动',
-            leftWeather: '02:00:00 · 17.9米路基塌陷',
-            leftSeepOpacity: 1,
-            leftCrackOffset: 0,
-            leftCollapse: 1,
-            leftTruckAnim: 'translate(362, 130)',
-            leftTruckSpeed: '',
-            leftSysDesc: '• 17.9 米路基突然坍塌；事后应急与交管接入救援并按交通部制度<strong>事后报送阻断</strong>，图商随后标红。<br>• <strong>但事前未拦住，悲剧已无法挽回。</strong>',
-            leftGapTag: '教训：事后阻断报送只能善后救援，救不了事前生命',
-            leftNavMode: 'danger-red', leftNavTag: '事后标红', leftNavRoute: '02:00 后才事后标红中断', leftNavMsg: '事后阻断信息上报生效，后续车辆绕行，但事故已酿成。', leftNavFoot: '事后报送：悲剧发生后才触发',
-            leftOutClass: 'outcome-left-crash', leftOutTitle: '传统“事后”模式结果：重大伤亡惨剧', leftOutSub: '17.9 米路基坍塌 · 事后阻断报送无法避免事前灾难', leftStatsShow: true,
+            clock: '02:00:00', gap: '事发时刻 · 结局对照',
+            leftKpi: '23 车坠落 · 48 遇难', leftKpiPending: false,
+            lSeep: 1, lCrack: 0, lCollapse: 1, lCarX: 'translate(240, 24)', lCarOp: 0, lCarLbl: '',
+            lSceneLbl: '02:00 路基垮塌 · 事后报送才启动',
+            lMapMode: 'red', lMapHtml: '02:00 后才事后标红<br><span style="font-size:10px;">仅能用于善后与后续绕行</span>',
+            lTelStatus: '事后激活', lTelFoot: '悲剧已成，无法事前救命',
 
-            rightBadge: '零伤亡验证 · 以电养灾闭环',
-            fiberClass: 'fiber-dense',
-            strainColor: '#10b981', strainText: '塌方物证自动留存归档', strainBadge: '已归档 ✓', strainHigh: false,
-            litNodes: 5,
-            rightAiDesc: '同样时刻发生路基坍塌，但前方早已清空！<strong>处置档案自动回写 15+ 年年报与免责台账</strong>，常态靠微网运营利润反哺运维 ↺ 回到①。',
-            pushWidth: '100%', pushTimeTxt: '✓ 全流程事前闭环验证通过',
-            vmsText: '禁行护栏生效', vmsColor: '#4ade80',
-            stopGate: 1, rightCollapse: 1,
-            rightTruckTransform: 'translate(38, 61)', rightTruckTag: '全员服务区安全停留 ✓',
-            divertOpacity: 1, microgridTxt: '常态收益反哺运维 ↺',
-            rightNavMode: 'divert-amber', rightNavTag: '零伤亡避险', rightNavTitle: '高危区事前清空 · 零车辆误入', rightNavMsg: '已联动更新年报地灾台账与保险风控记录，实现免责与闭环归档。', rightNavFoot: '以电养灾：微网盈利反哺长效运维',
-            rightOutClass: 'outcome-right-win', rightOutTitle: '路基同样坍塌 · 事前清空实现“零坠落、零伤亡”', rightOutSub: '以年报语义库定基座 × 【一机】做事前判断 × 10秒通图商 = 护住生命线', rightStatsShow: true
+            rightKpi: '0 坠落 · 0 伤亡', rightKpiPending: false,
+            rFiberCol: '#059669', rDivertOp: 1, rGateOp: 1, rCollapse: 1,
+            rCarX: 'translate(42, 24)', rCarLbl: '全员安全 ✓', rHubLbl: '微网盈利养灾 ↺',
+            rWavePts: '12,115 50,115 90,114 130,115 170,112 210,108 245,84 275,83 360,83',
+            rWaveCol: '#059669', rWaveLbl: '实证闭环归档：自动更新年报与免责台账',
+            rPill: '0 伤亡 ✓', rPillClass: 'p-ok',
+            rMapMode: 'blue', rMapHtml: '高危区零误入 · 零伤亡<br><span style="font-size:10px;opacity:0.9;">以电养灾反哺运维 ↺ 回到①</span>',
+            rPushPct: '100%', rPushLbl: '✓ 事前闭环验证'
         }
     ];
 
-    let curStep = 0;
-    let timer = null;
-    let isPlaying = false;
+    let cur = 0, timer = null, playing = false;
 
-    function renderStep(idx) {
-        curStep = idx;
-        const s = steps[idx];
+    function render(idx) {
+        cur = idx;
+        const f = frames[idx];
 
-        // 顶部时钟与按钮高亮
-        document.getElementById('clockTime').textContent = s.clock;
-        document.getElementById('clockDelta').textContent = s.delta;
-        document.getElementById('stepIndicator').textContent = `${idx + 1} / ${steps.length}`;
-        document.querySelectorAll('.step-btn').forEach((btn, i) => {
-            btn.classList.toggle('active', i === idx);
-            btn.classList.toggle('done', i < idx);
+        document.getElementById('clockVal').textContent = f.clock;
+        document.getElementById('clockGap').textContent = f.gap;
+
+        document.querySelectorAll('.rail-step').forEach((el, i) => {
+            el.classList.toggle('active', i === idx);
+            el.classList.toggle('done', i < idx);
+        });
+        document.querySelectorAll('#leftList .tl-item').forEach((el, i) => {
+            el.classList.toggle('active', i === idx);
+            el.classList.toggle('done', i < idx);
+        });
+        document.querySelectorAll('#rightList .tl-item').forEach((el, i) => {
+            el.classList.toggle('active', i === idx);
+            el.classList.toggle('done', i < idx);
         });
 
         // 左屏更新
-        document.getElementById('leftBadge').textContent = s.leftBadge;
-        document.getElementById('leftWeather').textContent = s.leftWeather;
-        document.getElementById('leftSeepage').setAttribute('opacity', s.leftSeepOpacity);
-        document.getElementById('leftCrack').style.transition = 'stroke-dashoffset 0.9s ease';
-        document.getElementById('leftCrack').setAttribute('stroke-dashoffset', s.leftCrackOffset);
-        document.getElementById('leftCollapseGroup').setAttribute('opacity', s.leftCollapse);
-        document.getElementById('leftBlindTxt').setAttribute('opacity', s.leftCollapse ? 0 : 1);
-        const leftTruck = document.getElementById('leftTruck');
-        leftTruck.style.transition = 'transform 0.9s ease, opacity 0.3s';
-        leftTruck.setAttribute('transform', s.leftTruckAnim);
-        leftTruck.setAttribute('opacity', s.leftCollapse ? 0 : 1);
-        document.getElementById('leftTruckSpeed').textContent = s.leftTruckSpeed;
-
-        document.getElementById('leftSysDesc').innerHTML = s.leftSysDesc;
-        document.getElementById('leftGapTag').textContent = s.leftGapTag;
-
-        const leftNavSim = document.getElementById('leftNavSim');
-        leftNavSim.className = `nav-sim ${s.leftNavMode}`;
-        document.getElementById('leftNavScreen').className = `nav-screen ${s.leftNavMode === 'danger-red' ? 'alert-mode' : ''}`;
-        document.getElementById('leftNavTag').textContent = s.leftNavTag;
-        document.getElementById('leftNavRoute').textContent = s.leftNavRoute;
-        document.getElementById('leftNavRoute').style.color = s.leftNavMode === 'danger-red' ? '#fef08a' : '#4ade80';
-        document.getElementById('leftNavMsg').textContent = s.leftNavMsg;
-        document.getElementById('leftNavFoot').textContent = s.leftNavFoot;
-
-        document.getElementById('leftOutcome').className = `outcome-box ${s.leftOutClass}`;
-        document.getElementById('leftOutTitle').textContent = s.leftOutTitle;
-        document.getElementById('leftOutSub').textContent = s.leftOutSub;
-        document.getElementById('leftStats').style.display = s.leftStatsShow ? 'flex' : 'none';
+        const lKpi = document.getElementById('leftKpi');
+        lKpi.textContent = f.leftKpi;
+        lKpi.classList.toggle('pending', f.leftKpiPending);
+        document.getElementById('lSeep').setAttribute('opacity', f.lSeep);
+        document.getElementById('lCrack').setAttribute('stroke-dashoffset', f.lCrack);
+        document.getElementById('lCollapse').setAttribute('opacity', f.lCollapse);
+        document.getElementById('lCar').setAttribute('transform', f.lCarX);
+        document.getElementById('lCar').setAttribute('opacity', f.lCarOp);
+        document.getElementById('lCarLbl').textContent = f.lCarLbl;
+        document.getElementById('lSceneLbl').textContent = f.lSceneLbl;
+        const lMap = document.getElementById('lMapChip');
+        lMap.className = `map-chip ${f.lMapMode}`;
+        lMap.innerHTML = f.lMapHtml;
+        document.getElementById('lTelStatus').textContent = f.lTelStatus;
+        document.getElementById('lTelFoot').textContent = f.lTelFoot;
 
         // 右屏更新
-        document.getElementById('rightBadge').textContent = s.rightBadge;
-        const fiber = document.getElementById('fiberLine');
-        fiber.setAttribute('class', s.fiberClass);
-        fiber.setAttribute('stroke', s.strainColor);
-        document.getElementById('strainHotspot').setAttribute('fill', s.strainColor);
-        document.getElementById('strainPopup').textContent = s.strainText;
-        document.getElementById('strainPopup').setAttribute('fill', s.strainHigh ? '#fca5a5' : '#fde68a');
-
-        const badge = document.getElementById('strainBadge');
-        badge.textContent = s.strainBadge;
-        badge.className = `strain-val ${s.strainHigh ? 'high' : ''}`;
-
-        document.querySelectorAll('#chainNodes .c-node').forEach((n, i) => {
-            n.classList.toggle('lit', i < s.litNodes);
-        });
-        document.getElementById('rightAiDesc').innerHTML = s.rightAiDesc;
-        document.getElementById('pushBar').style.width = s.pushWidth;
-        document.getElementById('pushTimeTxt').textContent = s.pushTimeTxt;
-
-        document.getElementById('vmsText').textContent = s.vmsText;
-        document.getElementById('vmsText').setAttribute('fill', s.vmsColor);
-        document.getElementById('stopGate').setAttribute('opacity', s.stopGate);
-        document.getElementById('rightCollapseGroup').setAttribute('opacity', s.rightCollapse);
-
-        const rightTruck = document.getElementById('rightTruck');
-        rightTruck.setAttribute('transform', s.rightTruckTransform);
-        document.getElementById('rightTruckTag').textContent = s.rightTruckTag;
-        document.getElementById('divertArrow').setAttribute('opacity', s.divertOpacity);
-        document.getElementById('microgridTxt').textContent = s.microgridTxt;
-
-        const rightNavSim = document.getElementById('rightNavSim');
-        rightNavSim.className = `nav-sim ${s.rightNavMode}`;
-        document.getElementById('rightNavScreen').className = `nav-screen ${s.rightNavMode === 'danger-red' ? 'alert-mode' : ''}`;
-        document.getElementById('rightNavTag').textContent = s.rightNavTag;
-        document.getElementById('rightNavTitle').textContent = s.rightNavTitle;
-        document.getElementById('rightNavTitle').style.color = s.rightNavMode === 'danger-red' ? '#fef08a' : '#38bdf8';
-        document.getElementById('rightNavMsg').textContent = s.rightNavMsg;
-        document.getElementById('rightNavFoot').textContent = s.rightNavFoot;
-
-        document.getElementById('rightOutcome').className = `outcome-box ${s.rightOutClass}`;
-        document.getElementById('rightOutTitle').textContent = s.rightOutTitle;
-        document.getElementById('rightOutSub').textContent = s.rightOutSub;
-        document.getElementById('rightStats').style.display = s.rightStatsShow ? 'flex' : 'none';
+        const rKpi = document.getElementById('rightKpi');
+        rKpi.textContent = f.rightKpi;
+        rKpi.classList.toggle('pending', f.rightKpiPending);
+        document.getElementById('rFiber').setAttribute('stroke', f.rFiberCol);
+        document.getElementById('rNode').setAttribute('fill', f.rFiberCol);
+        document.getElementById('rDivert').setAttribute('opacity', f.rDivertOp);
+        document.getElementById('rGate').setAttribute('opacity', f.rGateOp);
+        document.getElementById('rCollapse').setAttribute('opacity', f.rCollapse);
+        document.getElementById('rCar').setAttribute('transform', f.rCarX);
+        document.getElementById('rCarLbl').textContent = f.rCarLbl;
+        document.getElementById('rHubLbl').textContent = f.rHubLbl;
+        document.getElementById('rWave').setAttribute('points', f.rWavePts);
+        document.getElementById('rWave').setAttribute('stroke', f.rWaveCol);
+        document.getElementById('rWaveLbl').textContent = f.rWaveLbl;
+        const pill = document.getElementById('rStrainPill');
+        pill.textContent = f.rPill;
+        pill.className = `inline-pill ${f.rPillClass}`;
+        const rMap = document.getElementById('rMapChip');
+        rMap.className = `map-chip ${f.rMapMode}`;
+        rMap.innerHTML = f.rMapHtml;
+        document.getElementById('rPushBar').style.width = f.rPushPct;
+        document.getElementById('rPushLbl').textContent = f.rPushLbl;
     }
 
-    function goStep(idx) {
-        stopPlay();
-        renderStep(idx);
-    }
-    function nextStep() {
-        stopPlay();
-        renderStep((curStep + 1) % steps.length);
-    }
-    function prevStep() {
-        stopPlay();
-        renderStep((curStep - 1 + steps.length) % steps.length);
-    }
     function stopPlay() {
         if (timer) { clearInterval(timer); timer = null; }
-        isPlaying = false;
-        document.getElementById('playBtn').textContent = '▶ 自动推演对比';
+        playing = false;
+        const b = document.getElementById('playBtn');
+        b.textContent = '▶ 自动推演';
+        b.classList.remove('playing');
     }
+    function goStep(i) { stopPlay(); render(i); }
+    function stepMove(d) { stopPlay(); render((cur + d + frames.length) % frames.length); }
     function togglePlay() {
-        if (isPlaying) {
-            stopPlay();
-            return;
-        }
-        isPlaying = true;
-        document.getElementById('playBtn').textContent = '⏸ 暂停推演';
-        if (curStep === steps.length - 1) renderStep(0);
+        if (playing) { stopPlay(); return; }
+        playing = true;
+        const b = document.getElementById('playBtn');
+        b.textContent = '⏸ 暂停';
+        b.classList.add('playing');
+        if (cur === frames.length - 1) render(0);
         timer = setInterval(() => {
-            if (curStep < steps.length - 1) {
-                renderStep(curStep + 1);
-            } else {
-                stopPlay();
-            }
-        }, 3800);
+            if (cur < frames.length - 1) render(cur + 1);
+            else stopPlay();
+        }, 3400);
     }
 
     document.addEventListener('keydown', (e) => {
         if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
-        if (e.code === 'ArrowRight') nextStep();
-        if (e.code === 'ArrowLeft') prevStep();
+        if (e.code === 'ArrowRight') stepMove(1);
+        if (e.code === 'ArrowLeft') stepMove(-1);
         if (['1','2','3','4','5'].includes(e.key)) goStep(Number(e.key) - 1);
     });
 
-    // 初始渲染第0步
-    renderStep(0);
+    render(0);
 </script>
 </body>
 </html>
