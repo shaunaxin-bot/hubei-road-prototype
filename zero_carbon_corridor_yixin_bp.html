@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商业计划书 - “路—车—桩—网”交能融合 AI 智能硬件与【一芯】可复制控能模组产业化</title>
+    <style>
+        :root {
+            --ink: #0f172a;
+            --slate: #334155;
+            --muted: #64748b;
+            --obsidian: #0b1120;
+            --obsidian-2: #111c33;
+            --emerald: #059669;
+            --emerald-bright: #10b981;
+            --emerald-soft: #ecfdf5;
+            --emerald-border: #a7f3d0;
+            --amber: #d97706;
+            --amber-soft: #fffbeb;
+            --bg-canvas: #eef2f6;
+            --line: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            font-size: 12.5px;
+            line-height: 1.48;
+            color: var(--slate);
+            background: var(--bg-canvas);
+            padding: 12px 10px 24px;
+        }
+        .deck {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .slide {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+            border: 1px solid rgba(15, 23, 42, 0.06);
+        }
+
+        /* P1 黑金绿能风投封面 */
+        .slide-cover {
+            background: radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
+                        linear-gradient(135deg, #070b14 0%, var(--obsidian) 52%, #0f2922 100%);
+            color: #ffffff;
+            padding: 22px 28px 20px;
+            position: relative;
+        }
+        .cover-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .cover-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #6ee7b7;
+            letter-spacing: 0.6px;
+        }
+        .cover-kicker::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--emerald-bright);
+            box-shadow: 0 0 8px var(--emerald-bright);
+        }
+        .cover-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 0.8px;
+        }
+        .slide-cover h1 {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+        .cover-lead {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.55;
+            max-width: 980px;
+            margin-bottom: 14px;
+        }
+        .cover-lead strong { color: #6ee7b7; font-weight: 600; }
+        .cover-stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .c-stat {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 7px 10px;
+        }
+        .c-stat-val {
+            font-size: 13.8px;
+            font-weight: 700;
+            color: #34d399;
+            margin-bottom: 1px;
+        }
+        .c-stat-lbl {
+            font-size: 10.5px;
+            color: #94a3b8;
+        }
+
+        /* 通用内页头部：极简风投排版 */
+        .slide-head {
+            padding: 11px 24px 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+        .head-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .s-idx {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--emerald);
+            background: var(--emerald-soft);
+            border: 1px solid var(--emerald-border);
+            padding: 1px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+        }
+        .s-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -0.1px;
+        }
+        .s-en {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .slide-body {
+            padding: 12px 24px 14px;
+        }
+
+        /* 栅格与现代无框微阴影卡片 */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 9px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 9px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 9px; }
+        .panel {
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 9px 11px;
+        }
+        .panel-dark {
+            background: var(--obsidian);
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 9px 11px;
+            border: 1px solid #1e293b;
+        }
+        .panel-dark .p-head { color: #6ee7b7; }
+        .panel-dark p, .panel-dark li { color: #cbd5e1; }
+        .panel-mint {
+            background: var(--emerald-soft);
+            border: 1px solid var(--emerald-border);
+            border-radius: 8px;
+            padding: 9px 11px;
+        }
+        .p-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+        .p-head {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .pill {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .pl-mint { background: #d1fae5; color: #065f46; }
+        .pl-slate { background: #e2e8f0; color: #334155; }
+        .pl-amber { background: #fef3c7; color: #92400e; }
+        .pl-rose { background: #ffe4e6; color: #9f1239; }
+        .panel p, .panel li, .panel-mint p, .panel-mint li, .panel-dark p, .panel-dark li {
+            font-size: 12px;
+            line-height: 1.46;
+        }
+        .panel ul, .panel-mint ul, .panel-dark ul { padding-left: 15px; margin-top: 2px; }
+        .panel li, .panel-mint li, .panel-dark li { margin-bottom: 2px; }
+
+        /* 横向极简流程条 */
+        .flow-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            background: var(--obsidian-2);
+            color: #f8fafc;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 9px;
+            font-size: 12px;
+        }
+        .flow-step {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .flow-step.em {
+            background: var(--emerald);
+            border-color: var(--emerald-bright);
+            color: #ffffff;
+        }
+        .flow-arr { color: #34d399; font-weight: 800; }
+
+        /* 现代无竖线极简表格 */
+        table.clean-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 9px;
+            font-size: 12px;
+        }
+        table.clean-tbl th {
+            text-align: left;
+            padding: 6px 9px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            border-bottom: 1.5px solid var(--ink);
+            background: #ffffff;
+        }
+        table.clean-tbl td {
+            padding: 6px 9px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+        table.clean-tbl tr:last-child td { border-bottom: none; }
+        .em-num { color: var(--emerald); font-weight: 800; }
+        .sub { display: block; color: var(--muted); font-size: 10.8px; margin-top: 1px; }
+
+        /* 大数字指标条 */
+        .metric-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .metric-card {
+            border-left: 3px solid var(--emerald);
+            background: #f8fafc;
+            padding: 7px 11px;
+            border-radius: 0 7px 7px 0;
+        }
+        .m-val {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+        .m-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+            font-weight: 600;
+        }
+
+        /* 底部洞察条 */
+        .insight {
+            background: var(--obsidian);
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 13px;
+            font-size: 12px;
+            line-height: 1.48;
+        }
+        .insight strong { color: #34d399; }
+        .note-bar {
+            background: var(--amber-soft);
+            border: 1px solid #fde68a;
+            color: #78350f;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 11.8px;
+            line-height: 1.46;
+        }
+
+        @media (max-width: 880px) {
+            .cover-stats, .grid-2, .grid-3, .grid-4, .metric-row { grid-template-columns: 1fr; }
+            .slide-cover, .slide-head, .slide-body { padding-left: 18px; padding-right: 18px; }
+        }
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .deck { gap: 14px; }
+            .slide { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; page-break-inside: avoid; }
+            .slide-cover, .panel-dark, .flow-strip, .insight, .s-idx, .pill {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="deck">
+
+    <!-- P1 封面 -->
+    <section class="slide slide-cover">
+        <div class="cover-meta">
+            <span class="cover-kicker">交能融合与边端控能 · 商业计划书</span>
+            <span class="cover-num">01 / 10</span>
+        </div>
+        <h1>“路—车—桩—网”交能融合 AI 智能硬件与【一芯】可复制控能模组产业化</h1>
+        <p class="cover-lead">
+            依托 <strong>“公交集团 / 交投集团合资公司 × 奇瑞开阳实验室协同”</strong>，以 <strong>【一筋】物理感知 + 【一机】内网 AI 大脑 + 唯一标准化【一芯】边端控能模组（一芯复用 N 站）</strong>，率先切入全国 <strong>55.14 万辆新能源公交场站</strong> 与 <strong>重卡零碳走廊</strong>，实现单站省电防灾与跨站点大规模复制上量。
+        </p>
+        <div class="cover-stats">
+            <div class="c-stat">
+                <div class="c-stat-val">1+1+1×N</div>
+                <div class="c-stat-lbl">唯一标准【一芯】复用 N 站</div>
+            </div>
+            <div class="c-stat">
+                <div class="c-stat-val">1.5～2 年</div>
+                <div class="c-stat-lbl">单站静态回本周期</div>
+            </div>
+            <div class="c-stat">
+                <div class="c-stat-val">15%～20%</div>
+                <div class="c-stat-lbl">场站需量电费降幅</div>
+            </div>
+            <div class="c-stat">
+                <div class="c-stat-val">2 万+ 站</div>
+                <div class="c-stat-lbl">奇瑞 2029 V2G 远期出口</div>
+            </div>
+            <div class="c-stat">
+                <div class="c-stat-val">300～500 万</div>
+                <div class="c-stat-lbl">本轮融资（投前锚定 3,000 万）</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- P2 行业痛点 -->
+    <section class="slide">
+        <div class="slide-head">
+            <div class="head-title-wrap">
+                <span class="s-idx">P02</span>
+                <span class="s-title">行业痛点：为什么别人做不成“路—车—桩—网”？</span>
+            </div>
+            <span class="s-en">刚需与空白</span>
+        </div>
+        <div class="slide-body">
+            <div class="grid-3">
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">1. 场站算不清需量账</span>
+                        <span class="pill pl-amber">运营痛点</span>
+                    </div>
+                    <p>传统充电桩与储能控制芯片“只看电流电压、不看车流与公交排班”。公交集中返站与重卡波峰叠加，导致变压器<strong>需量电费居高不下</strong>，普通电站只能困在低毛利电价差内卷。</p>
+                </div>
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">2. 大功率快充安全盲区</span>
+                        <span class="pill pl-rose">安全痛点</span>
+                    </div>
+                    <p>纯电公交与电动重卡高倍率快充下，场坪地下高压电缆温升、地面反复碾压沉降缺乏实时物理实据；一旦过热击穿引发停运，缺少<strong>桩端毫秒级硬件急停联锁</strong>。</p>
+                </div>
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">3. 国资敏感墙阻断外部玩家</span>
+                        <span class="pill pl-slate">体制痛点</span>
+                    </div>
+                    <p>公路资产、交调车流与公交排班内网均属<strong>国资高度敏感数据</strong>，限制极多。纯车企、纯桩企和第三方算法公司根本<strong>碰不了“路”与内网</strong>，拿不到上游负荷预测。</p>
+                </div>
+            </div>
+            <div class="insight">
+                <strong>破局逻辑：</strong>不与车企或桩企在红海硬拼单机硬件，而是通过<strong>与公交集团/交投成立合资公司</strong>驻留内网守住合规红线，再用【一机】输出干净脱敏的预测指令赋能唯一标准化<strong>【一芯】</strong>，把“路与排班”的稀缺价值变现为省电与批量装机。
+            </div>
+        </div>
+    </section>
+
+    <!-- P3 产品形态与协同架构 -->
+    <section class="slide">
+        <div class="slide-head">
+            <div class="head-title-wrap">
+                <span class="s-idx">P03</span>
+                <span class="s-title">产品形态与“1+1+1×N”协同架构：一筋 + 一机 + 一芯（一芯复用 N 站）</span>
+            </div>
+            <span class="s-en">产品与协同架构</span>
+        </div>
+        <div class="slide-body">
+            <div class="flow-strip">
+                <strong>“1+1+1×N”协同链路：</strong>
+                <span class="flow-step">【一筋】场坪/路基无源感知</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-step">【一机】合资内网大脑（含调制解调·脱敏指令）</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-step em">【一芯】唯一标准控能模组 × 复用 N 座场站/V2G 站上量</span>
+            </div>
+            <div class="grid-3">
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">【一筋】光纤智慧筋</span>
+                        <span class="pill pl-mint">已定型 · 物理神经</span>
+                    </div>
+                    <p><strong>实物形态：</strong>耐腐蚀高强复合传感光缆/筋材（设计寿命 ≥30年，≤1 με，无源抗强电磁干扰）。埋入公交场坪缆沟、超充地沟或高填方路基，实时监测温升与沉降变形。</p>
+                </div>
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">【一机】路—车—桩—网 AI 智能硬件</span>
+                        <span class="pill pl-slate">113.52万底座已投</span>
+                    </div>
+                    <p><strong>实物形态：</strong>驻留合资/国资内网的免运维 AI 一体机（<strong>内置光纤调制解调</strong> + 17 套国标本体 + CBMS/交调/CPMS/公交排班接口）。扛起<strong>“原始数据不出域”防火墙</strong>，只吐出脱敏负荷预测与限流指令。</p>
+                </div>
+                <div class="panel-mint">
+                    <div class="p-top">
+                        <span class="p-head">【一芯】标准化边端控能芯片模组</span>
+                        <span class="pill pl-amber">开阳协同 · 一芯复用 N 站</span>
+                    </div>
+                    <p><strong>实物形态：</strong>唯一一款标准化嵌入式控能核心板/模组（基于开阳既有底座固化固件，<strong>零流片、不含光学解调</strong>）。接【一机】轻指令，本地消化高频 BMS 波形，实现<strong>毫秒级削峰、过温急停、断网自治、V2G 认证与可信计量</strong>。</p>
+                </div>
+            </div>
+            <div class="note-bar">
+                <strong>协同分工：</strong>【一机】负责适配各地差异化的国资内网与数据（守壁垒），【一芯】作为标准控能模组原样复制到第 10 个、第 100 个公交场站乃至奇瑞 2 万+ V2G 站（放规模）。
+            </div>
+        </div>
+    </section>
+
+    <!-- P4 商业模型与单站财务账 -->
+    <section class="slide">
+        <div class="slide-head">
+            <div class="head-title-wrap">
+                <span class="s-idx">P04</span>
+                <span class="s-title">商业模型与单站财务账</span>
+            </div>
+            <span class="s-en">四层收入与回本测算</span>
+        </div>
+        <div class="slide-body">
+            <table class="clean-tbl">
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">收入层级</th>
+                        <th style="width: 28%;">业务与交付内容</th>
+                        <th style="width: 28%;">商业模式与单价口径</th>
+                        <th style="width: 26%;">财务战略作用</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>L1 · 工程交付</strong></td>
+                        <td>【一机】整机 + 【一筋】缆沟感知 + 场站【一芯】控能节点改造</td>
+                        <td>一次性软硬一体交付收入：<strong>50～80 万元/站</strong></td>
+                        <td><strong>现金流压舱石</strong>，保首年快速回款</td>
+                    </tr>
+                    <tr>
+                        <td><strong>L2 · 运营分成</strong></td>
+                        <td>微网需量电费节省（15%～20%）+ 避险导流/V2G 充电增收</td>
+                        <td>单站年产生 <strong>30～50 万元</strong>增量价值，合资方分成 30%～50%（<strong>10～25 万/站/年</strong>）</td>
+                        <td><strong>高毛利经常性现金牛</strong>，持续 5～8 年</td>
+                    </tr>
+                    <tr>
+                        <td><strong>L3 · 【一芯】上量</strong></td>
+                        <td>唯一标准【一芯】模组/固件进驻公交、超充与奇瑞 V2G 站 BOM</td>
+                        <td>标准化硬件差价 + 固件/协议授权费（按站/按桩走量）</td>
+                        <td><strong>规模放大器</strong>，脱离纯人力交付</td>
+                    </tr>
+                    <tr>
+                        <td><strong>L4 · 生态清分</strong></td>
+                        <td>绿电清分可信计量 + 商用车险主动安全风险减量数据服务</td>
+                        <td>绿电清分 <strong>0.03～0.05 元/度</strong>；车险减量 <strong>200～400 元/车/年</strong></td>
+                        <td><strong>远期平台级天花板</strong>，轻资产抽成</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="metric-row">
+                <div class="metric-card">
+                    <div class="m-val">40～70 万</div>
+                    <div class="m-lbl">单站典型改造成本</div>
+                </div>
+                <div class="metric-card">
+                    <div class="m-val">30～50 万/年</div>
+                    <div class="m-lbl">单站年创造增量价值</div>
+                </div>
+                <div class="metric-card">
+                    <div class="m-val">1.5～2 年</div>
+                    <div class="m-lbl">单站静态投资回本周期</div>
+                </div>
+                <div class="metric-card">
+                    <div class="m-val">5～8 年</div>
+                    <div class="m-lbl">回本后低运维纯分成收割期</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- P5 市场容量测算 -->
+    <section class="slide">
+        <div class="slide-head">
+            <div class="head-title-wrap">
+                <span class="s-idx">P05</span>
+                <span class="s-title">市场容量测算：潜在总市场 → 可服务市场 → 可获得市场</span>
+            </div>
+            <span class="s-en">双轮驱动空间</span>
+        </div>
+        <div class="slide-body">
+            <div class="grid-3">
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">潜在总市场</span>
+                        <span class="pill pl-slate">全国底座基数</span>
+                    </div>
+                    <ul>
+                        <li><strong>城市公交场站：</strong>全国新能源公交 <strong>55.14 万辆</strong>（占总量 87.5%，2025 交通部公报），约 <strong>9,000～13,000 座</strong>场站，对应交付 45～130 亿、运营增效 30～50 亿/年；</li>
+                        <li><strong>城际高速走廊：</strong>全国高速 <strong>19.94 万公里</strong>、服务区 <strong>3,500～3,800 对</strong>；绿电清分与车险减量全国远期各 <strong>20 亿/年</strong>。</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">可服务市场</span>
+                        <span class="pill pl-mint">核心切入场景</span>
+                    </div>
+                    <ul>
+                        <li><strong>省市公交集中场站：</strong>排班高度确定、最先具备规模化 V2G 峰谷套利条件的重点公交集团场站；</li>
+                        <li><strong>重载高速走廊：</strong>占全国 30%～40% 的高负荷重载服务区（约 1,000～1,500 对，交付 8～22 亿）；</li>
+                        <li><strong>奇瑞 V2G 生态：</strong>规划至 2029 年超 <strong>2 万座 V2G 站</strong>，成为【一芯】标准模组跨站点复制的确定性出口。</li>
+                    </ul>
+                </div>
+                <div class="panel-dark">
+                    <div class="p-top">
+                        <span class="p-head">可获得市场（3年实盘）</span>
+                        <span class="pill pl-amber">合资公司 3 年目标</span>
+                    </div>
+                    <ul>
+                        <li><strong>落盘目标：</strong>拿下 1 个省/地市公交集团 + 1 条省级交投走廊（<strong>40～80 个场站</strong>）；</li>
+                        <li><strong>3 年交付收入：</strong><strong>2,000 万 ～ 6,400 万元</strong>；</li>
+                        <li><strong>年经常性分成：</strong>稳定期 <strong>500 万 ～ 1,800 万元/年</strong>；</li>
+                        <li><strong>生态外溢：</strong>同步将唯一标准【一芯】模组切入奇瑞新建超充与 V2G 站批量供货。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="insight">
+                <strong>商业确定性：</strong>仅靠地方合资盘活 40～80 个场站，3 年现金流与经常性分成即足以支撑 2～5 亿元估值；叠加【一芯】标准品向奇瑞 2 万+ V2G 站复制上量，彻底打破区域工程公司的成长天花板。
+            </div>
+        </div>
+    </section>
+
+    <!-- P6 竞争格局与核心护城河 -->
+    <section class="slide">
+        <div class="slide-head">
+            <div class="head-title-wrap">
+                <span class="s-idx">P06</span>
+                <span class="s-title">竞争格局与核心护城河</span>
+            </div>
+            <span class="s-en">差异化壁垒</span>
+        </div>
+        <div class="slide-body">
+            <table class="clean-tbl">
+                <thead>
+                    <tr>
+                        <th style="width: 22%;">市场现有玩家类型</th>
+                        <th style="width: 22%;">典型代表</th>
+                        <th style="width: 28%;">它们能做什么</th>
+                        <th style="width: 28%;">它们做不到的盲区（我们的机会）</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>车规芯片原厂</strong></td>
+                        <td>地平线、芯驰、旗芯微等</td>
+                        <td>重资产从零流片造底层通用算力/车控硅片（3～5年周期）</td>
+                        <td>不懂场站微网与交通排班，<strong>是我们的上游底座候选，而非竞争对手</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>汽车域控软硬一体商</strong></td>
+                        <td>东软睿驰、经纬恒润</td>
+                        <td>基于成熟芯片做车内底盘、车身与智驾域控制器量产上车</td>
+                        <td>聚焦车内控制，不碰场站微网需量电费与地下电缆，<strong>更进不去国资内网</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>充电模块与微网运营商</strong></td>
+                        <td>盛弘股份、特来电</td>
+                        <td>强在双向电源模块、桩群控与电网侧削峰填谷</td>
+                        <td><strong>碰不了“路”与国资排班内网</strong>，缺上游车流负荷预测与地下安全实据</td>
+                    </tr>
+                    <tr>
+                        <td><strong>本公司（合资+开阳协同）</strong></td>
+                        <td><strong>【一筋】+【一机】+【一芯】</strong></td>
+                        <td>不造硅片、不抢车内域控，打通“路/场坪感知 → 内网预测 → 桩/柜控能”</td>
+                        <td><strong>全市场唯一同时卡住“国资内网合规入口 + 跨站标准【一芯】”的错位主体</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="grid-4" style="margin-bottom: 0;">
+                <div class="panel">
+                    <div class="p-head" style="margin-bottom: 4px;">① 合规入口壁垒</div>
+                    <p>依托合资公司 + 【一机】驻内网，合法合规消化国资排班与路网数据，外部竞争者无法复制。</p>
+                </div>
+                <div class="panel">
+                    <div class="p-head" style="margin-bottom: 4px;">② 跨界降费壁垒</div>
+                    <p>“交通/排班预测 + 边缘控能”联动实现 15%～20% 需量降费，单点电力设备商做不到。</p>
+                </div>
+                <div class="panel">
+                    <div class="p-head" style="margin-bottom: 4px;">③ BOM 锁定壁垒</div>
+                    <p>【一芯】一旦进驻桩/柜与 V2G 主板 BOM，安规与硬件改板壁垒锁定 5～10 年供货。</p>
+                </div>
+                <div class="panel">
+                    <div class="p-head" style="margin-bottom: 4px;">④ 数据飞轮壁垒</div>
+                    <p>跑通的公交场站与超充站越多，预测模型与削峰策略越精准，先发优势持续滚雪球。</p>
+                </div>
+            </div>
+            <div class="insight" style="margin-top: 9px;">
+                <strong>为什么不做车规芯片原厂（三条硬约束）：</strong>① <strong>周期等不起</strong>（原厂从成立到上车普遍 4～5 年，错过当前公交与走廊建设窗口）；② <strong>团队与认证跨不过</strong>（ISO 26262 / AEC-Q100 需百人建制 IC 与车规测试团队，不拿短板硬拼）；③ <strong>销量摊不平</strong>（无整车厂百万辆销量托底，过不了晶圆厂最小起订量与折旧生死线）。因此专注用成熟芯片底座做<strong>【一芯】控能模组</strong>，把原厂变成上游供应商。
+            </div>
+        </div>
+    </section>
+
+    <!-- P7 生态协同与合资治理结构 -->
+    <section class="slide">
+        <div class="slide-head">
+            <div class="head-title-wrap">
+                <span class="s-idx">P07</span>
+                <span class="s-title">生态协同与合资治理结构</span>
+            </div>
+            <span class="s-en">治理与生态绑定</span>
+        </div>
+        <div class="slide-body">
+            <div class="grid-2">
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">合资公司股权结构建议（防国资控股僵化）</span>
+                        <span class="pill pl-mint">市场化控股</span>
+                    </div>
+                    <ul>
+                        <li><strong>技术与核心运营方（45%～55%，含 10% 期权池）：</strong>以【一机】软件底座、【一筋】应用授权、运营团队及部分现金出资，掌握经营决策效率；</li>
+                        <li><strong>公交集团 / 交投集团（25%～35%）：</strong>以现金及公交场站/服务区特许接入资源入股，享分红与资产增值，同时避免国资超 51% 导致融资审批僵化；</li>
+                        <li><strong>早期产业/种子投资人（10%～15%）：</strong>提供首期启动现金，助推标准产品落地与跨区域扩张。</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">外部生态强绑定（开阳 + 奇瑞绿能 + 本土产线）</span>
+                        <span class="pill pl-slate">轻资产借力</span>
+                    </div>
+                    <ul>
+                        <li><strong>奇瑞开阳实验室：</strong>依托“企业主导、成果共享、风险我担”机制，提供紫微等既有芯片底座与 BMS/V2G 协议，联合定型唯一标准【一芯】模组（<strong>不从零流片</strong>）；</li>
+                        <li><strong>奇瑞绿能：</strong>提供光储充微网（如大槐 3.7MW+3MWh）验证外场，作为【一芯】进驻超充桩及 2 万+ V2G 站的核心产业出口；</li>
+                        <li><strong>远期国产制造通道：</strong>随车规 Grade 0/Grade 1 放量，预留向本土 12 英寸车规晶圆产线（如增芯科技 40nm MCU/BCD 及储能功率平台）迁移的量产通道。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="insight">
+                <strong>治理与知产底线：</strong>【一机】与【一芯】协同产生的增量专利、固件与协议标准，全部确权装入合资公司名下；同时拓展跨省市多公交/交投客户，严控单一股东关联交易比例，保留<strong>独立 IPO 与高价产业并购</strong>双通道。
+            </div>
+        </div>
+    </section>
+
+    <!-- P8 24个月落地路径与里程碑 -->
+    <section class="slide">
+        <div class="slide-head">
+            <div class="head-title-wrap">
+                <span class="s-idx">P08</span>
+                <span class="s-title">24 个月落地路径与阶段里程碑（沿途下蛋节奏）</span>
+            </div>
+            <span class="s-en">24个月里程碑</span>
+        </div>
+        <div class="slide-body">
+            <div class="grid-4">
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">M1 ～ M4</span>
+                        <span class="pill pl-slate">设合资·定接口</span>
+                    </div>
+                    <p>完成合资公司工商设立与知产确权；对接开阳实验室选定【一芯】芯片底座，完成【一机】OpenAPI 轻交互接口协议定稿。</p>
+                </div>
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">M5 ～ M12</span>
+                        <span class="pill pl-slate">固固件·过台架</span>
+                    </div>
+                    <p>完成公交排班削峰、过温硬件急停、断网自治与 V2G 可信计量固件开发；完成“【一机】+【一芯】”实验室台架全链路联调。</p>
+                </div>
+                <div class="panel-mint">
+                    <div class="p-top">
+                        <span class="p-head">M13 ～ M18</span>
+                        <span class="pill pl-mint">跑首站·出账单</span>
+                    </div>
+                    <p>在首批公交场站与奇瑞示范超充站完成边端部署，跑出<strong>需量降费 15%～20% 实测电费单</strong>及过温零停运记录，拿下 5～10 站合同。</p>
+                </div>
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">M19 ～ M24</span>
+                        <span class="pill pl-amber">定 BOM·N 站上量</span>
+                    </div>
+                    <p>完成【一芯】标准 BOM 模组定型（先站后车），启动向公交/重卡车端、省内外 30+ 场站及奇瑞 V2G 生态批量复制。</p>
+                </div>
+            </div>
+            <div class="note-bar">
+                <strong>节奏优势：</strong>不等待漫长的芯片流片周期，前 12 个月即完成“脑—芯”台架与硬件定型，第 13～18 个月即用真实省电账单验证商业闭环，实现“边研发、边试点、边创收”。
+            </div>
+        </div>
+    </section>
+
+    <!-- P9 核心团队与已沉淀资产 -->
+    <section class="slide">
+        <div class="slide-head">
+            <div class="head-title-wrap">
+                <span class="s-idx">P09</span>
+                <span class="s-title">核心团队与已沉淀资产</span>
+            </div>
+            <span class="s-en">已沉淀底座</span>
+        </div>
+        <div class="slide-body">
+            <div class="grid-3" style="margin-bottom: 0;">
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">已投入底座（113.52 万实投）</span>
+                        <span class="pill pl-mint">零重资产补课</span>
+                    </div>
+                    <p>已完成【一机】AIP 软件基础版（38 万，17 套国标本体 + OpenAPI）及高级版（75.52 万，CBMS/交调/CPMS + 空间平差）开发；【一筋】耐腐蚀复合传感筋材已具备工程条件。</p>
+                </div>
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">复合型跨界能力</span>
+                        <span class="pill pl-slate">懂路·懂电·懂国资</span>
+                    </div>
+                    <p>核心团队兼具<strong>光纤传感工程、交通大数据/AI 推理底座、国资公交/交投商务对接</strong>与<strong>微网电力控制</strong>背景，能够把高门槛的跨界需求转化为标准化产品交付。</p>
+                </div>
+                <div class="panel">
+                    <div class="p-top">
+                        <span class="p-head">已打通的生态通道</span>
+                        <span class="pill pl-amber">场景与平台就绪</span>
+                    </div>
+                    <p>已形成与公交集团/交投合资切入方案、与奇瑞开阳实验室【一芯】联合适配框架及奇瑞绿能光储充微网（如大槐 3.7MW+3MWh）实景联调对接路径。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- P10 估值锚点与融资计划 -->
+    <section class="slide">
+        <div class="slide-head">
+            <div class="head-title-wrap">
+                <span class="s-idx">P10</span>
+                <span class="s-title">估值锚点与本轮融资计划</span>
+            </div>
+            <span class="s-en">估值与融资路径</span>
+        </div>
+        <div class="slide-body">
+            <table class="clean-tbl">
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">发展阶段</th>
+                        <th style="width: 28%;">核心估值支撑依据</th>
+                        <th style="width: 22%;">合理估值区间</th>
+                        <th style="width: 32%;">融资额度与资金用途</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>本轮 · 起步期</strong><span class="sub">当前 ～ M12</span></td>
+                        <td>113.52 万已投软件底座（市场重置价 600～800 万）+ 【一筋】 + 开阳【一芯】联调协议 + 公交/交投首站试点意向</td>
+                        <td>投前 <span class="em-num">2,000 万 ～ 3,500 万</span><span class="sub">建议锚定 3,000 万元</span></td>
+                        <td><strong>融资 300 万 ～ 500 万元</strong>（出让 10%～15%，优先股东实缴或产业种子资金）：用于【一机】硬件固化、【一芯】联合适配（100～150 万级）及首站样板交付</td>
+                    </tr>
+                    <tr>
+                        <td><strong>下轮 · 首站验证期</strong><span class="sub">M13 ～ M18</span></td>
+                        <td>首站跑出省电 15%～20% 真实电费账单 + 【一芯】模组定型 + 手握 5～10 座场站签约订单</td>
+                        <td><span class="em-num">6,000 万 ～ 1.2 亿</span></td>
+                        <td><strong>融资 800 万 ～ 1,500 万元</strong>（对接奇瑞资本、芜湖经开区基金、省铁路/交通基金）：用于多站批量交付与【一芯】模组备货</td>
+                    </tr>
+                    <tr>
+                        <td><strong>规模复制期</strong><span class="sub">M24 ～ M36</span></td>
+                        <td>落地 30+ 场站（撬动千万级年运营收益）+ 【一芯】批量切入奇瑞 V2G 生态与公交车端</td>
+                        <td><span class="em-num">2 亿 ～ 5 亿</span></td>
+                        <td>经营现金流自转或并购前扩股，具备<strong>独立冲刺北交所/科创板</strong>或被产业链上市公司<strong>高溢价并购</strong>双通道退出条件</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="insight">
+                <strong>本轮融资核心资金分配（300～500 万）：</strong>约 <strong>35%</strong> 用于【一芯】底座适配与标准模组工程打样；<strong>25%</strong> 用于【一机】AI 硬件固化与轻交互联调；<strong>25%</strong> 用于首批公交/超充示范站部署与 EMC/可靠性验证；<strong>15%</strong> 作为合资公司日常运营及商务拓展预备金。
+            </div>
+        </div>
+    </section>
+
+</div>
+</body>
+</html>
