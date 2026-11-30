@@ -390,27 +390,40 @@
         /* P10 总结与三条汇报请求（方格底纹 + 双线框卡片） */
         .p10-slide {
             background-color: #ffffff !important;
-            background-image: linear-gradient(to right, rgba(203, 213, 225, 0.28) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(203, 213, 225, 0.28) 1px, transparent 1px) !important;
+            background-image: linear-gradient(to right, rgba(203, 213, 225, 0.25) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(203, 213, 225, 0.25) 1px, transparent 1px) !important;
             background-size: 24px 24px !important;
         }
         .p10-banner {
-            background: var(--navy); color: #ffffff;
-            padding: 18px 28px; border-radius: 6px;
-            font-size: 17.5px; font-weight: 600; line-height: 1.58; text-align: center;
-            box-shadow: 0 4px 14px rgba(10, 53, 92, 0.16);
+            background: linear-gradient(135deg, #0a355c 0%, #0f4c81 100%); color: #ffffff;
+            padding: 20px 32px; border-radius: 8px;
+            text-align: center; box-shadow: 0 6px 18px rgba(10, 53, 92, 0.16);
+            border-bottom: 3px solid #d97706;
         }
         .p10-req-card {
-            background: #f8fbff; border: 1.5px solid var(--primary); padding: 4px; border-radius: 4px;
-            box-shadow: 0 3px 10px rgba(15, 76, 129, 0.06);
+            background: #f8fbff; border: 1.5px solid var(--primary); padding: 4px; border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(15, 76, 129, 0.07);
+            display: flex; flex-direction: column;
         }
         .p10-req-inner {
-            border: 1px solid #93c5fd; padding: 16px 18px; height: 100%; background: #ffffff;
-            display: flex; flex-direction: column; gap: 8px;
+            border: 1px solid #93c5fd; padding: 15px 18px; flex: 1; background: #ffffff;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+            border-radius: 3px;
         }
-        .p10-req-title { font-size: 16.5px; font-weight: 800; color: var(--navy); }
-        .p10-req-desc { font-size: 14.2px; line-height: 1.55; color: var(--text-main); }
+        .p10-req-top { display: flex; justify-content: space-between; align-items: center; }
+        .p10-num {
+            background: var(--navy); color: #ffffff; font-size: 12px; font-weight: 800;
+            padding: 2px 8px; border-radius: 4px; letter-spacing: 0.5px;
+        }
+        .p10-aim { font-size: 11.5px; font-weight: 700; color: var(--primary); }
+        .p10-req-title { font-size: 17px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+        .p10-req-desc { font-size: 14.5px; line-height: 1.58; color: var(--text-main); }
         .p10-req-desc b { color: var(--teal); font-weight: 700; }
+        .p10-req-foot {
+            font-size: 12px; font-weight: 700; color: var(--primary);
+            background: var(--primary-soft); padding: 6px 10px; border-radius: 4px;
+            border-left: 3px solid var(--primary);
+        }
 
         /* P6 双态交互切换 */
         .mode-switch {
@@ -1223,52 +1236,67 @@
 
         <!-- P10 总结与三条汇报请求 -->
         <section class="slide p10-slide" data-title="10 · 总结与三条汇报请求">
-            <div class="slide-head" style="padding-bottom: 8px; margin-bottom: 10px; border-bottom-color: #cbd5e1;">
+            <div class="slide-head" style="padding-bottom: 8px; margin-bottom: 12px; border-bottom-color: #cbd5e1;">
                 <div class="head-left">
                     <span class="page-pill">10 / 10</span>
                     <h2 class="slide-title" style="font-size: 23px; color: var(--navy);">总结：以“交能协同”化解公路数字化转型防灾的高成本困局</h2>
                 </div>
                 <span class="head-tag">风控底线 · 汇报请求与下一步</span>
             </div>
-            <div class="slide-body" style="justify-content: center; gap: 22px;">
+            <div class="slide-body" style="justify-content: space-between; gap: 16px;">
                 <!-- 顶部深蓝总结横幅 -->
-                <div class="p10-banner anim d1" style="padding: 20px 30px;">
-                    本课题不仅是一次深层灾变感知的技术攻关，更是对“如何让公路基础设施自己养活自己”的体制机制创新探索。<br>
-                    以百万级课题经费，带动千万级交能增收与防灾减损效益。
+                <div class="p10-banner anim d1">
+                    <div style="font-size: 18.5px; font-weight: 700; line-height: 1.52;">本课题不仅是一次深层灾变感知的技术攻关，更是对“如何让公路基础设施自己养活自己”的长效运营机制探索。</div>
+                    <div style="font-size: 16.5px; font-weight: 700; color: #fde68a; margin-top: 7px;">以百万级课题经费，带动千万级交能增收与防灾减损效益。</div>
                 </div>
 
                 <!-- 中部两条核心风控底线 -->
                 <div class="grid-2 anim d1" style="gap: 18px;">
-                    <div style="background: rgba(255,255,255,0.96); border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 6px; padding: 15px 18px;">
+                    <div style="background: rgba(255,255,255,0.96); border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 6px; padding: 15px 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);">
                         <div style="font-size: 15.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px;">风险底线 1 · 公共数据合规出域 <span class="tag t-red" style="float:right; font-size:11.5px;">算力驻内网 · 不出域</span></div>
-                        <p style="font-size: 13.8px; line-height: 1.56; color: var(--text-main);">【一机】AI硬件部署在广东省交通集团内网本地完成推理，原始图纸、15+ 年年报与定检档案不离内网；仅经信息中心备案的白名单 OpenAPI 对外发脱敏预警，车端 BMS 高频波形不出微网边端。</p>
+                        <p style="font-size: 14px; line-height: 1.58; color: var(--text-main);">【一机】AI硬件部署在广东省交通集团内网本地完成推理，原始图纸、15+ 年年报与定检档案不离内网；仅经信息中心备案的白名单 OpenAPI 对外发脱敏预警，车端 BMS 高频波形不出微网边端。</p>
                     </div>
-                    <div style="background: rgba(255,255,255,0.96); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 6px; padding: 15px 18px;">
+                    <div style="background: rgba(255,255,255,0.96); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 6px; padding: 15px 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);">
                         <div style="font-size: 15.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px;">风险底线 2 · 红线产权与出资合规 <span class="tag t-blue" style="float:right; font-size:11.5px;">代建回购 / 特许运营</span></div>
-                        <p style="font-size: 13.8px; line-height: 1.56; color: var(--text-main);">大槐服务区充储微网采用“委托代建+收益分期回购”或“特许运营权授权（期满资产无偿移交）”，产权始终归交通集团；课题 100 万仅做调度联调与感知示范，以小撬大加速立项。</p>
+                        <p style="font-size: 14px; line-height: 1.58; color: var(--text-main);">大槐服务区充储微网采用“委托代建+收益分期回购”或“特许运营权授权（期满资产无偿移交）”，产权始终归交通集团；课题 100 万仅做调度联调与感知示范，以小撬大加速立项。</p>
                     </div>
                 </div>
 
-                <!-- 底部：汇报请求与下一步（三枚双线白底框） -->
-                <div class="anim d2">
-                    <div style="font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 12px;">汇报请求与下一步</div>
-                    <div class="grid-3" style="gap: 18px;">
+                <!-- 底部：汇报请求与下一步（三枚双线精美卡片） -->
+                <div class="anim d2" style="flex: 1; display: flex; flex-direction: column;">
+                    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom: 10px;">
+                        <span style="font-size: 19px; font-weight: 800; color: var(--navy);">汇报请求与下一步</span>
+                        <span style="font-size: 12.5px; font-weight: 600; color: var(--text-muted);">三项立即可启动决策事项</span>
+                    </div>
+                    <div class="grid-3" style="gap: 18px; flex: 1;">
                         <div class="p10-req-card">
-                            <div class="p10-req-inner" style="padding: 18px 20px;">
-                                <div class="p10-req-title" style="font-size: 17px;">01. 明确试点载体与接口人</div>
-                                <p class="p10-req-desc" style="font-size: 14.8px; line-height: 1.6;">确认<b>开阳高速大槐示范区</b>及广东通驿对接部门，协调<b>大中修工程</b>免封道植入协同机制。</p>
+                            <div class="p10-req-inner">
+                                <div>
+                                    <div class="p10-req-top"><span class="p10-num">01</span><span class="p10-aim">定试点落点</span></div>
+                                    <div class="p10-req-title">明确试点载体与接口人</div>
+                                    <p class="p10-req-desc" style="margin-top:6px;">确认<b>开阳高速大槐示范区</b>及广东通驿对接部门，协调<b>大中修工程</b>免封道植入协同机制。</p>
+                                </div>
+                                <div class="p10-req-foot">对接单位：开阳路段 · 广东通驿</div>
                             </div>
                         </div>
                         <div class="p10-req-card">
-                            <div class="p10-req-inner" style="padding: 18px 20px;">
-                                <div class="p10-req-title" style="font-size: 17px;">02. 落实数据脱敏与代建框架</div>
-                                <p class="p10-req-desc" style="font-size: 14.8px; line-height: 1.6;">明确内网部署<b>安全边界</b>，研究<b>大槐代建回购或特许运营模式</b>落地路径。</p>
+                            <div class="p10-req-inner">
+                                <div>
+                                    <div class="p10-req-top"><span class="p10-num">02</span><span class="p10-aim">通合规路径</span></div>
+                                    <div class="p10-req-title">落实数据脱敏与代建框架</div>
+                                    <p class="p10-req-desc" style="margin-top:6px;">明确内网部署<b>安全边界</b>，研究<b>大槐代建回购或特许运营模式</b>落地路径。</p>
+                                </div>
+                                <div class="p10-req-foot">对接方向：信息安全备案 · 资产合建</div>
                             </div>
                         </div>
                         <div class="p10-req-card">
-                            <div class="p10-req-inner" style="padding: 18px 20px;">
-                                <div class="p10-req-title" style="font-size: 17px;">03. 启动联合体课题申报</div>
-                                <p class="p10-req-desc" style="font-size: 14.8px; line-height: 1.6;">牵头组织联合体完善申报材料，完成 <b>100万元</b>专项申报最终定稿。</p>
+                            <div class="p10-req-inner">
+                                <div>
+                                    <div class="p10-req-top"><span class="p10-num">03</span><span class="p10-aim">启课题立项</span></div>
+                                    <div class="p10-req-title">启动联合体课题申报</div>
+                                    <p class="p10-req-desc" style="margin-top:6px;">牵头组织联合体完善申报材料，完成 <b>100万元</b>专项申报最终定稿。</p>
+                                </div>
+                                <div class="p10-req-foot">目标节点：五方协同定稿申报</div>
                             </div>
                         </div>
                     </div>
