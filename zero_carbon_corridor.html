@@ -481,76 +481,8 @@
         #meidaTbl tbody tr.sim-active td { background: #fffbeb !important; box-shadow: inset 0 1px 0 #fcd34d, inset 0 -1px 0 #fcd34d; }
         #meidaTbl tbody tr.sim-active td:first-child { border-left: 3px solid #d97706; }
 
-        /* 02 联合体分工活态协同图与角色卡 */
-        .role-stage {
-            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
-            padding: 12px 14px; margin-bottom: 12px;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-        }
-        .role-top {
-            display: flex; align-items: center; justify-content: space-between;
-            flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
-        }
-        .role-top-title { font-size: 13px; font-weight: 800; color: var(--primary-dark); }
-        .role-mode-btns { display: inline-flex; gap: 5px; background: #f1f5f9; padding: 3px; border-radius: 6px; border: 1px solid var(--border); }
-        .role-mbtn {
-            border: none; background: transparent; color: var(--text-muted); font-size: 11px; font-weight: 700;
-            padding: 3px 10px; border-radius: 4px; cursor: pointer; transition: all 0.18s ease;
-        }
-        .role-mbtn:hover { color: var(--text-dark); }
-        .role-mbtn.active { background: var(--primary); color: #ffffff; box-shadow: 0 1px 4px rgba(15, 76, 129, 0.25); }
-        .role-mbtn.active.fire { background: #dc2626; }
-        .role-mbtn.active.eco { background: #059669; }
-        .role-svg-wrap {
-            background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
-            border: 1px solid #dbeafe; border-radius: 7px; padding: 6px 8px; margin-bottom: 10px;
-        }
-        .r-line { transition: opacity 0.25s ease, stroke-width 0.25s ease; }
-        .r-line.dim { opacity: 0.16 !important; }
-        .r-line.pulse-blue { stroke-dasharray: 6 4; animation: simFlow 0.75s linear infinite; }
-        .r-line.pulse-red { stroke-dasharray: 6 3; animation: simFlow 0.45s linear infinite; }
-        .r-line.pulse-green { stroke-dasharray: 6 4; animation: simFlow 0.65s linear infinite; }
-        .r-node { cursor: pointer; transition: opacity 0.25s ease, transform 0.25s ease; }
-        .r-node.dim { opacity: 0.32; }
-        .role-cards {
-            display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px;
-        }
-        .role-card {
-            grid-column: span 2;
-            background: #ffffff; border: 1px solid var(--border); border-radius: 7px;
-            padding: 9px 11px; display: flex; flex-direction: column; justify-content: space-between;
-            gap: 6px; cursor: pointer; transition: all 0.22s ease; position: relative;
-        }
-        .role-card.hero-span { grid-column: span 3; }
-        .role-card:hover, .role-card.lit {
-            border-color: var(--primary); box-shadow: 0 4px 12px rgba(15, 76, 129, 0.10);
-            transform: translateY(-1px);
-        }
-        .role-card.dim { opacity: 0.45; }
-        .role-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-        .role-badge {
-            font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 4px;
-            display: inline-block;
-        }
-        .rb-owner { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
-        .rb-tech { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
-        .rb-lab { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
-        .rb-energy { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-        .rb-map { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
-        .role-slogan { font-size: 10.5px; font-weight: 700; color: #b45309; }
-        .role-org { font-size: 13px; font-weight: 800; color: var(--text-dark); line-height: 1.3; }
-        .role-suborg { font-size: 10.8px; color: var(--text-muted); font-weight: 500; margin-top: 1px; }
-        .role-duty { font-size: 11.4px; line-height: 1.45; color: var(--text-main); }
-        .role-io {
-            background: #f8fafc; border-top: 1px dashed #cbd5e1; padding: 5px 7px; border-radius: 4px;
-            font-size: 10.8px; line-height: 1.42; color: var(--text-dark);
-        }
-        .role-io b.give { color: var(--primary); }
-        .role-io b.get { color: #059669; }
-
         @media (max-width: 820px) {
-            .grid-3, .gap-grid, .grid-2, .grid-4, .thesis-grid, .mode-strip, .sim-grid, .role-cards { grid-template-columns: 1fr; }
-            .role-card, .role-card.hero-span { grid-column: span 1; }
+            .grid-3, .gap-grid, .grid-2, .grid-4, .thesis-grid, .mode-strip, .sim-grid { grid-template-columns: 1fr; }
             .sim-rail { grid-template-columns: repeat(2, 1fr); }
             .content { padding: 16px; }
             .hero { padding: 18px 16px; }
@@ -558,13 +490,12 @@
         @media print {
             body { background: #fff; padding: 0; }
             .page { box-shadow: none; border-radius: 0; }
-            .sim-play-btn, .role-mode-btns { display: none !important; }
-            .role-card, .r-node, .r-line { opacity: 1 !important; transform: none !important; }
+            .sim-play-btn { display: none !important; }
             .hero, .sec-num, .status, .tag, .risk-badge, .col-old, .col-new {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
-            tr, .card, .task-card, .role-card { break-inside: avoid; }
+            tr, .card, .task-card { break-inside: avoid; }
         }
     </style>
 </head>
@@ -940,184 +871,113 @@
         <!-- 第二部分 -->
         <div class="sec-head">
             <span class="sec-num">02</span>
-            <span class="sec-title">联合体五方协同分工（总控 × 感知判断 × 机理大脑 × 能源造血 × 全域触达）</span>
+            <span class="sec-title">联合体分工</span>
         </div>
-        <div class="role-stage" id="roleStage">
-            <div class="role-top">
-                <span class="role-top-title">五方价值闭环图（点击卡片或切换模式，高亮对应实时联动通道）</span>
-                <div class="role-mode-btns" id="roleModeBtns">
-                    <button class="role-mbtn active" data-mode="all" type="button">全部协同流</button>
-                    <button class="role-mbtn fire" data-mode="fire" type="button">🔥 灾时保命流（前30分→10秒直达）</button>
-                    <button class="role-mbtn eco" data-mode="eco" type="button">⚡ 平时养灾流（微网收益反哺运维）</button>
-                </div>
-            </div>
 
-            <!-- 动态五方协同矢量总线图 -->
-            <div class="role-svg-wrap">
-                <svg viewBox="0 0 960 218" width="100%" style="display:block; height:auto; font-family:'PingFang SC','Microsoft YaHei',sans-serif;" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <marker id="r-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#0284c7"/></marker>
-                        <marker id="r-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
-                        <marker id="r-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#059669"/></marker>
-                        <marker id="r-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#7c3aed"/></marker>
-                    </defs>
+        <!-- 素雅静态五方协同关系图（单色深蓝 + 灰白） -->
+        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;">
+            <svg viewBox="0 0 960 176" width="100%" style="display:block; height:auto; font-family:'PingFang SC','Microsoft YaHei',sans-serif;" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <marker id="r-arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#0f4c81"/></marker>
+                    <marker id="r-arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#64748b"/></marker>
+                </defs>
 
-                    <!-- 连线：1(业主) <-> 2(理工光科) -->
-                    <path class="r-line pulse-blue" data-links="owner,tech" data-modes="all,fire,eco" d="M242,74 L336,74" fill="none" stroke="#0284c7" stroke-width="2.2" marker-end="url(#r-arr-b)"/>
-                    <text class="r-line" data-links="owner,tech" data-modes="all,fire,eco" x="289" y="65" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">场景/年报/白名单</text>
+                <!-- 1. 业主 -> 2. 建设运营方 -->
+                <path d="M236,58 L334,58" fill="none" stroke="#0f4c81" stroke-width="1.8" marker-end="url(#r-arr-n)"/>
+                <text x="285" y="50" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">场景/年报/白名单</text>
 
-                    <!-- 连线：3(科研大脑) -> 2(理工光科) -->
-                    <path class="r-line pulse-blue" data-links="lab,tech" data-modes="all,fire" d="M475,146 L475,116" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#r-arr-p)"/>
-                    <text class="r-line" data-links="lab,tech" data-modes="all,fire" x="536" y="135" text-anchor="middle" fill="#6d28d9" font-size="9.5" font-weight="700">水致灾变因果图谱</text>
+                <!-- 3. 科研 -> 2. 建设运营方 -->
+                <path d="M475,118 L475,96" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#r-arr-s)"/>
+                <text x="534" y="111" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="600">水致灾变机理模型</text>
 
-                    <!-- 连线：2(理工光科) -> 5(图商 10秒灾时线) -->
-                    <path class="r-line pulse-red" data-links="tech,map" data-modes="all,fire" d="M606,54 L708,54" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#r-arr-r)"/>
-                    <text class="r-line" data-links="tech,map" data-modes="all,fire" x="657" y="44" text-anchor="middle" fill="#dc2626" font-size="9.5" font-weight="800">≤10秒白名单预警</text>
+                <!-- 2. 建设运营方 -> 5. 图商 -->
+                <path d="M614,44 L710,44" fill="none" stroke="#0f4c81" stroke-width="1.8" marker-end="url(#r-arr-n)"/>
+                <text x="662" y="36" text-anchor="middle" fill="#0f4c81" font-size="9.5" font-weight="700">≤10秒事前预警</text>
 
-                    <!-- 连线：5(图商) -> 4(奇瑞绿能服务区 避险导流) -->
-                    <path class="r-line pulse-red" data-links="map,energy" data-modes="all,fire" d="M830,86 L830,122" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#r-arr-r)"/>
-                    <text class="r-line" data-links="map,energy" data-modes="all,fire" x="886" y="108" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="700">重卡AI导流进站</text>
+                <!-- 5. 图商 -> 4. 奇瑞绿能（导流进站） -->
+                <path d="M834,74 L834,102" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#r-arr-s)"/>
+                <text x="886" y="92" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="600">重卡避险进站</text>
 
-                    <!-- 连线：2(理工光科) <-> 4(奇瑞绿能 以交调能/应急保供) -->
-                    <path class="r-line pulse-green" data-links="tech,energy" data-modes="all,eco,fire" d="M606,96 L658,96 L658,156 L708,156" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#r-arr-g)"/>
-                    <g class="r-line" data-links="tech,energy" data-modes="all,eco,fire">
-                        <rect x="615" y="114" width="88" height="17" rx="4" fill="#ffffff" stroke="#a7f3d0" stroke-width="0.8"/>
-                        <text x="659" y="126" text-anchor="middle" fill="#065f46" font-size="9" font-weight="800">削峰降费/灾前保供</text>
-                    </g>
+                <!-- 2. 建设运营方 <-> 4. 奇瑞绿能（微网调度） -->
+                <path d="M614,76 L658,76 L658,128 L710,128" fill="none" stroke="#0f4c81" stroke-width="1.6" marker-end="url(#r-arr-n)"/>
+                <rect x="615" y="92" width="88" height="16" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+                <text x="659" y="103.5" text-anchor="middle" fill="#334155" font-size="9" font-weight="600">削峰降费/应急保供</text>
 
-                    <!-- 反馈回路：4(奇瑞微网收益) -> 1(交通集团/一筋运维反哺) -->
-                    <path class="r-line pulse-green" data-links="energy,owner,tech" data-modes="all,eco" d="M714,174 L630,174 C595,174 590,198 545,198 L128,198 L128,118" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#r-arr-g)"/>
-                    <text class="r-line" data-links="energy,owner,tech" data-modes="all,eco" x="345" y="213" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">微网增收节支反哺【一筋】扩点与长效运维 ↺</text>
+                <!-- 4. 微网节电收益 -> 1. 交通集团/运维反哺 -->
+                <path d="M716,144 L640,144 C615,144 612,162 580,162 L125,162 L125,98" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#r-arr-s)"/>
+                <text x="355" y="173" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="600">服务区微网运营收益反哺【一筋】日常运维 ↺</text>
 
-                    <!-- 节点 1：交通业主（左侧总闸门） -->
-                    <g class="r-node" data-role="owner">
-                        <rect x="14" y="34" width="228" height="80" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
-                        <rect x="24" y="42" width="74" height="18" rx="3" fill="#1d4ed8"/>
-                        <text x="61" y="54.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">① 总闸门</text>
-                        <text x="106" y="55" fill="#1e3a8a" font-size="11.5" font-weight="800">广东省交通集团</text>
-                        <text x="128" y="75" text-anchor="middle" fill="#334155" font-size="10">统筹开阳路段 + 广东通驿大槐服务区</text>
-                        <text x="128" y="96" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="700">供资产 · 接大中修 · 掌合规总闸</text>
-                    </g>
+                <!-- 节点 1：广东省交通集团 -->
+                <rect x="14" y="20" width="222" height="74" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.5"/>
+                <text x="125" y="40" text-anchor="middle" fill="#0a355c" font-size="11.5" font-weight="700">1. 牵头应用方：广东省交通集团</text>
+                <text x="125" y="57" text-anchor="middle" fill="#475569" font-size="9.8">统筹开阳路段 + 广东通驿大槐服务区</text>
+                <text x="125" y="76" text-anchor="middle" fill="#0f4c81" font-size="9.8" font-weight="600">提供路网资产 · 衔接大中修 · 数据合规授权</text>
 
-                    <!-- 节点 2：武汉理工光科（中央神经中枢） -->
-                    <g class="r-node" data-role="tech">
-                        <rect x="342" y="28" width="264" height="88" rx="9" fill="#0f2b5b" stroke="#f59e0b" stroke-width="2.2"/>
-                        <rect x="354" y="36" width="76" height="18" rx="3" fill="#d97706"/>
-                        <text x="392" y="48.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">② 造芯骨</text>
-                        <text x="440" y="49" fill="#fde68a" font-size="12" font-weight="800">武汉理工光科</text>
-                        <text x="474" y="71" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">【一筋】深层感知 + 【一机】事前判断</text>
-                        <text x="474" y="91" text-anchor="middle" fill="#bae6fd" font-size="10">激活15+年年报语义库 · 承接“以交调能”</text>
-                    </g>
+                <!-- 节点 2：武汉理工光科 -->
+                <rect x="340" y="18" width="274" height="76" rx="6" fill="#0a355c" stroke="#0a355c" stroke-width="1.5"/>
+                <text x="477" y="40" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">2. 感知与平台方：武汉理工光科</text>
+                <text x="477" y="58" text-anchor="middle" fill="#e2e8f0" font-size="10">【一筋】免破路传感 + 【一机】事前研判与调度</text>
+                <text x="477" y="76" text-anchor="middle" fill="#cbd5e1" font-size="9.8">对齐15+年年报标准语义库 · 承接“以交调能”</text>
 
-                    <!-- 节点 3：科研机构（下方机理大脑） -->
-                    <g class="r-node" data-role="lab">
-                        <rect x="342" y="146" width="264" height="42" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-                        <text x="474" y="164" text-anchor="middle" fill="#5b21b6" font-size="11" font-weight="800">③ 铸大脑 · 土木交通重点实验室依托</text>
-                        <text x="474" y="180" text-anchor="middle" fill="#475569" font-size="9.5">水致灾变机理研究 + “建管养”因果知识库</text>
-                    </g>
+                <!-- 节点 3：科研依托单位 -->
+                <rect x="340" y="118" width="274" height="36" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+                <text x="477" y="135" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">3. 科研依托单位：土木交通重点实验室</text>
+                <text x="477" y="148" text-anchor="middle" fill="#64748b" font-size="9.5">高填方与暗涵水致灾变机理 · “建管养”因果知识库</text>
 
-                    <!-- 节点 5：图商（右上全域触达） -->
-                    <g class="r-node" data-role="map">
-                        <rect x="714" y="22" width="232" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
-                        <rect x="724" y="30" width="66" height="18" rx="3" fill="#dc2626"/>
-                        <text x="757" y="42.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">⑤ 传全网</text>
-                        <text x="800" y="43" fill="#991b1b" font-size="11.5" font-weight="800">百度、高德等图商</text>
-                        <text x="830" y="64" text-anchor="middle" fill="#334155" font-size="10">AI导航标红语音警示 + 避险重算</text>
-                        <text x="830" y="79" text-anchor="middle" fill="#dc2626" font-size="9.5" font-weight="700">最后10秒直达在途重卡</text>
-                    </g>
+                <!-- 节点 5：图商 -->
+                <rect x="716" y="16" width="230" height="56" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.3"/>
+                <text x="831" y="36" text-anchor="middle" fill="#0a355c" font-size="11" font-weight="700">5. 地图服务方：百度、高德等图商</text>
+                <text x="831" y="55" text-anchor="middle" fill="#475569" font-size="9.8">对接白名单事件 API · 标红警示与避险重算</text>
 
-                    <!-- 节点 4：奇瑞绿能（右下微网造血） -->
-                    <g class="r-node" data-role="energy">
-                        <rect x="714" y="124" width="232" height="64" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
-                        <rect x="724" y="132" width="66" height="18" rx="3" fill="#059669"/>
-                        <text x="757" y="144.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">④ 强供血</text>
-                        <text x="800" y="145" fill="#065f46" font-size="11.5" font-weight="800">奇瑞绿能</text>
-                        <text x="830" y="165" text-anchor="middle" fill="#334155" font-size="10">大槐光储充微网 · 边端控能芯片联调</text>
-                        <text x="830" y="180" text-anchor="middle" fill="#059669" font-size="9.5" font-weight="700">平时降需量15~20% · 灾时保供不停电</text>
-                    </g>
-                </svg>
-            </div>
-
-            <!-- 5 张“给什么 → 拿什么”角色卡片 -->
-            <div class="role-cards" id="roleCards">
-                <div class="role-card hero-span" data-role="owner">
-                    <div>
-                        <div class="role-card-head">
-                            <span class="role-badge rb-owner">① 总闸门 · 牵头应用方</span>
-                            <span class="role-slogan">出场景 · 定规矩 · 掌合规总闸</span>
-                        </div>
-                        <div class="role-org" style="margin-top:5px;">广东省交通集团有限公司</div>
-                        <div class="role-suborg">统筹开阳高速路段公司及广东通驿高速公路服务区有限公司</div>
-                        <p class="role-duty" style="margin-top:5px;">开放沈海开阳重载段与大槐服务区调度条件，衔接年度公路养护大中修工程免封道植入，批复内网算力驻场与脱敏白名单出域授权。</p>
-                    </div>
-                    <div class="role-io">
-                        <b class="give">出资源：</b>高危路基场景 + 大中修入口 + 白名单授权<br>
-                        <b class="get">得回报：</b>事前清路零伤亡 + 30对站年增收节支 1,000~1,500 万
-                    </div>
-                </div>
-
-                <div class="role-card hero-span" data-role="tech">
-                    <div>
-                        <div class="role-card-head">
-                            <span class="role-badge rb-tech">② 造芯骨 · 感知与 AIP 建设运营方</span>
-                            <span class="role-slogan">铺【一筋】 · 铸【一机】 · 跑闭环</span>
-                        </div>
-                        <div class="role-org" style="margin-top:5px;">武汉理工光科股份有限公司</div>
-                        <div class="role-suborg">光纤传感与数字化建设运营方</div>
-                        <p class="role-duty" style="margin-top:5px;">负责免破路【一筋】工程实施与【一机】向 AI 硬件的集成移植及运维；激活 15+ 年年报 AI 标准语义库做出事前 30 分钟判断，并落地“以交调能”策略。</p>
-                    </div>
-                    <div class="role-io">
-                        <b class="give">出技术：</b>【一筋】地下实据 + 【一机】推理判断与调度<br>
-                        <b class="get">得回报：</b>跑通大槐样板，形成全网复制运营与持续服务分润
-                    </div>
-                </div>
-
-                <div class="role-card" data-role="lab">
-                    <div>
-                        <div class="role-card-head">
-                            <span class="role-badge rb-lab">③ 铸大脑 · 科研机构</span>
-                            <span class="role-slogan">破机理 · 喂AI</span>
-                        </div>
-                        <div class="role-org" style="margin-top:5px;">土木交通重点实验室依托</div>
-                        <p class="role-duty" style="margin-top:5px;">攻关路桥隧及高填方水致灾变规律，构建“建管养”因果图谱与推理语料库，让 AI 看懂为什么会塌。</p>
-                    </div>
-                    <div class="role-io">
-                        <b class="give">出机理：</b>灾变图谱 + 推理语料<br>
-                        <b class="get">得回报：</b>实测数据支撑科研突破
-                    </div>
-                </div>
-
-                <div class="role-card" data-role="energy">
-                    <div>
-                        <div class="role-card-head">
-                            <span class="role-badge rb-energy">④ 强供血 · 充储微网与生态</span>
-                            <span class="role-slogan">平时挣电费 · 灾时保命电</span>
-                        </div>
-                        <div class="role-org" style="margin-top:5px;">奇瑞绿能</div>
-                        <p class="role-duty" style="margin-top:5px;">开放大槐光储充可控负荷接口与“一纤两用”缆沟，配合【一机】与边端控能芯片（模组）联调削峰、毫秒级联锁、灾前保供及 V2G 演进。</p>
-                    </div>
-                    <div class="role-io">
-                        <b class="give">出微网：</b>可控负荷 + 芯片联调 + 利润反哺<br>
-                        <b class="get">得回报：</b>降需量 15~20% + V2G 生态卡位
-                    </div>
-                </div>
-
-                <div class="role-card" data-role="map">
-                    <div>
-                        <div class="role-card-head">
-                            <span class="role-badge rb-map">⑤ 传全网 · 图商触达</span>
-                            <span class="role-slogan">最后10秒 · 直达司机</span>
-                        </div>
-                        <div class="role-org" style="margin-top:5px;">百度、高德等图商</div>
-                        <p class="role-duty" style="margin-top:5px;">开放应急事件 API 对接交通大模型与 AI 导航，≤10 秒触发车端标红与语音强警示，智能推荐重卡就近驶入大槐服务区避险补能。</p>
-                    </div>
-                    <div class="role-io">
-                        <b class="give">出触达：</b>图商 AI 引擎 + 全屏强提醒<br>
-                        <b class="get">得回报：</b>独家深层前兆源护航主动安全
-                    </div>
-                </div>
-            </div>
+                <!-- 节点 4：奇瑞绿能 -->
+                <rect x="716" y="104" width="230" height="56" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.3"/>
+                <text x="831" y="124" text-anchor="middle" fill="#0a355c" font-size="11" font-weight="700">4. 充储微网方：奇瑞绿能</text>
+                <text x="831" y="143" text-anchor="middle" fill="#475569" font-size="9.8">大槐光储充可控接口 · 边端控能模组联调</text>
+            </svg>
         </div>
+
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th style="width: 19%;">联合体角色</th>
+                    <th style="width: 23%;">承担单位</th>
+                    <th style="width: 38%;">主要工作内容</th>
+                    <th style="width: 20%;">协同成效</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>牵头应用方<br><span class="sub">（交通业主）</span></strong></td>
+                    <td>广东省交通集团有限公司<span class="sub">统筹开阳高速路段公司及广东通驿高速公路服务区有限公司</span></td>
+                    <td>提供沈海高速开阳重载段与大槐服务区微网调度条件；协调年度公路养护大中修工程免封道衔接植入，并按数据安全要求批复内网算力驻场与脱敏白名单出域授权。</td>
+                    <td>建立高危路基坍塌前 30 分钟清路防线，降低服务区刚性需量电费并增加重卡补能收益。</td>
+                </tr>
+                <tr>
+                    <td><strong>感知与系统建设运营方</strong></td>
+                    <td>武汉理工光科股份有限公司<span class="sub">光纤传感与平台建设运营方</span></td>
+                    <td>负责免破路【一筋】光缆植入施工与【一机】向 AI 硬件的移植运维；以 15+ 年公路养护统计年报为底座完成深层失稳事前研判，并落地服务区“以交调能”调度与日常运维。</td>
+                    <td>形成可复制的监测预警与服务区能量协同示范样板，实现长效运行。</td>
+                </tr>
+                <tr>
+                    <td><strong>科研依托单位</strong></td>
+                    <td>土木交通重点实验室依托</td>
+                    <td>开展路桥隧及深谷高填方路基水致灾变机理研究，将“勘察地质—暗涵渗流—重卡动载”演化规律整理为“建管养”全寿命周期因果知识库与推理语料。</td>
+                    <td>把工程实践规律转化为系统可用判据，减少误报与漏报。</td>
+                </tr>
+                <tr>
+                    <td><strong>充储微网运营协同方</strong></td>
+                    <td>奇瑞绿能</td>
+                    <td>提供大槐服务区 3.7MW 光储充微网可控负荷接口及场坪缆沟“一纤两用”测试条件，配合【一机】及边端控能芯片（模组）联调，实现平时削峰降费、过温硬件联锁、灾前 20 分钟应急保供功率预留及 V2G 接口预留。</td>
+                    <td>压降服务区需量电费 15%～20%，保障避险重卡集中补能不断电并拓展 V2G 应用。</td>
+                </tr>
+                <tr>
+                    <td><strong>地图导航合作方</strong></td>
+                    <td>百度、高德等图商</td>
+                    <td>开放既有授权应急事件 API，接收【一机】事前阻断指令并接入车端 AI 导航与语音提示，在危险发生前对在途车辆标红警示并推荐就近驶入大槐服务区避险。</td>
+                    <td>补齐雨夜车端直达阻断手段，提升重卡主动避险效率。</td>
+                </tr>
+            </tbody>
+        </table>
 
         <!-- 第三部分 -->
         <div class="sec-head">
@@ -1449,69 +1309,6 @@
     }
     window.addEventListener('beforeprint', () => { stopSim(); renderSim(4); });
     renderSim(4);
-})();
-
-(function(){
-    const stage = document.getElementById('roleStage');
-    if (!stage) return;
-    const mBtns = stage.querySelectorAll('.role-mbtn');
-    const rNodes = stage.querySelectorAll('.r-node');
-    const rLines = stage.querySelectorAll('.r-line');
-    const rCards = stage.querySelectorAll('.role-card');
-    let curMode = 'all', activeRole = null;
-
-    function applyRoleState() {
-        rLines.forEach(el => {
-            const modes = (el.dataset.modes || '').split(',');
-            const links = (el.dataset.links || '').split(',');
-            const modeOk = curMode === 'all' || modes.includes(curMode);
-            const roleOk = !activeRole || links.includes(activeRole);
-            el.classList.toggle('dim', !(modeOk && roleOk));
-        });
-        const modeRoles = {
-            all: ['owner','tech','lab','energy','map'],
-            fire: ['owner','tech','lab','map','energy'],
-            eco: ['owner','tech','energy']
-        };
-        const allowed = modeRoles[curMode] || modeRoles.all;
-        rNodes.forEach(el => {
-            const r = el.dataset.role;
-            const ok = allowed.includes(r) && (!activeRole || r === activeRole || hasLink(activeRole, r));
-            el.classList.toggle('dim', !ok);
-        });
-        rCards.forEach(el => {
-            const r = el.dataset.role;
-            el.classList.toggle('lit', activeRole === r);
-            const ok = allowed.includes(r) && (!activeRole || r === activeRole);
-            el.classList.toggle('dim', !ok);
-        });
-    }
-    function hasLink(a, b) {
-        for (const el of rLines) {
-            const links = (el.dataset.links || '').split(',');
-            if (links.includes(a) && links.includes(b)) return true;
-        }
-        return false;
-    }
-    mBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            curMode = btn.dataset.mode;
-            activeRole = null;
-            mBtns.forEach(b => b.classList.toggle('active', b === btn));
-            applyRoleState();
-        });
-    });
-    function bindInteractive(list) {
-        list.forEach(el => {
-            const r = el.dataset.role;
-            el.addEventListener('mouseenter', () => { activeRole = r; applyRoleState(); });
-            el.addEventListener('mouseleave', () => { activeRole = null; applyRoleState(); });
-            el.addEventListener('click', () => { activeRole = (activeRole === r) ? null : r; applyRoleState(); });
-        });
-    }
-    bindInteractive(rNodes);
-    bindInteractive(rCards);
-    applyRoleState();
 })();
 </script>
 </body>
