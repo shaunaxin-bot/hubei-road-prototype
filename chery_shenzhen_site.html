@@ -177,6 +177,73 @@
       cursor: pointer;
       font-size: 12px;
     }
+    @media screen and (max-width: 768px) {
+      body {
+        background: #ffffff;
+        font-size: 13.5px;
+        line-height: 1.6;
+      }
+      .print-bar {
+        display: none;
+      }
+      .page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 16px 14px;
+        box-shadow: none;
+      }
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .header h1 {
+        font-size: 18px;
+        line-height: 1.35;
+      }
+      .section {
+        margin-bottom: 14px;
+      }
+      .section-title {
+        font-size: 14.5px;
+      }
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      table, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+      thead {
+        display: none;
+      }
+      tbody tr {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 9px 11px;
+        margin-bottom: 10px;
+      }
+      tbody tr:last-child {
+        margin-bottom: 0;
+      }
+      tbody td {
+        border: none;
+        padding: 3px 0;
+        font-size: 13px;
+      }
+      tbody td:first-child {
+        font-size: 13.5px;
+        padding-bottom: 4px;
+        border-bottom: 1px dashed #cbd5e1;
+        margin-bottom: 4px;
+      }
+      tbody td:first-child br {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
