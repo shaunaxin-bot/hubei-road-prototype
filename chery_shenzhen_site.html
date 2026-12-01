@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>奇瑞绿能“迅龙秒充站”深圳场地合作一页纸</title>
   <style>
     @page {
@@ -23,78 +23,75 @@
     body {
       font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
       color: #111827;
-      background: #f3f4f6;
-      line-height: 1.52;
-      font-size: 12.2px;
+      background: #ffffff;
+      line-height: 1.58;
+      font-size: 13.5px;
+    }
+    .print-bar {
+      display: none;
     }
     .page {
       width: 100%;
-      max-width: 210mm;
-      min-height: 297mm;
-      margin: 12px auto;
+      max-width: 100%;
+      margin: 0;
       background: #ffffff;
-      padding: 11mm 14mm;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       word-break: break-word;
+      overflow-wrap: break-word;
     }
-    @media print {
-      body { background: #ffffff; }
-      .page {
-        margin: 0;
-        padding: 0;
-        box-shadow: none;
-        width: 100%;
-        min-height: auto;
-      }
-      .no-print { display: none; }
+    .page > div {
+      width: 100%;
+      min-width: 0;
     }
     .header {
       border-bottom: 2.5px solid #0f4c81;
-      padding-bottom: 8px;
-      margin-bottom: 11px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
     .header h1 {
-      font-size: 19px;
+      font-size: 18px;
       color: #0f4c81;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      line-height: 1.35;
+      letter-spacing: 0.3px;
     }
     .header .subtitle {
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: #111827;
-      margin-top: 3px;
+      margin-top: 4px;
     }
     .badge {
       background: #0f4c81;
       color: #ffffff;
       font-size: 11.5px;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 4px;
       white-space: nowrap;
     }
     .section {
-      margin-bottom: 11px;
+      margin-bottom: 14px;
     }
     .section-title {
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 700;
       color: #0f4c81;
       border-left: 4px solid #0f4c81;
       padding-left: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .theme-box {
       background: #f4f8fd;
       border: 1px solid #bfdbfe;
       border-radius: 6px;
-      padding: 9px 12px;
+      padding: 10px 12px;
       color: #111827;
     }
     .blue {
@@ -105,25 +102,21 @@
       color: #c81e1e;
       font-weight: 700;
     }
-    .grid-3 {
+    .grid-3, .grid-2 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 10px;
     }
     .card {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 6px;
-      padding: 8px 11px;
+      padding: 10px 12px;
       color: #111827;
+      min-width: 0;
     }
     .card h3 {
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: #0f4c81;
       margin-bottom: 5px;
       font-weight: 700;
@@ -132,7 +125,7 @@
       display: inline-block;
       background: #dbeafe;
       color: #0f4c81;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       padding: 1.5px 6px;
       border-radius: 3px;
@@ -142,116 +135,182 @@
       padding-left: 16px;
     }
     li {
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       color: #111827;
     }
     li:last-child {
       margin-bottom: 0;
     }
-    table {
+    table, tbody, tr, td {
+      display: block;
       width: 100%;
-      border-collapse: collapse;
-      font-size: 11.8px;
+    }
+    thead {
+      display: none;
+    }
+    tbody tr {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    tbody tr:last-child {
+      margin-bottom: 0;
+    }
+    tbody td {
+      border: none;
+      padding: 3px 0;
+      font-size: 13px;
       color: #111827;
     }
-    th, td {
-      border: 1px solid #cbd5e1;
-      padding: 6px 8px;
-      text-align: left;
-      vertical-align: top;
+    tbody td:first-child {
+      font-size: 13.5px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #cbd5e1;
+      margin-bottom: 5px;
     }
-    th {
-      background: #eff6ff;
-      color: #0f4c81;
-      font-weight: 700;
+    tbody td:first-child br {
+      display: none;
     }
     .footer {
       border-top: 1px solid #e5e7eb;
-      padding-top: 6px;
-      font-size: 11px;
+      padding-top: 8px;
+      font-size: 11.5px;
       color: #111827;
     }
-    .print-bar {
-      width: 100%;
-      max-width: 210mm;
-      margin: 8px auto 0;
-      text-align: right;
-    }
-    .print-btn {
-      background: #0f4c81;
-      color: #fff;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 12px;
-    }
-    @media screen and (max-width: 900px) {
+
+    /* 桌面端 & 打印 A4 版式 */
+    @media screen and (min-width: 900px), print {
       body {
-        background: #ffffff;
-        font-size: 13.5px;
-        line-height: 1.6;
+        background: #f3f4f6;
+        line-height: 1.52;
+        font-size: 12.2px;
       }
       .print-bar {
-        display: none;
+        display: block;
+        width: 210mm;
+        margin: 8px auto 0;
+        text-align: right;
+      }
+      .print-btn {
+        background: #0f4c81;
+        color: #fff;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
       }
       .page {
-        width: 100%;
-        min-height: auto;
-        margin: 0;
-        padding: 16px 14px;
-        box-shadow: none;
+        width: 210mm;
+        max-width: 210mm;
+        min-height: 297mm;
+        margin: 12px auto;
+        padding: 11mm 14mm;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
       }
       .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 8px;
+        margin-bottom: 11px;
       }
       .header h1 {
-        font-size: 18px;
-        line-height: 1.35;
+        font-size: 19px;
+      }
+      .header .subtitle {
+        font-size: 11.5px;
+        margin-top: 3px;
       }
       .section {
-        margin-bottom: 14px;
+        margin-bottom: 11px;
       }
       .section-title {
-        font-size: 14.5px;
+        font-size: 13.5px;
+        margin-bottom: 6px;
       }
-      .grid-3, .grid-2 {
-        grid-template-columns: 1fr;
+      .theme-box {
+        padding: 9px 12px;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
         gap: 10px;
       }
-      table, tbody, tr, td {
-        display: block;
-        width: 100%;
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
       }
-      thead {
-        display: none;
+      .card {
+        padding: 8px 11px;
       }
-      tbody tr {
-        background: #f8fafc;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-        padding: 9px 11px;
-        margin-bottom: 10px;
+      .card h3 {
+        font-size: 12.5px;
       }
-      tbody tr:last-child {
-        margin-bottom: 0;
+      .tag {
+        font-size: 10.5px;
       }
-      tbody td {
-        border: none;
-        padding: 3px 0;
-        font-size: 13px;
-      }
-      tbody td:first-child {
-        font-size: 13.5px;
-        padding-bottom: 4px;
-        border-bottom: 1px dashed #cbd5e1;
+      li {
         margin-bottom: 4px;
       }
-      tbody td:first-child br {
-        display: none;
+      table {
+        display: table;
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11.8px;
       }
+      thead {
+        display: table-header-group;
+      }
+      tbody {
+        display: table-row-group;
+      }
+      tbody tr {
+        display: table-row;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        margin-bottom: 0;
+      }
+      th, td, tbody td {
+        display: table-cell;
+        width: auto;
+        border: 1px solid #cbd5e1;
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: top;
+        font-size: 11.8px;
+        margin-bottom: 0;
+      }
+      tbody td:first-child {
+        font-size: 11.8px;
+        border-bottom: 1px solid #cbd5e1;
+      }
+      tbody td:first-child br {
+        display: inline;
+      }
+      th {
+        background: #eff6ff;
+        color: #0f4c81;
+        font-weight: 700;
+      }
+      .footer {
+        padding-top: 6px;
+        font-size: 11px;
+      }
+    }
+    @media print {
+      body { background: #ffffff; }
+      .page {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        width: 100%;
+        min-height: auto;
+      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
