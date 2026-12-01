@@ -14,6 +14,12 @@
       margin: 0;
       padding: 0;
     }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
       color: #111827;
@@ -22,7 +28,8 @@
       font-size: 12.2px;
     }
     .page {
-      width: 210mm;
+      width: 100%;
+      max-width: 210mm;
       min-height: 297mm;
       margin: 12px auto;
       background: #ffffff;
@@ -31,6 +38,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      word-break: break-word;
     }
     @media print {
       body { background: #ffffff; }
@@ -164,7 +172,8 @@
       color: #111827;
     }
     .print-bar {
-      width: 210mm;
+      width: 100%;
+      max-width: 210mm;
       margin: 8px auto 0;
       text-align: right;
     }
@@ -177,7 +186,7 @@
       cursor: pointer;
       font-size: 12px;
     }
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: 900px) {
       body {
         background: #ffffff;
         font-size: 13.5px;
