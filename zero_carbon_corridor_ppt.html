@@ -23,6 +23,7 @@
         html, body {
             width: 100%;
             height: 100%;
+            height: 100dvh;
             overflow: hidden;
             background: #e2e8f0;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
@@ -33,6 +34,7 @@
         .stage-wrap {
             width: 100vw;
             height: calc(100vh - 48px);
+            height: calc(100dvh - 48px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -509,6 +511,188 @@
         .thumb-num { font-size: 11.5px; color: var(--primary); font-weight: 700; margin-bottom: 4px; }
         .thumb-t { font-size: 13.5px; font-weight: 700; color: var(--text-dark); line-height: 1.4; }
 
+        .mob-only, .mob-scroll-tip { display: none; }
+        .tbl-wrap { width: 100%; }
+
+        /* 移动端横竖屏自适应（不影响桌面端与打印 PDF） */
+        @media screen and (max-width: 1023px), screen and (max-height: 559px) {
+            .desk-only, .mob-hide, .desk-hint, #fsBtn, #printBtn { display: none !important; }
+            .mob-only { display: inline !important; }
+            .progress-track { z-index: 60; }
+            .stage-wrap {
+                width: 100%;
+                height: calc(100vh - 46px);
+                height: calc(100dvh - 46px);
+                padding: 0;
+                display: block;
+            }
+            .deck {
+                width: 100%;
+                height: 100%;
+                transform: none !important;
+                border-radius: 0;
+                border: none;
+                box-shadow: none;
+            }
+            .slide {
+                width: 100%;
+                height: 100%;
+                padding: 16px 16px 26px;
+                overflow-y: auto;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+                transform: none;
+                transition: opacity 0.22s ease;
+            }
+            .slide.exit-left { transform: none; }
+            .slide-body {
+                flex: 0 0 auto !important;
+                justify-content: flex-start !important;
+                gap: 12px !important;
+                padding-bottom: 14px;
+            }
+            .slide-head {
+                flex-wrap: wrap;
+                gap: 8px;
+                padding-bottom: 10px !important;
+                margin-bottom: 12px !important;
+            }
+            .head-left { gap: 8px; flex-wrap: wrap; }
+            .slide-title { font-size: 16.5px !important; line-height: 1.35; }
+            .head-tag { font-size: 12px; }
+
+            /* 封面页自适应 */
+            .slide-cover {
+                padding: 18px 16px 26px;
+                justify-content: flex-start;
+                gap: 14px;
+            }
+            .slide-cover > div:first-child { flex-wrap: wrap; gap: 6px; }
+            .cover-badge { font-size: 12px; padding: 4px 10px; line-height: 1.4; }
+            .cover-title { font-size: 23px; line-height: 1.3; margin: 10px 0 12px; }
+            .cover-mode { font-size: 14px; padding: 12px 14px; }
+            .cover-meta { grid-template-columns: repeat(2, 1fr); gap: 12px; padding-top: 14px; }
+            .meta-box strong { font-size: 13.5px; }
+
+            /* 通用网格与卡片 */
+            .grid-3, .grid-4, .p9-kpi-strip { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .grid-2, .vs-grid, .p4-vs-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .card, .card-soft, .vs-old, .vs-new { padding: 14px 15px !important; }
+            .kpi-big { font-size: 23px; }
+            .list-clean li { font-size: 13.5px; line-height: 1.5; }
+            .tl-row { grid-template-columns: 92px 1fr; font-size: 13px; }
+            .bottom-bar { font-size: 13.5px; padding: 10px 12px; }
+
+            /* P4 交互时间轴与双屏对比 */
+            .p4-controls { width: 100%; justify-content: space-between; }
+            .p4-rail {
+                display: flex;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                gap: 6px;
+                padding-bottom: 4px;
+                scrollbar-width: none;
+            }
+            .p4-rail::-webkit-scrollbar { display: none; }
+            .p4-step { flex: 0 0 auto; min-width: 118px; }
+            .p4-card .vs-banner { flex-wrap: wrap; gap: 6px; }
+            .p4-row { grid-template-columns: 68px 1fr; font-size: 12.2px; }
+            .p4-bp { height: auto; min-height: 112px; grid-template-columns: 1fr; }
+            .p4-bp-svg { width: 100%; height: auto; aspect-ratio: 360 / 106; border-right: none; border-bottom: 1px solid #e2e8f0; }
+            .p4-tel { gap: 6px; padding: 8px 10px; }
+
+            /* P6 双态切换 */
+            .mode-switch { width: 100%; display: flex; }
+            .mode-btn { flex: 1; text-align: center; padding: 6px 10px; font-size: 12.5px; }
+
+            /* 底部控制栏与总览弹窗 */
+            .tag { white-space: nowrap; flex-shrink: 0; }
+            .card-head, [data-title*="08"] .card > div:first-child { flex-wrap: wrap; gap: 6px; }
+            .ctrl-bar {
+                height: 46px;
+                padding: 0 10px;
+                justify-content: center;
+            }
+            .ctrl-bar > .ctrl-group:first-child {
+                width: 100%;
+                justify-content: space-between;
+                gap: 6px;
+            }
+            .ctrl-bar > .ctrl-group:last-child { display: none; }
+            .cbtn { padding: 6px 10px; font-size: 12.5px; white-space: nowrap; }
+            .page-ind { min-width: 48px; font-size: 13px; }
+            .grid-modal { padding: 14px 10px; }
+            .grid-box { width: 100%; max-width: 100%; padding: 14px; }
+            .grid-box > div:first-child { flex-wrap: wrap; gap: 8px; }
+            .grid-box h3 { font-size: 15px !important; }
+            .thumb-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+        }
+
+        /* 手机竖屏（窄屏单栏与图表横向平移） */
+        @media screen and (max-width: 640px) {
+            .grid-2, .grid-3, .grid-4, .vs-grid, .p4-vs-grid { grid-template-columns: 1fr; }
+            .cover-meta, .p9-kpi-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .slide-cover .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 10px !important; }
+            .thumb-grid { grid-template-columns: repeat(2, 1fr); }
+            .mob-scroll-tip {
+                display: block;
+                font-size: 11px;
+                font-weight: 700;
+                color: var(--primary);
+                margin-bottom: -6px;
+            }
+            [data-title*="05"] .slide-body > .anim.d1,
+            [data-title*="07"] .slide-body > .anim.d1 {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            [data-title*="05"] .slide-body > .anim.d1 svg,
+            [data-title*="07"] .slide-body > .anim.d1 svg {
+                min-width: 740px;
+            }
+            [data-title*="08"] .card-soft {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            [data-title*="08"] .card-soft > div {
+                min-width: 620px;
+            }
+            .tbl-wrap {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            table.ppt-tbl { min-width: 600px; font-size: 12px !important; }
+            table.ppt-tbl th, table.ppt-tbl td { padding: 8px 9px !important; }
+            .p10-banner { padding: 14px 16px; }
+            .p10-banner > div:first-child { font-size: 15.5px !important; }
+            .p10-banner > div:last-child { font-size: 14px !important; }
+            [data-title*="10"] .tag { float: none !important; display: inline-block; margin-top: 4px; }
+        }
+
+        /* 手机横屏（高度受限时压缩首屏间距，充分利用宽屏双栏） */
+        @media screen and (max-height: 559px) and (orientation: landscape) {
+            .slide { padding: 10px 18px 20px; }
+            .slide-head { padding-bottom: 7px !important; margin-bottom: 10px !important; }
+            .slide-cover { padding: 12px 18px 20px; gap: 10px; }
+            .cover-accent-line { margin-bottom: 8px; height: 4px; }
+            .cover-title { font-size: 21px; margin: 6px 0 8px; }
+            .cover-mode { font-size: 13px; padding: 9px 12px; }
+            .slide-cover .grid-4 { grid-template-columns: repeat(4, 1fr); margin-top: 10px !important; gap: 8px !important; }
+            .cover-meta { grid-template-columns: repeat(4, 1fr); gap: 10px; padding-top: 10px; }
+            .p9-kpi-strip { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+            .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+            .mode-switch { width: auto; }
+            .mode-btn { flex: initial; padding: 5px 12px; }
+            .p4-controls { width: auto; }
+        }
+        @media screen and (max-height: 559px) and (max-width: 720px) and (orientation: landscape) {
+            .slide-cover .grid-4, .cover-meta { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            table.ppt-tbl { min-width: 600px; }
+        }
+
         /* 打印导出 PDF */
         @media print {
             @page { size: 1280px 720px; margin: 0; }
@@ -838,6 +1022,7 @@
             </div>
             <div class="slide-body" style="justify-content: center; gap: 14px;">
                 <!-- 双轨底座激活与渐进演进图（饱满高可读版） -->
+                <div class="mob-scroll-tip">↔ 左右滑动查看完整演进架构图</div>
                 <div class="anim d1" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:7px; padding:9px 12px; flex-shrink:0;">
                     <svg viewBox="0 0 1160 176" width="100%" style="display:block; height:auto; font-family:'PingFang SC','Microsoft YaHei',sans-serif;" xmlns="http://www.w3.org/2000/svg">
                         <defs>
@@ -989,6 +1174,7 @@
                 <span class="head-tag">五方协同 · 权责边界</span>
             </div>
             <div class="slide-body" style="justify-content: center; gap: 10px;">
+                <div class="mob-scroll-tip">↔ 左右滑动查看五方协同架构图</div>
                 <div class="anim d1" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:7px; padding:7px 10px; flex-shrink:0;">
                     <svg viewBox="0 0 1160 160" width="100%" style="display:block; height:auto; font-family:'PingFang SC','Microsoft YaHei',sans-serif;" xmlns="http://www.w3.org/2000/svg">
                         <defs>
@@ -1032,7 +1218,9 @@
                     </svg>
                 </div>
 
-                <table class="ppt-tbl anim d2" style="font-size: 12.8px;">
+                <div class="mob-scroll-tip">↔ 左右滑动查看分工详表</div>
+                <div class="tbl-wrap anim d2">
+                <table class="ppt-tbl" style="font-size: 12.8px;">
                     <thead>
                         <tr>
                             <th style="width: 18%;">联合体角色</th>
@@ -1074,6 +1262,7 @@
                         </tr>
                     </tbody>
                 </table>
+                </div>
             </div>
         </section>
 
@@ -1117,6 +1306,7 @@
                         <p style="font-size: 14px; line-height: 1.56;">在开阳段与大槐服务区实景部署，开展“巡查定检定位—光纤核验—图商AI分流—进站避险—微网保供”演练与收益结算验证。</p>
                     </div>
                 </div>
+                <div class="mob-scroll-tip">↔ 左右滑动查看两年进度甘特图</div>
                 <div class="card-soft anim d2" style="padding: 16px 20px;">
                     <div style="display: grid; grid-template-columns: 230px repeat(4, 1fr); gap: 8px; font-size: 13px; font-weight: 700; color: var(--text-muted); padding-bottom: 8px; border-bottom: 2px solid var(--border);">
                         <span>实施阶段（24个月）</span>
@@ -1186,7 +1376,9 @@
 
                 <div class="anim d1">
                     <div style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px;">A. 交通口直接关联主体（纳入本课题硬考核）</div>
-                    <table class="ppt-tbl" style="font-size: 13px; margin-bottom: 12px;">
+                    <div class="mob-scroll-tip" style="margin-bottom: 6px;">↔ 左右滑动查看主体收益矩阵表</div>
+                    <div class="tbl-wrap" style="margin-bottom: 12px;">
+                    <table class="ppt-tbl" style="font-size: 13px; margin-bottom: 0;">
                         <thead>
                             <tr>
                                 <th style="width: 24%;">直接关联主体</th>
@@ -1212,6 +1404,7 @@
                             </tr>
                         </tbody>
                     </table>
+                    </div>
 
                     <div style="font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px;">B. 市场侧延伸用户（重卡车队与保司，课题外另行商务对接，不纳入交通口硬考核）</div>
                     <div class="grid-2" style="gap: 14px;">
@@ -1311,8 +1504,11 @@
 <div class="grid-modal" id="gridModal">
     <div class="grid-box">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 18px; color: var(--navy);">全片总览导航（点击任意页直达 · 按 G 或 ESC 关闭）</h3>
-            <button class="cbtn" id="closeGridBtn">✕ 关闭</button>
+            <h3 style="font-size: 18px; color: var(--navy);">全片总览导航<span class="mob-hide">（点击任意页直达 · 按 G 或 ESC 关闭）</span></h3>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button class="cbtn pri mob-only" id="printBtnMob">⎙ 导出 PDF</button>
+                <button class="cbtn" id="closeGridBtn">✕ 关闭</button>
+            </div>
         </div>
         <div class="thumb-grid" id="thumbGrid"></div>
     </div>
@@ -1321,14 +1517,14 @@
 <!-- 底部控制栏 -->
 <div class="ctrl-bar">
     <div class="ctrl-group">
-        <a class="cbtn" href="./zero_carbon_corridor.html" style="text-decoration: none; color: var(--primary); border-color: var(--primary-line); background: var(--primary-soft);">⇄ 完整方案文档</a>
-        <button class="cbtn" id="gridBtn">⊞ 总览 (G)</button>
-        <button class="cbtn" id="prevBtn">← 上一页</button>
+        <a class="cbtn" href="./zero_carbon_corridor.html" style="text-decoration: none; color: var(--primary); border-color: var(--primary-line); background: var(--primary-soft);">⇄ <span class="desk-only">完整方案文档</span><span class="mob-only">方案</span></a>
+        <button class="cbtn" id="gridBtn">⊞ 总览<span class="mob-hide"> (G)</span></button>
+        <button class="cbtn" id="prevBtn">←<span class="mob-hide"> 上一页</span></button>
         <span class="page-ind" id="pageInd">01 / 10</span>
-        <button class="cbtn" id="nextBtn">下一页 →</button>
+        <button class="cbtn" id="nextBtn"><span class="mob-hide">下一页 </span>→</button>
     </div>
     <div class="ctrl-group">
-        <span style="color: var(--text-muted); font-size: 12px;">快捷键：← / → / 空格翻页 · G 总览 · F 全屏</span>
+        <span class="desk-hint" style="color: var(--text-muted); font-size: 12px;">快捷键：← / → / 空格翻页 · G 总览 · F 全屏</span>
         <button class="cbtn" id="fsBtn">⛶ 全屏</button>
         <button class="cbtn pri" id="printBtn">⎙ 导出 PDF</button>
     </div>
@@ -1344,7 +1540,15 @@
     const thumbGrid = document.getElementById('thumbGrid');
     let idx = 0;
 
+    function isMobileViewport() {
+        return window.innerWidth <= 1023 || window.innerHeight <= 559;
+    }
+
     function fitDeck() {
+        if (isMobileViewport()) {
+            deck.style.transform = '';
+            return;
+        }
         const vw = window.innerWidth - 24;
         const vh = window.innerHeight - 72;
         const scale = Math.min(vw / 1280, vh / 720, 1.38);
@@ -1375,6 +1579,7 @@
         }
         idx = target;
         slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        slides[idx].scrollTop = 0;
         const cur = String(idx + 1).padStart(2, '0');
         const tot = String(slides.length).padStart(2, '0');
         pageInd.textContent = `${cur} / ${tot}`;
@@ -1558,6 +1763,46 @@
         else document.exitFullscreen();
     });
     document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('printBtnMob')?.addEventListener('click', () => {
+        gridModal.classList.remove('open');
+        setTimeout(() => window.print(), 120);
+    });
+
+    /* 移动端左右滑动切页（自动避开横向滚动的架构图/表格/甘特图） */
+    let touchStartX = 0, touchStartY = 0, touchActive = false;
+    function isInsideHorizontalScroll(el) {
+        while (el && el !== deck) {
+            if (el.scrollWidth > el.clientWidth + 2) {
+                const ov = getComputedStyle(el).overflowX;
+                if (ov === 'auto' || ov === 'scroll') return true;
+            }
+            el = el.parentElement;
+        }
+        return false;
+    }
+    deck.addEventListener('touchstart', (e) => {
+        if (!isMobileViewport() || gridModal.classList.contains('open') || e.touches.length !== 1) {
+            touchActive = false;
+            return;
+        }
+        const t = e.target;
+        if (t.closest('button, a') || isInsideHorizontalScroll(t)) {
+            touchActive = false;
+            return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchActive = true;
+    }, { passive: true });
+    deck.addEventListener('touchend', (e) => {
+        if (!touchActive || !isMobileViewport() || !e.changedTouches.length) return;
+        touchActive = false;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            go(dx < 0 ? idx + 1 : idx - 1);
+        }
+    }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') { gridModal.classList.remove('open'); return; }
@@ -1573,6 +1818,7 @@
     });
 
     window.addEventListener('resize', fitDeck);
+    window.addEventListener('orientationchange', () => setTimeout(fitDeck, 80));
     fitDeck();
     go(0);
 })();
