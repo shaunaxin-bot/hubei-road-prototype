@@ -512,15 +512,7 @@
         .p4-fiber { stroke-dasharray: 6 3; animation: p4Fiber 0.6s linear infinite; }
         @keyframes p4Fiber { to { stroke-dashoffset: -18; } }
 
-        /* P9 考核指标 KPI 横条 & 市场延伸双卡 */
-        .p9-kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
-        .p9-kpi-tile {
-            background: #ffffff; border: 1px solid var(--border); border-top: 3px solid var(--primary);
-            border-radius: 6px; padding: 9px 12px;
-        }
-        .p9-kpi-tile .kt-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
-        .p9-kpi-tile .kt-val { font-size: 19px; font-weight: 800; color: var(--navy); margin: 3px 0 2px; font-variant-numeric: tabular-nums; }
-        .p9-kpi-tile .kt-sub { font-size: 11.5px; color: var(--text-main); line-height: 1.38; }
+        /* P9 市场延伸双卡 */
         .p9-mkt-card {
             background: #fafcff; border: 1px solid var(--border); border-left: 4px solid var(--primary);
             border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px;
@@ -726,7 +718,7 @@
             .meta-box strong { font-size: 13px; }
 
             /* 通用网格与卡片 */
-            .grid-3, .grid-4, .p9-kpi-strip { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .grid-2, .vs-grid, .p4-vs-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .card, .card-soft, .vs-old, .vs-new { padding: 14px 15px !important; }
             .kpi-big { font-size: 23px; }
@@ -782,7 +774,7 @@
         /* 手机竖屏（窄屏单栏与图表横向平移） */
         @media screen and (max-width: 640px) {
             .grid-2, .grid-3, .grid-4, .vs-grid, .p4-vs-grid { grid-template-columns: 1fr; }
-            .cover-meta, .p9-kpi-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .cover-meta { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .cover-kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .cover-kpi-card { padding: 11px 12px; }
             .ck-top { font-size: 11px; gap: 4px; }
@@ -839,7 +831,6 @@
             .cover-kpi-card { padding: 10px 11px; }
             .ck-num { font-size: 17px; }
             .cover-meta { grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 10px 18px 14px; }
-            .p9-kpi-strip { grid-template-columns: repeat(4, 1fr); gap: 8px; }
             .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 10px; }
             .mode-switch { width: auto; }
             .mode-btn { flex: initial; padding: 5px 12px; }
@@ -886,7 +877,7 @@
                 </div>
                 <div class="cover-hero-grid">
                     <div>
-                        <div class="cover-hook anim d1">100 万课题撬动 30 对站年增收 1,000～1,500 万 · 公路基础设施自己养活自己</div>
+                        <div class="cover-hook anim d1">100 万课题立样板 · 探索 30 对站年增收 1,000～1,500 万推广模式</div>
                         <h1 class="cover-title anim d2">重卡零碳走廊深层灾变感知与<br>交能微网协同防灾运营示范</h1>
                         <div class="cover-subline anim d3">
                             <strong>平时以电养灾</strong>（【一机】调配 3.7MW+3MWh 微网降费增收反哺运维） · <strong>灾前 30 分钟清路面</strong>（【一筋】实证触发，≤10 秒推图商分流重卡进站不断电）
@@ -942,11 +933,11 @@
                 </div>
             </div>
 
-            <!-- 中部：明确硬性成功标准（2028验收标尺） -->
+            <!-- 中部：明确硬性成功标准（大槐样板验收 + 全省推广测算） -->
             <div class="cover-kpi-section anim d3">
                 <div class="cover-kpi-hdr">
-                    <h2>本课题成功标准（2028 年验收硬指标）</h2>
-                    <span>怎么算做成：事前能救命 · 施工不封路 · 场站自造血 · 全省能复制</span>
+                    <h2>本课题成功标准（2028 年大槐样板验收 + 全省推广测算）</h2>
+                    <span>怎么算做成：事前能救命 · 施工不封路 · 场站自造血 · 样板可复制</span>
                 </div>
                 <div class="cover-kpi-grid">
                     <div class="cover-kpi-card k-red">
@@ -962,16 +953,16 @@
                         <div class="ck-desc">借大中修顺带植入免额外封路；盘活 15+ 年年报（17 类 42 表），数据驻内网不出域。</div>
                     </div>
                     <div class="cover-kpi-card k-teal">
-                        <div class="ck-top"><span>03 · 交能造血</span><span class="ck-badge">自我造血</span></div>
+                        <div class="ck-top"><span>03 · 交能造血</span><span class="ck-badge">单站实测</span></div>
                         <div class="ck-num">↓15%～20%</div>
-                        <div class="ck-goal">降需量电费 · 快充增流 ↑10%~15%</div>
-                        <div class="ck-desc">大槐 3.7MW+3MWh 实体站单站年节电分润 30～50 万，收益直接反哺【一筋】运维。</div>
+                        <div class="ck-goal">降需量电费 · 单站 30～50 万/年</div>
+                        <div class="ck-desc">大槐 3.7MW+3MWh 削峰降费，快充利用率 ↑10%~15%，收益直接反哺【一筋】运维。</div>
                     </div>
                     <div class="cover-kpi-card k-amber">
-                        <div class="ck-top"><span>04 · 推广复制</span><span class="ck-badge">全省示范</span></div>
-                        <div class="ck-num">1,000～1,500万/年</div>
-                        <div class="ck-goal">30 对站推广效益 · 输出省级标准</div>
-                        <div class="ck-desc">验证“委托代建/特许运营”产权合规模式，按全省 30 对站推算年增收达千万级。</div>
+                        <div class="ck-top"><span>04 · 样板推广</span><span class="ck-badge">全省示范</span></div>
+                        <div class="ck-num">1 套省级标准</div>
+                        <div class="ck-goal">30 对站推算 1,000～1,500 万/年</div>
+                        <div class="ck-desc">2028 年交付“委托代建/特许运营”合规样本，按全省 30 对站复制测算千万级年增收。</div>
                     </div>
                 </div>
             </div>
@@ -1571,44 +1562,21 @@
             </div>
         </section>
 
-        <!-- P9 核心考核指标与收益 -->
-        <section class="slide" data-title="09 · 考核指标与关联主体收益">
+        <!-- P9 多方主体考核与收益账本 -->
+        <section class="slide" data-title="09 · 关联主体考核与收益账本">
             <div class="slide-head" style="padding-bottom: 8px; margin-bottom: 10px;">
                 <div class="head-left">
                     <span class="page-pill">09 / 10</span>
-                    <h2 class="slide-title">考核指标与收益账本：聚焦交通口硬考核，兼顾市场侧重卡与保司延伸</h2>
+                    <h2 class="slide-title">关联主体考核与收益账本：交通口逐方落责，兼顾市场侧延伸</h2>
                 </div>
-                <span class="head-tag">怎么验收 · 谁能受益</span>
+                <span class="head-tag">谁来验收 · 怎么分账</span>
             </div>
-            <div class="slide-body" style="justify-content: center; gap: 12px;">
-                <div class="p9-kpi-strip anim d1" style="margin-bottom: 0;">
-                    <div class="p9-kpi-tile">
-                        <div class="kt-lbl">事前预警与推送时效</div>
-                        <div class="kt-val">≥30分 / ≤10秒</div>
-                        <div class="kt-sub">高危路段提前分流；白名单推图商 ≤10 秒</div>
-                    </div>
-                    <div class="p9-kpi-tile">
-                        <div class="kt-lbl">免封道与场站安全</div>
-                        <div class="kt-val">封道0% / 降停运≥90%</div>
-                        <div class="kt-sub">【一机】定型1套；电缆温升沉降同步监测100%</div>
-                    </div>
-                    <div class="p9-kpi-tile">
-                        <div class="kt-lbl">微网降费与快充引流</div>
-                        <div class="kt-val">↓15%～20% / ↑10%～15%</div>
-                        <div class="kt-sub">需量电费降15%～20%；避险导流提快充利用率</div>
-                    </div>
-                    <div class="p9-kpi-tile">
-                        <div class="kt-lbl">交通业主年经济账</div>
-                        <div class="kt-val">1,000～1,500 万/年</div>
-                        <div class="kt-sub">30对站年增收节支（单站 30～50 万/年）</div>
-                    </div>
-                </div>
-
+            <div class="slide-body" style="justify-content: center; gap: 14px;">
                 <div class="anim d1">
-                    <div style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px;">A. 交通口直接关联主体（纳入本课题硬考核）</div>
+                    <div style="font-size: 13.5px; font-weight: 700; color: var(--navy); margin-bottom: 8px;">A. 交通口直接关联主体（课题期内大槐实测与硬考核责任拆解）</div>
                     <div class="mob-scroll-tip" style="margin-bottom: 6px;">↔ 左右滑动查看主体收益矩阵表</div>
-                    <div class="tbl-wrap" style="margin-bottom: 12px;">
-                    <table class="ppt-tbl" style="font-size: 13px; margin-bottom: 0;">
+                    <div class="tbl-wrap" style="margin-bottom: 14px;">
+                    <table class="ppt-tbl" style="font-size: 13.5px; margin-bottom: 0;">
                         <thead>
                             <tr>
                                 <th style="width: 24%;">直接关联主体</th>
@@ -1618,41 +1586,44 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td style="padding: 10px 12px;"><strong>1. 交通业主与服务区</strong><br><span style="font-size: 11.5px; color: var(--text-muted);">广东省交通集团 / 广东通驿</span></td>
-                                <td style="padding: 10px 12px;">• <strong>痛点：</strong>大中修不封路、防停运、省电费增收、免运维<br>• <strong>指标：</strong>【一机】定型1套；封道0%；停运降≥90%；需量电费降 <strong>15%～20%</strong>；重卡提前 ≥30分分流</td>
-                                <td style="padding: 10px 12px;">• 节电分成（10～20万/站/年）+ 服务费分润<br>• 单站年节电+分润 30～50万；<strong class="c-blue">30对站 1,000～1,500万/年</strong></td>
+                                <td style="padding: 13px 14px;"><strong>1. 交通业主与服务区</strong><br><span style="font-size: 11.5px; color: var(--text-muted);">广东省交通集团 / 广东通驿</span></td>
+                                <td style="padding: 13px 14px;">• <strong>痛点：</strong>大中修不封路、防停运、省电费增收、免运维<br>• <strong>指标：</strong>【一机】定型1套；封道0%；停运降≥90%；需量电费降 <strong>15%～20%</strong>；重卡提前 ≥30分分流</td>
+                                <td style="padding: 13px 14px;">• 节电分成（10～20万/站/年）+ 服务费分润<br>• 大槐单站实测 30～50万/年；<strong class="c-blue">按 30对站估算 1,000～1,500万/年</strong></td>
                             </tr>
                             <tr>
-                                <td style="padding: 10px 12px;"><strong>2. 零碳充储微网方</strong><br><span style="font-size: 11.5px; color: var(--text-muted);">奇瑞绿能（大槐场站）</span></td>
-                                <td style="padding: 10px 12px;">• <strong>痛点：</strong>以交调能提升单站消纳与引流，保障超充安全<br>• <strong>指标：</strong>【一机】直连微网 EMS；灾前 20分预留应急功率池；电缆温升/沉降监测 100%</td>
-                                <td style="padding: 10px 12px;">• 代建/特许运营服务费 + 储能削峰分成<br>• 大槐 3.7MW+3MWh（流水300～500万/年）；<strong class="c-blue">30对站规模 1～1.5亿</strong></td>
+                                <td style="padding: 13px 14px;"><strong>2. 零碳充储微网方</strong><br><span style="font-size: 11.5px; color: var(--text-muted);">奇瑞绿能（大槐场站）</span></td>
+                                <td style="padding: 13px 14px;">• <strong>痛点：</strong>以交调能提升单站消纳与引流，保障超充安全<br>• <strong>指标：</strong>【一机】直连微网 EMS；灾前 20分预留应急功率池；电缆温升/沉降监测 100%</td>
+                                <td style="padding: 13px 14px;">• 代建/特许运营服务费 + 储能削峰分成<br>• 大槐 3.7MW+3MWh（流水300～500万/年）；<strong class="c-blue">30对站规模 1～1.5亿</strong></td>
                             </tr>
                             <tr>
-                                <td style="padding: 10px 12px;"><strong>3. 公众导航图商</strong><br><span style="font-size: 11.5px; color: var(--text-muted);">百度、高德等图商</span></td>
-                                <td style="padding: 10px 12px;">• <strong>痛点：</strong>接入 30 分前兆至 AI 算路实现重卡避险与导流<br>• <strong>指标：</strong>预警提前 ≥30分；白名单 API 推送 ≤10秒；避险导流提快充利用率 <strong>10%～15%</strong></td>
-                                <td style="padding: 10px 12px;">• 增强货车防灾导航与充电导流服务能力<br>• 提快充利用率 10%～15%，<strong class="c-blue">降低涉灾二次事故损失</strong></td>
+                                <td style="padding: 13px 14px;"><strong>3. 公众导航图商</strong><br><span style="font-size: 11.5px; color: var(--text-muted);">百度、高德等图商</span></td>
+                                <td style="padding: 13px 14px;">• <strong>痛点：</strong>接入 30 分前兆至 AI 算路实现重卡避险与导流<br>• <strong>指标：</strong>预警提前 ≥30分；白名单 API 推送 ≤10秒；避险导流提快充利用率 <strong>10%～15%</strong></td>
+                                <td style="padding: 13px 14px;">• 增强货车防灾导航与充电导流服务能力<br>• 提快充利用率 10%～15%，<strong class="c-blue">降低涉灾二次事故损失</strong></td>
                             </tr>
                         </tbody>
                     </table>
                     </div>
 
-                    <div style="font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px;">B. 市场侧延伸用户（重卡车队与保司，课题外另行商务对接，不纳入交通口硬考核）</div>
+                    <div style="font-size: 13.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">B. 市场侧延伸用户（重卡车队与保司，课题外另行商务对接，不纳入交通口硬考核）</div>
                     <div class="grid-2" style="gap: 14px;">
-                        <div class="p9-mkt-card" style="padding: 12px 15px;">
+                        <div class="p9-mkt-card" style="padding: 14px 16px;">
                             <div class="p9-mkt-head">
                                 <strong>4. 新能源重卡车队（核心买单客群 + 避险对象）</strong>
                                 <span>全国清分 20亿/年</span>
                             </div>
-                            <div class="p9-mkt-row" style="font-size: 13px;"><strong>收费与成效：</strong>绿电充电清分 0.03～0.05 元/度 + 避险服务费；依托谷电/绿电<strong>单车年省电费 2 万+</strong>；30 对站清分 1,500 万/年。</div>
+                            <div class="p9-mkt-row" style="font-size: 13.2px;"><strong>收费与成效：</strong>绿电充电清分 0.03～0.05 元/度 + 避险服务费；依托谷电/绿电<strong>单车年省电费 2 万+</strong>；按 30 对站推算清分 1,500 万/年。</div>
                         </div>
-                        <div class="p9-mkt-card" style="padding: 12px 15px;">
+                        <div class="p9-mkt-card" style="padding: 14px 16px;">
                             <div class="p9-mkt-head">
                                 <strong>5. 商用车保险机构（重卡车险风险减量）</strong>
                                 <span>全国减量 20亿/年</span>
                             </div>
-                            <div class="p9-mkt-row" style="font-size: 13px;"><strong>收费与成效：</strong>风险减量服务费 200～400 元/车/年；合作车队<strong>保费降 10%～20%</strong>，险企<strong>涉灾赔付率降 ≥15%</strong>。</div>
+                            <div class="p9-mkt-row" style="font-size: 13.2px;"><strong>收费与成效：</strong>风险减量服务费 200～400 元/车/年；合作车队<strong>保费降 10%～20%</strong>，险企<strong>涉灾赔付率降 ≥15%</strong>。</div>
                         </div>
                     </div>
+                </div>
+                <div class="bottom-bar anim d2">
+                    口径边界清晰：2028 年硬验收考核开阳+大槐单站实测与标准交付；全省 30 对站 1,000～1,500 万/年为基于样板参数的推广测算效益。
                 </div>
             </div>
         </section>
