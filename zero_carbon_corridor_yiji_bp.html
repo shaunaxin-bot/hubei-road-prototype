@@ -543,6 +543,77 @@
         }
         @media (max-width: 860px) {
             .sim-rail, .sim-grid, .sim-bp { grid-template-columns: 1fr; height: auto; }
+            .onto-3col { grid-template-columns: 1fr !important; }
+        }
+        /* 三层本体与多智能体架构图 */
+        .onto-3col {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr 1.15fr;
+            gap: 12px;
+            align-items: stretch;
+        }
+        .onto-col {
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .onto-col-hd {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--ink);
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--emerald);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .onto-group {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px 8px;
+        }
+        .onto-group-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .pill-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .onto-pill {
+            font-size: 10.5px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .onto-pill.lcode {
+            background: #eff6ff;
+            color: #1e40af;
+            border-color: #bfdbfe;
+        }
+        .onto-pill.agent {
+            background: #ecfdf5;
+            color: #065f46;
+            border-color: #a7f3d0;
+        }
+        .onto-pill.ext {
+            background: #fffbeb;
+            color: #92400e;
+            border-color: #fde68a;
         }
         /* 梅大 6 步对比表 */
         table.meida-tbl {
@@ -578,10 +649,11 @@
         <a class="nav-pill active" href="#p01" data-idx="0">P01 定位</a>
         <a class="nav-pill" href="#p02" data-idx="1">P02 痛点</a>
         <a class="nav-pill" href="#p03" data-idx="2">P03 产品矩阵</a>
-        <a class="nav-pill" href="#p04" data-idx="3">P04 双态闭环</a>
-        <a class="nav-pill" href="#p05" data-idx="4">P05 梅大推演</a>
-        <a class="nav-pill" href="#p06" data-idx="5">P06 商业账本</a>
-        <a class="nav-pill" href="#p07" data-idx="6">P07 孵化招募</a>
+        <a class="nav-pill" href="#p04" data-idx="3">P04 多智能体</a>
+        <a class="nav-pill" href="#p05" data-idx="4">P05 双态闭环</a>
+        <a class="nav-pill" href="#p06" data-idx="5">P06 梅大推演</a>
+        <a class="nav-pill" href="#p07" data-idx="6">P07 商业账本</a>
+        <a class="nav-pill" href="#p08" data-idx="7">P08 孵化招募</a>
     </nav>
     <div class="topbar-actions">
         <a href="./zero_carbon_corridor.html" class="btn-mode" style="text-decoration:none;">← 返回零碳走廊</a>
@@ -596,7 +668,7 @@
     <section class="slide slide-cover is-current" id="p01">
         <div class="cover-meta">
             <div class="cover-kicker">0–1 商业孵化计划书 · 轻资产内网 AI 硬件与智能体底座</div>
-            <div class="cover-num">P01 / 07</div>
+            <div class="cover-num">P01 / 08</div>
         </div>
         <h1>【一机】· 公路养护统计年报智能体一体机</h1>
         <div class="cover-slogan">激活 15+ 年全国通用养护年报底座 · 平时辅助科学养路，汛期提前 30 分钟清路防灾</div>
@@ -676,7 +748,6 @@
             <div class="tab-bar">
                 <button class="tab-btn active" onclick="switchTab(this, 'tabA')">形态 A：独立免运维 AI 一体机（机房自带算力）</button>
                 <button class="tab-btn" onclick="switchTab(this, 'tabB')">形态 B：轻量化内网镜像 / 无 GPU 融合一体机（调市级云 DeepSeek）</button>
-                <button class="tab-btn" onclick="switchTab(this, 'tabC')">多智能体内核：17 类 42 表 × 8 大板块 32 智能体</button>
             </div>
 
             <div id="tabA" class="tab-panel active">
@@ -713,26 +784,6 @@
                         <ul class="clean">
                             <li><strong>免除 5～10 万硬件/GPU 采购</strong>：直接以纯软件私有化镜像交付，精准承接 <strong>35 万私有化平台</strong>或 <strong>22 万一体机软件预算</strong>。</li>
                             <li><strong>100% 满足等保红线</strong>：全程在政务/交通内网 VPC 内完成 DeepSeek 调用，不接入公网 API，严守涉密路网档案安全边界。</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="tabC" class="tab-panel">
-                <div class="grid-2">
-                    <div class="card-dark" style="padding:12px 14px;">
-                        <div class="card-title">中枢大脑：42 张年报表 = 行业“通用通信骨架”</div>
-                        <ul class="clean">
-                            <li><strong>【1】数据统筹中枢（AGENT-数据统筹-00）</strong>：基于交通部《公路养护统计报表制度》国标 L 码主骨架，内置<strong>路线、桥梁、隧道交叉、路面技术状况、养护资产、农村公路、跨期宏观对比</strong> 7 大标准 SOP，将 42 张表转化为全域统一主键路由。</li>
-                            <li><strong>核心主键外键血缘</strong>：<code>L21 路线表</code> · <code>L24a/b 桥涵表</code> · <code>L25 隧道表</code> · <code>L27 易发地质灾害点表</code> · <code>L29a 日常路况评定表</code> · <code>L30a/b/c 养护作业/工程/资金表</code> · <code>L32 应急机具储备表</code>。</li>
-                        </ul>
-                    </div>
-                    <div class="card-emerald" style="padding:12px 14px;">
-                        <div class="card-title">“1+10+X+Y” 8 大板块 32 个专门智能体协同</div>
-                        <ul class="clean">
-                            <li><strong>工程与养护专员</strong>：<code>AGENT-工程技术-01 桥梁结构健康监测</code>、<code>AGENT-养护管理-02 路况检测评定(MQI)</code>、<code>日常养护</code>。</li>
-                            <li><strong>防灾与应急调度</strong>：<code>AGENT-运营管理-08 基础设施监测预警</code>、<code>09 防汛防灾指导</code>、<code>10 应急处置预案</code>、<code>11 路网监测与调度指挥</code>。</li>
-                            <li><strong>资金/执法/农路/法规</strong>：<code>财务资产-01 资金拨付</code>、<code>执法监督-01 隐患排查整治</code>、<code>农村公路-01</code>、<code>法规审批-01/02 大件运输与过桥评价</code>；支持 <code>L33a/b</code> 应急安全旁路跨域直报。</li>
                         </ul>
                     </div>
                 </div>
@@ -786,11 +837,141 @@
         </div>
     </section>
 
-    <!-- P04 全年业务闭环 -->
+    <!-- P04 多智能体架构（新增独立全屏页） -->
     <section class="slide" id="p04">
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P04</span>
+                <h2 class="slide-title">核心架构：17 类 42 表 × 8 大板块 32 智能体协同底座</h2>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="./business_model_aip_demo.html" target="_blank" style="font-size:11px; font-weight:700; color:#0f4c81; background:#eff6ff; border:1px solid #bfdbfe; padding:3px 9px; border-radius:999px; text-decoration:none;">体验数据本体 AIP 交互原型 ↗</a>
+                <span class="slide-tag">1+10+X+Y 链式唤醒</span>
+            </div>
+        </div>
+        <div class="slide-bd">
+            <div class="onto-3col">
+                <!-- 第1列：原始数据层 -->
+                <div class="onto-col">
+                    <div class="onto-col-hd">
+                        <span>1. 原始数据层（17 类 42 表基线）</span>
+                        <span style="font-size:10.5px; color:var(--emerald);">17/17 已承载</span>
+                    </div>
+                    <div class="onto-group">
+                        <div class="onto-group-title"><span>公路静态资产（A1–A8）</span><span style="color:var(--muted);">年报核心</span></div>
+                        <div class="pill-wrap">
+                            <span class="onto-pill">A1 路线 · 路网拓扑</span>
+                            <span class="onto-pill">A2 路基 · 边坡</span>
+                            <span class="onto-pill">A3 路面 · 技术状况</span>
+                            <span class="onto-pill">A4 构筑物 · 桥涵隧/CBMS</span>
+                            <span class="onto-pill">A5 设施 · 交调/服务区</span>
+                            <span class="onto-pill">A6 环境 · 灾害点</span>
+                            <span class="onto-pill">A7 综合 · 灾损应急</span>
+                            <span class="onto-pill">A8 养护 · 作业/工程/资金</span>
+                        </div>
+                    </div>
+                    <div class="onto-group">
+                        <div class="onto-group-title"><span>机构与行政区划（C–D）</span></div>
+                        <div class="pill-wrap">
+                            <span class="onto-pill">C 机构人员 · 管养单位/路长制</span>
+                            <span class="onto-pill">D 行政区划 · 乡镇/建制村</span>
+                        </div>
+                    </div>
+                    <div class="onto-group">
+                        <div class="onto-group-title"><span>动态感知与业务流（外场接入）</span></div>
+                        <div class="pill-wrap">
+                            <span class="onto-pill ext">AI 巡检车病害流</span>
+                            <span class="onto-pill ext">交调/CBMS 实时流</span>
+                            <span class="onto-pill ext">气象雨情与应急审批</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第2列：本体层 -->
+                <div class="onto-col">
+                    <div class="onto-col-hd">
+                        <span>2. 本体层（国标 L 码主骨架）</span>
+                        <span style="font-size:10.5px; color:var(--primary);">中央神经骨架</span>
+                    </div>
+                    <div class="onto-group">
+                        <div class="onto-group-title"><span>公路业务核心本体（42 表收口）</span></div>
+                        <div class="pill-wrap">
+                            <span class="onto-pill lcode">[L21] 公路路线基本情况</span>
+                            <span class="onto-pill lcode">[L22] 乡镇/建制村通达</span>
+                            <span class="onto-pill lcode">[L23] 亚洲公路网</span>
+                            <span class="onto-pill lcode">[L24a] 桥梁明细</span>
+                            <span class="onto-pill lcode">[L24b] 涵洞明细</span>
+                            <span class="onto-pill lcode">[L25] 隧道明细</span>
+                            <span class="onto-pill lcode">[L26] 服务及收费设施</span>
+                            <span class="onto-pill lcode">[L27] 地质灾害点明细</span>
+                            <span class="onto-pill lcode">[L28] 沿线设施汇总</span>
+                            <span class="onto-pill lcode">[L29a] 日常路况评定</span>
+                            <span class="onto-pill lcode">[L30a] 养护作业统计</span>
+                            <span class="onto-pill lcode">[L30b] 养护工程统计</span>
+                            <span class="onto-pill lcode">[L30c] 养护资金统计</span>
+                            <span class="onto-pill lcode">[L31a-c] 管养单位属性</span>
+                            <span class="onto-pill lcode">[L32] 应急储备库及队伍</span>
+                        </div>
+                    </div>
+                    <div class="onto-group">
+                        <div class="onto-group-title"><span>应急安全扩展本体（旁路直报）</span></div>
+                        <div class="pill-wrap">
+                            <span class="onto-pill ext">[L33a] 风险监测与减灾</span>
+                            <span class="onto-pill ext">[L33b] 危化品/特种安全</span>
+                            <span class="onto-pill ext">[L33e-g] 防汛/地灾救援</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第3列：数据应用层（1+10+X+Y） -->
+                <div class="onto-col">
+                    <div class="onto-col-hd">
+                        <span>3. 应用层（1+10+X+Y · 32 智能体）</span>
+                        <span style="font-size:10.5px; color:var(--emerald);">链式唤醒协同</span>
+                    </div>
+                    <div class="onto-group" style="background:#0b1120; border-color:#1e293b;">
+                        <div class="onto-group-title" style="color:#6ee7b7;"><span>【1】数据统筹中枢（全局主键路由）</span></div>
+                        <div class="pill-wrap">
+                            <span class="onto-pill agent">AGENT-数据统筹-00 · 养护统计年报(7大SOP)</span>
+                            <span class="onto-pill agent">安全生产责任运营中心</span>
+                        </div>
+                    </div>
+                    <div class="onto-group">
+                        <div class="onto-group-title"><span>【10】10 大业务处室智能体集群（8 大板块 32 智能体）</span></div>
+                        <div class="pill-wrap">
+                            <span class="onto-pill agent">规划计划</span>
+                            <span class="onto-pill agent">建设市场</span>
+                            <span class="onto-pill agent">工程技术(桥梁监测)</span>
+                            <span class="onto-pill agent">养护管理(MQI/日常养护)</span>
+                            <span class="onto-pill agent">费收</span>
+                            <span class="onto-pill agent">运营管理(监测预警/防汛/应急调度)</span>
+                            <span class="onto-pill agent">财务资产(资金拨付)</span>
+                            <span class="onto-pill agent">农村公路</span>
+                            <span class="onto-pill agent">法规审批(大件/过桥)</span>
+                            <span class="onto-pill agent">执法监督(隐患排查)</span>
+                        </div>
+                    </div>
+                    <div class="onto-group">
+                        <div class="onto-group-title"><span>【X+Y】企事业单位 &amp; 外部委办协同</span></div>
+                        <div class="pill-wrap">
+                            <span class="onto-pill ext">X：高速运营/AI巡检/检测/保险精算</span>
+                            <span class="onto-pill ext">Y：气象局/自然资源/公安交管/应急厅</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout-bar" style="margin-top:10px;">
+                <div><strong>链式唤醒法则（Chain Awakening）：</strong>突发事件锚定 <code>L21 路线</code> / <code>L27 地灾点</code> → 顺着外键血缘精准唤醒 <strong>桥梁监测（L29a）+ 资金拨付（L30c）+ 应急调度（L32）+ 隐患排查</strong> 等 32 个专门智能体组成联合舰队。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- P05 全年业务闭环 -->
+    <section class="slide" id="p05">
+        <div class="slide-hd">
+            <div class="slide-hd-left">
+                <span class="page-badge">P05</span>
                 <h2 class="slide-title">业务闭环：激活 17 类 42 表养护年报 · 平时科学养路，汛期提前清路</h2>
             </div>
             <span class="slide-tag">零基建改造启动 · 0% 封道</span>
@@ -918,11 +1099,11 @@
         </div>
     </section>
 
-    <!-- P05 梅大实战推演动画 -->
-    <section class="slide" id="p05">
+    <!-- P06 梅大实战推演动画 -->
+    <section class="slide" id="p06">
         <div class="slide-hd">
             <div class="slide-hd-left">
-                <span class="page-badge">P05</span>
+                <span class="page-badge">P06</span>
                 <h2 class="slide-title">实战推演：梅大路基灾变复盘 vs【一机】事前 30 分钟清路面</h2>
             </div>
             <span class="slide-tag">从“事后报阻断”到“事前清路面”</span>
@@ -1106,11 +1287,11 @@
         </div>
     </section>
 
-    <!-- P06 谁出钱：三阶段商业账本 -->
-    <section class="slide" id="p06">
+    <!-- P07 谁出钱：三阶段商业账本 -->
+    <section class="slide" id="p07">
         <div class="slide-hd">
             <div class="slide-hd-left">
-                <span class="page-badge">P06</span>
+                <span class="page-badge">P07</span>
                 <h2 class="slide-title">商业模式与买单方分析（养护年报破冰 → 数转预算承接 → 交能增效与【一芯】）</h2>
             </div>
             <span class="slide-tag">0–1 确定性回款 · 10–N 高估值放大</span>
@@ -1145,11 +1326,11 @@
         </div>
     </section>
 
-    <!-- P07 孵化路线与伙伴招募 -->
-    <section class="slide" id="p07">
+    <!-- P08 孵化路线与伙伴招募 -->
+    <section class="slide" id="p08">
         <div class="slide-hd">
             <div class="slide-hd-left">
-                <span class="page-badge">P07</span>
+                <span class="page-badge">P08</span>
                 <h2 class="slide-title">0–1 孵化推进路线与同行伙伴招募诉求</h2>
             </div>
             <span class="slide-tag">拟设轻资产项目公司 / 核心孵化团队</span>
@@ -1184,7 +1365,7 @@
 
 <div class="present-footer">
     <button class="tab-btn" onclick="stepSlide(-1)">← 上一页</button>
-    <span id="slideIndicator" style="font-weight:700; color:var(--ink);">P01 / P07</span>
+    <span id="slideIndicator" style="font-weight:700; color:var(--ink);">P01 / P08</span>
     <button class="tab-btn" onclick="stepSlide(1)">下一页 →</button>
 </div>
 
@@ -1207,7 +1388,7 @@
         slides.forEach((s, i) => s.classList.toggle('is-current', i === currentIdx));
         pills.forEach((p, i) => p.classList.toggle('active', i === currentIdx));
         document.getElementById('slideIndicator').textContent = `P0${currentIdx + 1} / P0${slides.length}`;
-        if (currentIdx === 4 && window.triggerMeidaSim) window.triggerMeidaSim();
+        if (currentIdx === 5 && window.triggerMeidaSim) window.triggerMeidaSim();
     }
 
     function stepSlide(delta) {
