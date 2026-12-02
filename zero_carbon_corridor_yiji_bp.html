@@ -38,7 +38,7 @@
             line-height: 1.52;
             color: var(--slate);
             background: var(--bg-canvas);
-            padding: 58px 12px 32px;
+            padding: 52px 12px 32px;
         }
 
         /* 顶部导航栏 */
@@ -49,20 +49,21 @@
             background: rgba(11, 17, 32, 0.94);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding: 8px 18px;
+            padding: 7px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 8px;
         }
         .topbar-brand {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             color: #fff;
             font-weight: 700;
-            font-size: 13px;
+            font-size: 12px;
             white-space: nowrap;
+            flex-shrink: 0;
         }
         .topbar-brand span.dot {
             width: 8px; height: 8px; border-radius: 50%;
@@ -71,20 +72,26 @@
         }
         .topbar-nav {
             display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
+            gap: 4px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            align-items: center;
         }
+        .topbar-nav::-webkit-scrollbar { display: none; }
         .nav-pill {
             color: #cbd5e1;
             text-decoration: none;
-            font-size: 11.5px;
+            font-size: 10.8px;
             font-weight: 600;
-            padding: 4px 10px;
+            padding: 3px 7px;
             border-radius: 999px;
             border: 1px solid rgba(255,255,255,0.12);
             transition: all 0.15s ease;
             cursor: pointer;
             background: transparent;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .nav-pill:hover, .nav-pill.active {
             background: var(--emerald);
@@ -93,17 +100,21 @@
         }
         .topbar-actions {
             display: flex;
-            gap: 6px;
+            gap: 5px;
+            flex-shrink: 0;
+            align-items: center;
         }
         .btn-mode {
             background: rgba(255,255,255,0.08);
             color: #e2e8f0;
             border: 1px solid rgba(255,255,255,0.16);
             border-radius: 6px;
-            padding: 4px 10px;
-            font-size: 11.5px;
+            padding: 3px 7px;
+            font-size: 10.8px;
             font-weight: 600;
             cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .btn-mode:hover { background: rgba(255,255,255,0.16); }
 
@@ -1185,7 +1196,7 @@
 <header class="topbar">
     <div class="topbar-brand">
         <span class="dot"></span>
-        <span>【一机】· 公路养护统计年报智能体一体机 · 商业计划书</span>
+        <span>【一机】· 年报智能体一体机 BP</span>
     </div>
     <nav class="topbar-nav" id="navPills">
         <a class="nav-pill active" href="#p01" data-idx="0">P01 定位</a>
