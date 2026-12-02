@@ -145,9 +145,9 @@
                         radial-gradient(circle at 12% 90%, rgba(37, 99, 235, 0.16) 0%, transparent 40%),
                         linear-gradient(135deg, #070b14 0%, var(--obsidian) 52%, #0f2922 100%);
             color: #ffffff;
-            padding: 15px 32px 15px;
+            padding: 13px 32px 13px;
             justify-content: space-between;
-            gap: 6px;
+            gap: 5px;
         }
         .cover-meta {
             display: flex;
@@ -158,7 +158,7 @@
         .cover-hero {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
             margin: 0;
         }
         .cover-kicker {
@@ -317,16 +317,73 @@
             line-height: 1.42;
         }
         .cover-note-rep strong { color: #6ee7b7; font-weight: 700; }
-        .cover-note-why {
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(251, 191, 36, 0.35);
+        .cover-why-card {
+            background: linear-gradient(90deg, rgba(120, 53, 15, 0.45) 0%, rgba(15, 23, 42, 0.94) 50%, rgba(6, 78, 59, 0.48) 100%);
+            border: 1.5px solid #fbbf24;
+            border-left: 5px solid #f59e0b;
+            border-radius: 8px;
+            padding: 7px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.15);
+        }
+        .cover-why-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .cover-why-title {
+            font-size: 12.6px;
+            font-weight: 800;
+            color: #fef08a;
+            letter-spacing: 0.2px;
+        }
+        .cover-why-badge {
+            font-size: 10px;
+            font-weight: 800;
+            color: #ffffff;
+            background: #d97706;
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .cover-why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .cover-why-old {
+            background: rgba(127, 29, 29, 0.34);
+            border: 1px solid rgba(252, 165, 165, 0.48);
             border-radius: 6px;
             padding: 5px 9px;
             font-size: 10.6px;
-            color: #fef3c7;
-            line-height: 1.42;
+            color: #f1f5f9;
+            line-height: 1.4;
         }
-        .cover-note-why strong { color: #fde68a; font-weight: 700; }
+        .cover-why-old strong {
+            display: block;
+            color: #fca5a5;
+            font-size: 11px;
+            margin-bottom: 1px;
+        }
+        .cover-why-new {
+            background: rgba(6, 95, 70, 0.56);
+            border: 1px solid #34d399;
+            border-radius: 6px;
+            padding: 5px 9px;
+            font-size: 10.6px;
+            color: #ffffff;
+            line-height: 1.4;
+        }
+        .cover-why-new strong {
+            display: block;
+            color: #6ee7b7;
+            font-size: 11px;
+            margin-bottom: 1px;
+        }
         .cover-stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -336,7 +393,7 @@
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 9px;
-            padding: 8px 11px;
+            padding: 7px 11px;
         }
         .stat-val {
             font-size: 17px;
@@ -1430,8 +1487,21 @@
                     <strong>🌐 省市县统一格式 × 全国规模复制：</strong>全国所有<strong>省、市、县三级</strong>均按“县填→市审→省核→部入库”执行同一国家法定主表格式与口径（国省干线+农路）。湖北完成全流程验证的<strong>17套国标本体与42表引擎</strong>具备跨省通用底座，元映射兼容版本列差异与省级扩展即可批量复制。
                 </div>
             </div>
-            <div class="cover-note-why">
-                <strong>⚡ 为何由我们团队做而非年报维护商：</strong>传统年报软件商以统计汇审运维为主（止步表单填报与重 GIS 展示），既无业务深化动因，亦缺乏 <strong>LRS 线性推理、专业语料微调及“地灾机理—重卡动载—图商拦截—微网”跨专业工程能力</strong>；【一机】不替代既有填报系统，以<strong>独立内网一体机</strong>协同服务全部处室统筹核验与辅助决策，合规承接日常养护与数字化转型预算。
+        </div>
+        <div class="cover-why-card">
+            <div class="cover-why-hd">
+                <span class="cover-why-title">⚡ 为何由我们团队承建，而非传统年报软件维护商？</span>
+                <span class="cover-why-badge">非统计改表代维 · 内网统筹决策中枢</span>
+            </div>
+            <div class="cover-why-grid">
+                <div class="cover-why-old">
+                    <strong>✕ 传统年报软件维护商（止步“填报合规”）</strong>
+                    定位为统计改表、公式校核与重 GIS 看板年度运维，上报合格即履约结束；既无业务深化动因，亦缺乏 LRS 因果推理、专业语料微调及“地灾—重卡—图商—微网”跨专业工程能力。
+                </div>
+                <div class="cover-why-new">
+                    <strong>✓ 【一机】核心团队（面向全处室与多专网协同）</strong>
+                    不替代既有填报系统，以独立内网一体机依托 LRS 基座统筹 CPMS / CBMS / 交调与长链因果研判，协同服务全部处室科学决策与汛期提前 30 分钟清路，合规承接养护及数转预算。
+                </div>
             </div>
         </div>
         <div class="cover-stats">
