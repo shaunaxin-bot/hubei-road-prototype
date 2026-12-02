@@ -461,7 +461,7 @@
         #p04 .grid-2 > div { min-height: 0; }
         #p06 .flow-row { margin-top: 0; }
         #p06 .flow-step { padding: 8px 10px; }
-        #p07 .slide-bd { gap: 3px; padding: 6px 24px 7px; justify-content: flex-start; }
+        #p07 .slide-bd { gap: 5px; padding: 7px 24px 9px; justify-content: space-between; }
 
         /* 网格与卡片 */
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -662,7 +662,8 @@
         /* 梅大案例紧凑动态演练模块 */
         .sim-box {
             background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
-            padding: 4px 10px; margin-bottom: 0;
+            padding: 5px 10px; margin-bottom: 0; flex: 1; min-height: 0;
+            display: flex; flex-direction: column;
             box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
         }
         .sim-head {
@@ -711,32 +712,32 @@
             font-size: 9.5px; font-weight: 700; color: #b45309;
             background: #fef3c7; padding: 0 4px; border-radius: 3px;
         }
-        .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+        .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; flex: 1; min-height: 0; }
         .sim-pane {
             border-radius: 7px; border: 1px solid var(--border); overflow: hidden;
-            display: flex; flex-direction: column;
+            display: flex; flex-direction: column; min-height: 0;
         }
         .sim-pane.old { border-color: #fecaca; border-top: 3px solid #dc2626; background: #fffafa; }
         .sim-pane.new { border-color: #bfdbfe; border-top: 3px solid var(--primary); background: #f8fbff; }
         .sim-pane-head {
             padding: 3px 9px; display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid #f1f5f9; font-size: 10.8px; font-weight: 800;
+            border-bottom: 1px solid #f1f5f9; font-size: 10.8px; font-weight: 800; flex-shrink: 0;
         }
         .sim-pane.old .sim-pane-head { color: #991b1b; }
         .sim-pane.new .sim-pane-head { color: var(--primary-dark); }
         .sim-kpi { font-size: 11.5px; font-weight: 800; transition: all 0.25s ease; }
         .sim-kpi.pend { opacity: 0.65; font-size: 10.8px; }
         .sim-bp {
-            display: grid; grid-template-columns: 1fr 164px; height: 68px; background: #ffffff;
+            display: grid; grid-template-columns: 1fr 172px; flex: 1; min-height: 76px; background: #ffffff;
         }
         .sim-svg { width: 100%; height: 100%; display: block; border-right: 1px solid #e2e8f0; }
         .sim-tel {
-            padding: 4px 7px; background: #f8fafc;
-            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 3px 6px; background: #f8fafc;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 2px;
         }
-        .sim-tel-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: var(--text-dark); }
+        .sim-tel-top { display: flex; justify-content: space-between; font-size: 9.8px; font-weight: 800; color: var(--text-dark); }
         .sim-map {
-            border-radius: 4px; padding: 3px 6px; font-size: 10px; line-height: 1.25; font-weight: 700;
+            border-radius: 4px; padding: 2.5px 5px; font-size: 9.6px; line-height: 1.22; font-weight: 700;
             border: 1px solid #cbd5e1; transition: all 0.28s ease;
         }
         .sim-map.green { background: #f0fdf4; border-color: #86efac; color: #166534; }
@@ -752,7 +753,7 @@
         @keyframes simFlow { to { stroke-dashoffset: -18; } }
         .sim-caption {
             padding: 2.5px 9px; font-size: 10.2px; line-height: 1.3; color: var(--text-main);
-            border-top: 1px solid #f1f5f9; background: rgba(255,255,255,0.7);
+            border-top: 1px solid #f1f5f9; background: rgba(255,255,255,0.7); flex-shrink: 0;
         }
         @media (max-width: 860px) {
             .sim-rail, .sim-grid, .sim-bp, .e2e-row { grid-template-columns: 1fr; height: auto; }
@@ -3029,12 +3030,12 @@
             {
                 clock: '02:00:00', gap: '结局对照',
                 lKpi: '23 车坠落 · 48 遇难', lPend: false, lSeep: 1, lCrack: 0, lCol: 1, lCarX: 'translate(212, 19)', lCarOp: 0, lCarLbl: '',
-                lScene: '02:00 路基垮塌 · 事后报送才启动', lStatus: '事后激活', lMapCls: 'red', lMap: '02:00 后才事后标红<br><span style="font-size:9px;">仅能用于善后与后续绕行</span>', lFoot: '事后报送：灾害已发生，仅能用于善后',
+                lScene: '02:00 路基垮塌 · 事后报送才启动', lStatus: '事后激活', lMapCls: 'red', lMap: '02:00 后才事后标红<br><span style="font-size:8.6px;">仅用于善后与后续绕行</span>', lFoot: '事后报送：塌后才发，仅能善后',
                 lCap: '<strong>⑤ 02:00:00：</strong>17.9m 路基坍塌后才启动事后阻断报送与救援——<strong>23 辆车坠落、48 人遇难</strong>。',
                 rKpi: '0 坠落 · 0 伤亡', rPend: false, rFCol: '#059669', rDiv: 1, rGate: 1, rCol: 1,
                 rCarX: 'translate(110, 19)', rCarLbl: '全员安全 ✓', rHub: '防灾档案闭环 ↺',
                 rWave: '10,96 48,96 86,95 124,96 162,93 200,90 232,70 260,69 345,69', rWCol: '#059669', rWLbl: '闭环归档：自动更新年报与免责台账',
-                rPill: '0 伤亡 ✓', rPillStyle: 'background:#d1fae5;color:#065f46;', rMapCls: 'blue', rMap: '高危区零误入 · 零伤亡<br><span style="font-size:9px;opacity:0.9;">防灾数据回写全网台账 ↺ 回到①</span>', rBar: '100%', rPush: '✓ 事前闭环验证',
+                rPill: '0 伤亡 ✓', rPillStyle: 'background:#d1fae5;color:#065f46;', rMapCls: 'blue', rMap: '高危区零误入 · 零伤亡<br><span style="font-size:8.6px;opacity:0.9;">数据回写全网台账 ↺ 回到①</span>', rBar: '100%', rPush: '✓ 事前闭环验证',
                 rCap: '<strong>⑤ 02:00:00：</strong>路基同样坍塌，但前方早已清空——<strong>0 坠落·0 伤亡</strong>，自动更新年报与免责台账 ↺'
             }
         ];
