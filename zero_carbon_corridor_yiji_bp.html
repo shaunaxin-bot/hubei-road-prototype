@@ -461,7 +461,7 @@
         #p04 .grid-2 > div { min-height: 0; }
         #p06 .flow-row { margin-top: 0; }
         #p06 .flow-step { padding: 8px 10px; }
-        #p07 .slide-bd { gap: 6px; padding: 10px 24px 11px; justify-content: flex-start; }
+        #p07 .slide-bd { gap: 4px; padding: 7px 24px 8px; justify-content: flex-start; }
 
         /* 网格与卡片 */
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -662,19 +662,19 @@
         /* 梅大案例紧凑动态演练模块 */
         .sim-box {
             background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
-            padding: 8px 11px; margin-bottom: 0;
+            padding: 6px 10px; margin-bottom: 0;
             box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
         }
         .sim-head {
             display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 6px; gap: 8px; flex-wrap: wrap;
+            margin-bottom: 4px; gap: 8px; flex-wrap: wrap;
         }
-        .sim-title { font-size: 13px; font-weight: 800; color: var(--primary-dark); }
+        .sim-title { font-size: 12.5px; font-weight: 800; color: var(--primary-dark); }
         .sim-ctrls { display: flex; align-items: center; gap: 7px; }
         .sim-clock {
             display: inline-flex; align-items: center; gap: 6px;
-            background: #0f172a; color: #ffffff; padding: 3px 9px; border-radius: 5px;
-            font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 700;
+            background: #0f172a; color: #ffffff; padding: 2px 8px; border-radius: 5px;
+            font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 700;
         }
         .sim-clock .st { color: #fde68a; font-weight: 800; }
         .sim-clock .sg {
@@ -683,13 +683,13 @@
         }
         .sim-play-btn {
             border: 1px solid var(--primary); background: var(--primary); color: #ffffff;
-            font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 5px;
+            font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px;
             cursor: pointer; transition: all 0.15s ease;
         }
         .sim-play-btn:hover { background: var(--primary-dark); }
         .sim-play-btn.playing { background: #d97706; border-color: #d97706; }
         .sim-rail {
-            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px;
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 4px;
         }
         .sim-step {
             background: #f8fafc; border: 1px solid var(--border); border-radius: 5px;
@@ -727,7 +727,7 @@
         .sim-kpi { font-size: 12px; font-weight: 800; transition: all 0.25s ease; }
         .sim-kpi.pend { opacity: 0.65; font-size: 11px; }
         .sim-bp {
-            display: grid; grid-template-columns: 1fr 164px; height: 96px; background: #ffffff;
+            display: grid; grid-template-columns: 1fr 164px; height: 78px; background: #ffffff;
         }
         .sim-svg { width: 100%; height: 100%; display: block; border-right: 1px solid #e2e8f0; }
         .sim-tel {
@@ -755,7 +755,8 @@
             border-top: 1px solid #f1f5f9; background: rgba(255,255,255,0.7);
         }
         @media (max-width: 860px) {
-            .sim-rail, .sim-grid, .sim-bp { grid-template-columns: 1fr; height: auto; }
+            .sim-rail, .sim-grid, .sim-bp, .e2e-row { grid-template-columns: 1fr; height: auto; }
+            .e2e-arr { display: none; }
             .onto-3col { grid-template-columns: 1fr !important; }
         }
         /* 三层本体与多智能体架构图 */
@@ -830,25 +831,98 @@
         }
         /* 梅大 6 步对比表 */
         table.meida-tbl {
-            width: 100%; border-collapse: collapse; font-size: 10.6px; margin-top: 2px;
+            width: 100%; border-collapse: collapse; font-size: 10px; margin-top: 0;
         }
         table.meida-tbl th {
             background: #f1f5f9; color: var(--ink); font-weight: 700;
-            padding: 4px 7px; border: 1px solid var(--line); text-align: left;
+            padding: 3px 6px; border: 1px solid var(--line); text-align: left;
         }
         table.meida-tbl td {
-            padding: 3.5px 7px; border: 1px solid var(--line); vertical-align: top; line-height: 1.3;
+            padding: 2.5px 6px; border: 1px solid var(--line); vertical-align: top; line-height: 1.24;
         }
         table.meida-tbl tbody tr { cursor: pointer; transition: background 0.15s ease; }
         table.meida-tbl tbody tr:hover td { background: #f8fafc; }
         table.meida-tbl tbody tr.sim-active td { background: #fffbeb !important; border-color: #fde68a; }
-        table.meida-tbl .sub { display: block; font-size: 9.5px; color: var(--muted); }
+        table.meida-tbl .sub { display: block; font-size: 9px; color: var(--muted); }
         table.meida-tbl .col-old { color: #64748b; }
         table.meida-tbl .col-new { color: #0f172a; }
         table.meida-tbl .tag {
             display: inline-block; background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
-            border-radius: 3px; padding: 0 4px; font-size: 9.5px; font-weight: 700;
+            border-radius: 3px; padding: 0 4px; font-size: 9px; font-weight: 700;
         }
+        /* P07 端到端主动安全管控：割裂 vs 串链对照 */
+        .e2e-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 5px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .e2e-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 10.6px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+        .e2e-tag {
+            font-size: 9.2px;
+            font-weight: 700;
+            color: #1d4ed8;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 0 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .e2e-row {
+            display: grid;
+            grid-template-columns: 92px 1fr auto 1fr auto 1fr auto 1fr;
+            gap: 4px;
+            align-items: stretch;
+        }
+        .e2e-row-lbl {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            font-size: 9.5px;
+            font-weight: 800;
+            text-align: center;
+            padding: 2px 4px;
+        }
+        .e2e-row.is-old .e2e-row-lbl { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .e2e-row.is-new .e2e-row-lbl { background: #0f2b5b; color: #6ee7b7; border: 1px solid #0f2b5b; }
+        .e2e-step {
+            border-radius: 5px;
+            padding: 2.5px 6px;
+            font-size: 9.4px;
+            line-height: 1.24;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .e2e-row.is-old .e2e-step { background: #fff5f5; border: 1px solid #fecaca; color: #64748b; }
+        .e2e-row.is-old .e2e-step b { color: #991b1b; font-size: 9.5px; }
+        .e2e-row.is-new .e2e-step { background: #eff6ff; border: 1px solid #93c5fd; color: #1e293b; }
+        .e2e-row.is-new .e2e-step b { color: #1d4ed8; font-size: 9.5px; }
+        .e2e-row.is-new .e2e-step.is-end { background: #ecfdf5; border-color: #6ee7b7; }
+        .e2e-row.is-new .e2e-step.is-end b { color: #047857; }
+        .e2e-arr {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8.6px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .e2e-row.is-old .e2e-arr { color: #dc2626; }
+        .e2e-row.is-new .e2e-arr { color: #059669; }
         /* 部门分组可滑动手风琴容器 */
         .dept-scroll-wrap {
             flex: 1;
@@ -2370,8 +2444,8 @@
             <span class="slide-tag">从“事后报阻断”到“事前清路面”</span>
         </div>
         <div class="slide-bd">
-            <p style="font-size:11.6px; margin-bottom:0; line-height:1.4; color:var(--slate); flex-shrink:0;">
-                2024年5月1日 2:00，梅大高速茶阳段 17.9 米高填方路基深层垮塌，23 车坠落、48 人遇难。以下对比传统人工巡查与<strong>【一机】· 公路养护统计年报智能体一体机</strong>在同样灾变前 35 分钟内的响应差异（点击时刻卡片或“自动推演对比”观看动画）：
+            <p style="font-size:11px; margin-bottom:0; line-height:1.32; color:var(--slate); flex-shrink:0;">
+                2024年5月1日 2:00，梅大高速茶阳段 17.9 米高填方路基深层垮塌，23 车坠落、48 人遇难。以下对比传统巡查与<strong>【一机】· 年报智能体一体机</strong>在灾前 35 分钟内的响应差异（可点击时刻推演）：
             </p>
 
             <div class="sim-box" id="meidaSimBox">
@@ -2545,6 +2619,33 @@
                     </tr>
                 </tbody>
             </table>
+
+            <div class="e2e-box">
+                <div class="e2e-hd">
+                    <span>💡 智能体并非新概念，核心即「端到端主动安全管控」：把原来割裂的四个环节全链串起来</span>
+                    <span class="e2e-tag">原来人工断点多 ➔ 现在数据与指令直通闭环</span>
+                </div>
+                <div class="e2e-row is-old">
+                    <div class="e2e-row-lbl">✕ 原来割裂<br>四大人工断点</div>
+                    <div class="e2e-step"><b>[原源端] 巡查积水手工留存</b>未关联 L21/L27 高填方年报</div>
+                    <div class="e2e-arr">人工断点 ➔</div>
+                    <div class="e2e-step"><b>[原中枢] 隐患与定检孤立</b>仅看地表，缺因果联算预判</div>
+                    <div class="e2e-arr">无法推演 ➔</div>
+                    <div class="e2e-step"><b>[原协同] 多部门无联动机制</b>无派单指令，事前零预警</div>
+                    <div class="e2e-arr">滞后脱节 ➔</div>
+                    <div class="e2e-step"><b>[原末端] 夜间导航仍亮绿灯</b>路基坍塌后才人工报阻断</div>
+                </div>
+                <div class="e2e-row is-new">
+                    <div class="e2e-row-lbl">🔗 现在串起<br>全链直通闭环</div>
+                    <div class="e2e-step"><b>① [输入端] 工单直连年报底座</b>对齐高填方/暗涵定检与动载</div>
+                    <div class="e2e-arr">数据直通 ➔</div>
+                    <div class="e2e-step"><b>② [中枢端] 雨情×49t重卡研判</b>事发前35分给出可信高危定性</div>
+                    <div class="e2e-arr">指令直通 ➔</div>
+                    <div class="e2e-step"><b>③ [协同端] 10秒并发多方通道</b>情报板+交管+图商同屏联动</div>
+                    <div class="e2e-arr">闭环直达 ➔</div>
+                    <div class="e2e-step is-end"><b>④ [输出端] 提前20分清路闭环</b>0坠落0伤亡，处置回写 L30c</div>
+                </div>
+            </div>
         </div>
     </section>
 
