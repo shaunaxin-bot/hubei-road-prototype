@@ -145,8 +145,9 @@
                         radial-gradient(circle at 12% 90%, rgba(37, 99, 235, 0.16) 0%, transparent 40%),
                         linear-gradient(135deg, #070b14 0%, var(--obsidian) 52%, #0f2922 100%);
             color: #ffffff;
-            padding: 32px 36px 32px;
+            padding: 24px 34px 24px;
             justify-content: space-between;
+            gap: 10px;
         }
         .cover-meta {
             display: flex;
@@ -157,8 +158,8 @@
         .cover-hero {
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            margin: auto 0;
+            gap: 10px;
+            margin: 0;
         }
         .cover-kicker {
             display: inline-flex;
@@ -182,9 +183,9 @@
             letter-spacing: 0.8px;
         }
         .slide-cover h1 {
-            font-size: 28px;
+            font-size: 27px;
             font-weight: 800;
-            line-height: 1.28;
+            line-height: 1.25;
             letter-spacing: -0.3px;
             margin-bottom: 0;
             color: #ffffff;
@@ -195,37 +196,94 @@
             background: rgba(16, 185, 129, 0.15);
             border: 1px solid rgba(110, 231, 183, 0.35);
             color: #6ee7b7;
-            padding: 6px 14px;
+            padding: 5px 13px;
             border-radius: 6px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             margin-bottom: 0;
         }
         .cover-lead {
-            font-size: 13.8px;
+            font-size: 13px;
             color: #cbd5e1;
-            line-height: 1.72;
-            max-width: 980px;
+            line-height: 1.62;
+            max-width: 1020px;
             margin-bottom: 0;
         }
         .cover-lead strong { color: #6ee7b7; font-weight: 600; }
+        .cover-note {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .cover-note-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cover-note-title {
+            font-size: 12.6px;
+            font-weight: 800;
+            color: #fde68a;
+        }
+        .cover-note-badge {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #fef3c7;
+            background: rgba(245, 158, 11, 0.22);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            padding: 1px 8px;
+            border-radius: 999px;
+        }
+        .cover-note-text {
+            font-size: 12px;
+            color: #e2e8f0;
+            line-height: 1.56;
+        }
+        .cover-note-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+            margin-top: 2px;
+        }
+        .cover-note-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 11px;
+            color: #cbd5e1;
+            line-height: 1.42;
+        }
+        .cover-note-item strong {
+            display: block;
+            color: #6ee7b7;
+            font-size: 11.2px;
+            margin-bottom: 1px;
+        }
         .cover-stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
+            gap: 11px;
         }
         .stat-box {
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 9px;
-            padding: 15px 14px;
+            padding: 12px 13px;
         }
         .stat-val {
-            font-size: 20px;
+            font-size: 18.5px;
             font-weight: 800;
             color: #6ee7b7;
             line-height: 1.2;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
         .stat-lbl {
             font-size: 11.5px;
@@ -1273,6 +1331,21 @@
             <p class="cover-lead">
                 <strong>0–1 商业化路径：</strong>行业机构每年按全国统一标准（《公路养护统计调查制度》17 类 42 表）编制上报的养护统计年报，长期处于“重填报、轻应用”状态。【一机】以即插即用的内网智能体一体机形态，直接激活客户既有年报与定检、巡查台账，实现<strong>常态化隐患排查与大中修科学决策、汛期深层灾变事前预警</strong>；0–1 阶段优先依托<strong>日常养护经费</strong>与<strong>地市数转现成采购包</strong>完成商业化落地，后续横向叠加<strong>服务区微网协同</strong>与<strong>【一芯】边端控能</strong>。
             </p>
+        </div>
+        <div class="cover-note">
+            <div class="cover-note-hd">
+                <span class="cover-note-title">📌 核心概念释义：什么是“公路养护统计年报”？（并非单一养护业务报表）</span>
+                <span class="cover-note-badge">国家统计局批准 · 交公路表法定全口径家底</span>
+            </div>
+            <div class="cover-note-text">
+                名称虽称“养护统计年报”（依据交通运输部与国家统计局批准的《公路养护统计调查制度》），但在实际公路管理体系中，它是<strong>覆盖全行业全口径资产与跨部门业务的总账底座</strong>——贯穿规划计划、工程技术、费收、运营、养护、农村公路、财务资产、数据统筹及应急保障全部职能条线：
+            </div>
+            <div class="cover-note-grid">
+                <div class="cover-note-item"><strong>路线与通达底座</strong><code>L21 / L22 / L23</code><br>国省道与农路里程、桩号、通达属性（规划·农路）</div>
+                <div class="cover-note-item"><strong>桥涵隧与地灾工程</strong><code>L24a–L27 / L30b</code><br>桥梁涵洞隧道、地灾点、大中修工程（工程·建设）</div>
+                <div class="cover-note-item"><strong>运营交通量与费收</strong><code>L26 / L28 / L29a / L30a</code><br>收费服务设施、交调站点、路况评定与作业（费收·养护）</div>
+                <div class="cover-note-item"><strong>资金编制与应急储备</strong><code>L30c / L31 / L32</code><br>养护资金决算、管养机构、应急物资库（财务·应急）</div>
+            </div>
         </div>
         <div class="cover-stats">
             <div class="stat-box">
