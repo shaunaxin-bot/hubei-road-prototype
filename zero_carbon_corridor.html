@@ -357,12 +357,12 @@
             margin-bottom: 10px;
         }
 
-        /* 梅大复盘三短板紧凑条 */
+        /* 梅大复盘四痛点 2x2 网格 */
         .case-desc { font-size: 12.8px; margin-bottom: 8px; }
         .gap-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
             margin-bottom: 10px;
         }
         .gap-item {
@@ -370,10 +370,16 @@
             border: 1px solid #e2e8f0;
             border-top: 2.5px solid #64748b;
             border-radius: 5px;
-            padding: 7px 10px;
+            padding: 8px 12px;
             font-size: 12px;
+            line-height: 1.56;
         }
-        .gap-item strong { display: block; color: var(--text-dark); margin-bottom: 2px; font-size: 12.5px; }
+        .gap-item.gap-crit {
+            border-top-color: #b91c1c;
+            background: #fffafa;
+            border-color: #fecaca;
+        }
+        .gap-item strong { display: block; color: var(--text-dark); margin-bottom: 3px; font-size: 12.6px; }
         .aip-box {
             margin-top: 7px;
             padding: 6px 8px;
@@ -806,19 +812,23 @@
             <span class="sec-num">01</span>
             <span class="sec-title">梅大高填方路基灾变工程复盘与响应对比</span>
         </div>
-        <p class="case-desc">2024年5月1日 2:00，梅大高速茶阳段 17.9 米高填方路基深层垮塌，23 车坠落、48 人遇难（强降雨渗流与重卡动载长期叠加于基底接触带）。</p>
+        <p class="case-desc">2024年5月1日凌晨 2:00，梅大高速茶阳段 17.9 米山谷高填方路基（人工筑堤填土，非天然挖方边坡）自基底接触带整体剪切垮塌，23 车坠落、48 人遇难（强降雨渗流与 49 吨重卡高频动载长期叠加）。复盘暴露车路两边四大核心痛点：</p>
         <div class="gap-grid">
             <div class="gap-item">
-                <strong>1. 巡查定检未联动档案</strong>
-                巡查仅记表观积水，1～3 年定检间隔长，未关联竣工档案、雨情与实时车流。
+                <strong>1. 单靠日常巡查与定检难实时定性（静态档案沉睡）</strong>
+                日常养护巡查仅手写登记“路面积水、排水不良”等表观病害，多按例行小修搁置；定期检查（定检）间隔长达 1～3 年，竣工图纸、暗涵档案与 15+ 年养护年报未与实时雨情、重载车流及地下监测联动，暴雨夜突发深层失稳无法实时定性。
             </div>
             <div class="gap-item">
-                <strong>2. 缺 AI 因果长链推演</strong>
-                传统单点阈值看不出“暗涵渗流→动载→剪切贯通”隐蔽因果，塌前难定性。
+                <strong>2. 缺生成式 AI 因果长链条推演（单点阈值失灵）</strong>
+                传统监测与单点阈值报警只看孤立数值，无法推演出“山谷高填方残积土 → 基底暗涵渗流 → 表面积水久排不退 → 49 吨重卡高频动载 → 接触带剪切贯通”这类跨专业、未曾设想的长链条隐蔽因果，塌前面对前期微弱前兆仍看不懂、不敢断。
             </div>
             <div class="gap-item">
-                <strong>3. 内网未通公众地图</strong>
-                隐患滞留内部台账，雨夜导航仍亮绿灯，缺直达司机的事前拦截手段。
+                <strong>3. 内网数据死锁，未接通公众地图与事前阻断</strong>
+                隐患工单与台账长期深锁在交通局域网或工区内部，而既有阻断报送机制偏重“坍塌后抢通上报”，既未与百度、高德等公众实时导航打通，也缺分级物理确权，导致地下裂隙扩展时雨夜导航仍亮绿灯，缺 ≤10 秒直达司机的事前拦截手段。
+            </div>
+            <div class="gap-item gap-crit">
+                <strong>4. 重卡主动安全“司机—车—路”三要素缺“路”与地下隐患权限</strong>
+                现行重卡主动安全风险管控围绕“司机—车—路”三要素展开，但实际仅依靠车载疲劳/防碰撞视频数据监控“司机与车”两要素，既未能接入公路“路”侧数据，更没有来自交通部门的地下深层隐患数据；车企及安全服务商亦无道路公共数据使用权限，面对隐蔽灾变处于“车端盲区”。
             </div>
         </div>
 
