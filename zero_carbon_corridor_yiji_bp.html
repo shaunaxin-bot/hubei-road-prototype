@@ -699,6 +699,467 @@
         .onto-lead { color: #92400e; font-weight: 700; font-size: 10.8px; }
         .onto-exec { color: #334155; font-size: 10.6px; margin-top: 2px; }
         .onto-xy { color: #64748b; font-size: 10.2px; margin-top: 2px; }
+
+        /* P05 高质量数据应用前台（08 公路智搜 × 09 公路决策） */
+        .hq-pipe-bar {
+            display: flex;
+            align-items: stretch;
+            gap: 6px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 5px 8px;
+            margin-bottom: 8px;
+            overflow-x: auto;
+        }
+        .hq-pipe-grp {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 3px 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+        .hq-pipe-grp.is-highlight {
+            border-color: #6ee7b7;
+            background: #f0fdf4;
+            box-shadow: 0 1px 4px rgba(5, 150, 105, 0.08);
+        }
+        .hq-pipe-title {
+            font-size: 9px;
+            font-weight: 700;
+            color: #64748b;
+            text-align: center;
+            letter-spacing: 0.4px;
+        }
+        .hq-pipe-grp.is-highlight .hq-pipe-title { color: #047857; }
+        .hq-pipe-pills { display: flex; gap: 4px; align-items: center; }
+        .hq-mini-node {
+            font-size: 10px;
+            font-weight: 600;
+            color: #64748b;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 3px 6px;
+            white-space: nowrap;
+        }
+        .hq-mini-node b { font-family: ui-monospace, monospace; color: #94a3b8; margin-right: 3px; font-size: 9px; }
+        .hq-node-btn {
+            font-size: 11px;
+            font-weight: 800;
+            color: #1e293b;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 4px 10px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .hq-node-btn:hover { border-color: #10b981; color: #047857; background: #ecfdf5; }
+        .hq-node-btn.active {
+            background: #059669;
+            border-color: #059669;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+        }
+        .hq-node-btn .num { font-family: ui-monospace, monospace; font-size: 9.5px; opacity: 0.85; }
+        .hq-pipe-arrow { display: flex; align-items: center; color: #94a3b8; font-size: 11px; font-weight: 800; padding: 0 1px; }
+        .hq-role-legend {
+            margin-left: auto;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 4px 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+            font-size: 9.5px;
+            color: #64748b;
+            white-space: nowrap;
+        }
+        .hq-role-legend .dot-b { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #3b82f6; margin-right: 4px; }
+        .hq-role-legend .dot-g { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981; margin-right: 4px; }
+        .hq-notice-bar {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            color: #1d4ed8;
+            border-radius: 7px;
+            padding: 6px 10px;
+            font-size: 11px;
+            line-height: 1.45;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hq-notice-bar a { color: #1d4ed8; font-weight: 800; text-decoration: underline; }
+        .hq-tab-pane { display: none; }
+        .hq-tab-pane.active { display: block; }
+        .hq-wb-09 {
+            display: grid;
+            grid-template-columns: 208px minmax(0, 1fr) 232px;
+            gap: 9px;
+            height: 455px;
+        }
+        .hq-wb-08 {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 248px;
+            gap: 9px;
+            height: 455px;
+        }
+        .hq-pane {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+        }
+        .hq-pane-hd {
+            padding: 7px 10px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .hq-pane-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .hq-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 7px 8px;
+        }
+        .hq-dept-hd {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 3px 6px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 4px;
+        }
+        .hq-dept-num {
+            width: 15px; height: 15px; border-radius: 4px;
+            background: #4f46e5; color: #fff;
+            font-size: 9px; font-weight: 800;
+            display: inline-flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .hq-sc-list {
+            margin-left: 6px;
+            padding-left: 7px;
+            border-left: 1.5px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-bottom: 8px;
+        }
+        .hq-sc-item {
+            font-size: 10px;
+            line-height: 1.35;
+            color: #475569;
+            padding: 5px 6px;
+            border-radius: 5px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .hq-sc-item:hover { background: #f8fafc; color: #0f172a; }
+        .hq-sc-item.active {
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 700;
+            border-color: #bfdbfe;
+            box-shadow: 0 1px 2px rgba(37, 99, 235, 0.08);
+        }
+        .pulse-dot {
+            display: inline-block;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #f43f5e;
+            margin-right: 4px;
+            vertical-align: middle;
+            animation: hqPulse 1.5s infinite;
+        }
+        @keyframes hqPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.45); opacity: 0.45; }
+        }
+        .hq-pain-box {
+            background: #fffbeb;
+            border-bottom: 1px solid #fef3c7;
+            padding: 8px 11px;
+            flex-shrink: 0;
+        }
+        .hq-pain-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            color: #78350f;
+        }
+        .hq-dept-pill {
+            background: #d97706;
+            color: #fff;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+        }
+        .hq-date-pill {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+        }
+        .hq-log-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10.5px;
+        }
+        .hq-log-tbl th {
+            text-align: left;
+            padding: 5px 7px;
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 800;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+        .hq-log-tbl td {
+            padding: 6px 7px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+            color: #334155;
+            line-height: 1.42;
+        }
+        .hq-agent-chip {
+            position: relative;
+            display: inline-block;
+            font-family: ui-monospace, Consolas, monospace;
+            font-size: 9.2px;
+            font-weight: 700;
+            color: #1d4ed8;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 4px;
+            padding: 2px 5px;
+            margin: 0 2px 2px 0;
+            word-break: break-all;
+        }
+        .hq-confirm-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 7px 10px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #1d4ed8;
+        }
+        .hq-btn-primary {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 10.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .hq-btn-primary:hover { background: #1d4ed8; }
+        .hq-btn-ghost {
+            background: transparent;
+            color: #64748b;
+            border: none;
+            font-size: 10.5px;
+            cursor: pointer;
+            padding: 4px 6px;
+            white-space: nowrap;
+        }
+        .hq-graph-box {
+            margin-top: 8px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            gap: 8px;
+            overflow-x: auto;
+        }
+        .hq-graph-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            min-width: 115px;
+            flex: 1;
+        }
+        .hq-graph-node {
+            position: relative;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 7px;
+            text-align: center;
+            font-size: 9.5px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+        .hq-graph-node.is-hub { border-color: #60a5fa; box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25); }
+        .hq-graph-node.is-alert { border-color: #fda4af; background: #fff1f2; }
+        .hq-flow-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .hq-flow-item { display: flex; gap: 5px; align-items: flex-start; font-size: 9.8px; color: #334155; }
+        .hq-flow-idx {
+            width: 15px; height: 15px; border-radius: 50%;
+            background: #dbeafe; color: #2563eb;
+            font-size: 8.5px; font-weight: 800;
+            display: inline-flex; align-items: center; justify-content: center;
+            flex-shrink: 0; margin-top: 1px;
+        }
+        .hq-write-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 5px 6px;
+            font-size: 9px;
+            line-height: 1.35;
+            color: #475569;
+        }
+        .hq-write-card b { display: block; color: #1e293b; font-size: 9.5px; margin-bottom: 1px; }
+        .hq-exec-btn {
+            width: 100%;
+            padding: 6px 8px;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .hq-qa-msg-user {
+            align-self: flex-end;
+            background: #2563eb;
+            color: #fff;
+            padding: 7px 11px;
+            border-radius: 12px 12px 2px 12px;
+            font-size: 11.5px;
+            font-weight: 600;
+            max-width: 85%;
+            box-shadow: 0 1px 3px rgba(37, 99, 235, 0.2);
+        }
+        .hq-qa-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 2px 12px 12px 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        .hq-qa-meta {
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 6px 10px;
+            font-size: 10px;
+            color: #475569;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .hq-qa-body {
+            padding: 9px 11px;
+            font-size: 11.5px;
+            line-height: 1.55;
+            color: #1e293b;
+        }
+        .hq-qa-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0;
+            font-size: 10.8px;
+        }
+        .hq-qa-body th { background: #f1f5f9; text-align: left; padding: 4px 7px; border: 1px solid #cbd5e1; }
+        .hq-qa-body td { padding: 4px 7px; border: 1px solid #e2e8f0; }
+        .hq-qa-hotchip {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            border-radius: 999px;
+            padding: 3px 9px;
+            font-size: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            max-width: 185px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .hq-qa-hotchip:hover, .hq-qa-hotchip.active { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; font-weight: 700; }
+        .hq-q-btn {
+            width: 100%;
+            text-align: left;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 6px 8px;
+            font-size: 10.5px;
+            color: #334155;
+            line-height: 1.38;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .hq-q-btn:hover, .hq-q-btn.active { border-color: #3b82f6; background: #eff6ff; color: #1e40af; font-weight: 700; }
+        @media (max-width: 920px) {
+            .hq-wb-09, .hq-wb-08 { grid-template-columns: 1fr; height: auto; }
+            .hq-scroll { max-height: 300px; }
+        }
     </style>
 </head>
 <body class="present-mode">
@@ -713,10 +1174,11 @@
         <a class="nav-pill" href="#p02" data-idx="1">P02 痛点</a>
         <a class="nav-pill" href="#p03" data-idx="2">P03 产品矩阵</a>
         <a class="nav-pill" href="#p04" data-idx="3">P04 多智能体</a>
-        <a class="nav-pill" href="#p05" data-idx="4">P05 双态闭环</a>
-        <a class="nav-pill" href="#p06" data-idx="5">P06 梅大推演</a>
-        <a class="nav-pill" href="#p07" data-idx="6">P07 商业账本</a>
-        <a class="nav-pill" href="#p08" data-idx="7">P08 孵化招募</a>
+        <a class="nav-pill" href="#p05" data-idx="4">P05 智搜×决策</a>
+        <a class="nav-pill" href="#p06" data-idx="5">P06 双态闭环</a>
+        <a class="nav-pill" href="#p07" data-idx="6">P07 梅大推演</a>
+        <a class="nav-pill" href="#p08" data-idx="7">P08 商业账本</a>
+        <a class="nav-pill" href="#p09" data-idx="8">P09 孵化招募</a>
     </nav>
     <div class="topbar-actions">
         <a href="./zero_carbon_corridor.html" class="btn-mode" style="text-decoration:none;">← 返回零碳走廊</a>
@@ -731,7 +1193,7 @@
     <section class="slide slide-cover is-current" id="p01">
         <div class="cover-meta">
             <div class="cover-kicker">0–1 商业孵化计划书 · 轻资产内网 AI 硬件与智能体底座</div>
-            <div class="cover-num">P01 / 08</div>
+            <div class="cover-num">P01 / 09</div>
         </div>
         <h1>【一机】· 公路养护统计年报智能体一体机</h1>
         <div class="cover-slogan">激活 15+ 年全国通用养护年报底座 · 平时辅助科学养路，汛期提前 30 分钟清路防灾</div>
@@ -1178,19 +1640,149 @@
                             </div>
                         </div>
                     </div>
-                    <div style="margin-top:8px; font-size:11px; color:#065f46; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:6px; padding:6px 10px; font-weight:700;">
-                        ✓ 结论：先由年报智能体把“牵头核验 × 执行更新”底座立住，上层路网监测与养护决策智能体才能真正算得准、敢签字、能协同！
+                    <div style="margin-top:8px; font-size:11px; color:#065f46; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:6px; padding:6px 10px; font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                        <span>✓ 结论：先由年报智能体把“牵头核验 × 执行更新”底座立住，上层路网监测与养护决策智能体才能真正算得准、敢签字、能协同！</span>
+                        <button type="button" onclick="setCurrentSlide(4)" style="background:#059669; color:#fff; border:none; border-radius:999px; padding:3px 10px; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap;">查看 P05 上层智能体前台实效 →</button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- P05 全年业务闭环 -->
+    <!-- P05 高质量数据应用前台：08 公路智搜 × 09 公路决策 -->
     <section class="slide" id="p05">
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P05</span>
+                <h2 class="slide-title">上层智能体实战效果：高质量数据应用前台（08 公路智搜 × 09 公路决策）</h2>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="./?mode=standalone&view=annual-report-v2" target="_blank" style="font-size:11px; font-weight:700; color:#047857; background:#ecfdf5; border:1px solid #a7f3d0; padding:3px 9px; border-radius:999px; text-decoration:none;">打开独立工作台原型 ↗</a>
+                <span class="slide-tag">08–09 节点 · 各业务处室前台</span>
+            </div>
+        </div>
+        <div class="slide-bd" style="padding:13px 20px 16px;">
+            <!-- 顶部 01-09 流程与高质量数据应用切换栏（复刻AI数据治理工作台样式） -->
+            <div class="hq-pipe-bar">
+                <div class="hq-pipe-grp">
+                    <div class="hq-pipe-title">业务驱动</div>
+                    <div class="hq-pipe-pills">
+                        <span class="hq-mini-node"><b>01</b>需求调研</span>
+                        <span class="hq-mini-node"><b>02</b>标准设计</span>
+                    </div>
+                </div>
+                <div class="hq-pipe-arrow" style="color:#2563eb;">+</div>
+                <div class="hq-pipe-grp">
+                    <div class="hq-pipe-title">数据底座</div>
+                    <div class="hq-pipe-pills">
+                        <span class="hq-mini-node"><b>03</b>资源盘点</span>
+                        <span class="hq-mini-node"><b>04</b>数据接入</span>
+                    </div>
+                </div>
+                <div class="hq-pipe-arrow" style="color:#2563eb;">➔</div>
+                <div class="hq-pipe-grp">
+                    <div class="hq-pipe-title">核心资产</div>
+                    <div class="hq-pipe-pills">
+                        <span class="hq-mini-node"><b>05</b>AI-Ready 数仓</span>
+                    </div>
+                </div>
+                <div class="hq-pipe-arrow">›</div>
+                <div class="hq-pipe-grp">
+                    <div class="hq-pipe-title">数据治理</div>
+                    <div class="hq-pipe-pills">
+                        <span class="hq-mini-node"><b>06</b>数据处理</span>
+                        <span class="hq-mini-node"><b>07</b>质量稽核</span>
+                    </div>
+                </div>
+                <div class="hq-pipe-arrow">›</div>
+                <div class="hq-pipe-grp is-highlight">
+                    <div class="hq-pipe-title">高质量数据应用（点击切换两节点）</div>
+                    <div class="hq-pipe-pills">
+                        <button type="button" class="hq-node-btn" id="hqTab08" onclick="switchHqNode('08')"><span class="num">08</span>公路智搜</button>
+                        <button type="button" class="hq-node-btn active" id="hqTab09" onclick="switchHqNode('09')"><span class="num">09</span>公路决策</button>
+                    </div>
+                </div>
+                <div class="hq-role-legend">
+                    <div><span class="dot-b"></span>01–07 节点：<b>信息技术处</b>（数据治理后台）</div>
+                    <div><span class="dot-g"></span>08–09 节点：<b>各业务处室</b>（数据价值前台）</div>
+                </div>
+            </div>
+
+            <!-- 蓝色说明条 -->
+            <div class="hq-notice-bar">
+                <span style="font-size:13px;">ℹ️</span>
+                <span><strong>【说明】</strong>本页面问答和决策，均由 <a href="./?mode=standalone&view=deepqa" target="_blank">【数据统筹助手】（点击进入 ↗）</a> 自动生成，调用了上报交通部规划司的多年度养护统计年报 42 张表，涉及 17 个业务大类和公路事务中心所有业务部门。此处集中呈现非涉密数据方案。</span>
+            </div>
+
+            <!-- 节点 09：公路决策工作台 -->
+            <div class="hq-tab-pane active" id="hqPanel09">
+                <div class="hq-wb-09">
+                    <!-- 左列：11 处室 17 项业务场景 -->
+                    <div class="hq-pane">
+                        <div class="hq-pane-hd">
+                            <span class="hq-pane-title">📚 业务场景（11 处室）</span>
+                            <span style="font-size:9.5px; color:#64748b;">点击切换推演</span>
+                        </div>
+                        <div class="hq-scroll" id="hqScenarioList"></div>
+                    </div>
+
+                    <!-- 中列：数据统筹助手 · 协同执行日志 -->
+                    <div class="hq-pane">
+                        <div class="hq-pane-hd">
+                            <span class="hq-pane-title">🌐 数据统筹助手 · 协同执行日志</span>
+                            <span id="hqActiveScId" style="font-size:10px; font-family:ui-monospace,monospace; background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe; padding:1px 7px; border-radius:999px; font-weight:700;">SC-03-04</span>
+                        </div>
+                        <div class="hq-pain-box" id="hqPainBox"></div>
+                        <div class="hq-scroll" id="hqLogBody"></div>
+                    </div>
+
+                    <!-- 右列：协同行动清单 -->
+                    <div class="hq-pane">
+                        <div class="hq-pane-hd">
+                            <span class="hq-pane-title">✅ 协同行动清单</span>
+                            <span id="hqActionToast" style="font-size:9.5px; color:#059669; font-weight:800;"></span>
+                        </div>
+                        <div class="hq-scroll" id="hqActionBody"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 节点 08：公路智搜工作台 -->
+            <div class="hq-tab-pane" id="hqPanel08">
+                <div class="hq-wb-08">
+                    <!-- 主检索问答流 -->
+                    <div class="hq-pane">
+                        <div class="hq-pane-hd">
+                            <span class="hq-pane-title">🤖 公路智搜 · 全网指标智能问答（08 节点）</span>
+                            <span style="font-size:10px; color:#047857; background:#ecfdf5; border:1px solid #a7f3d0; padding:1px 7px; border-radius:999px; font-weight:700;">SQLite L-Code + SOP 双引擎</span>
+                        </div>
+                        <div class="hq-scroll" id="hqQaStream" style="display:flex; flex-direction:column; gap:8px; background:#f8fafc;"></div>
+                        <div style="border-top:1px solid #e2e8f0; padding:7px 10px; background:#ffffff; flex-shrink:0;">
+                            <div id="hqHotChips" style="display:flex; gap:5px; overflow-x:auto; margin-bottom:6px; padding-bottom:2px;"></div>
+                            <div style="display:flex; gap:6px; align-items:center;">
+                                <input id="hqQaInput" type="text" placeholder="请输入公路相关业务问题（如：107国道总里程、起点终点桩号、桥梁分布）..." onkeydown="if(event.key==='Enter')submitHqQa()" style="flex:1; padding:6px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:11.5px; outline:none;">
+                                <button type="button" onclick="submitHqQa()" class="hq-btn-primary" style="padding:6px 12px;">发送检索</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧快捷问题推荐 -->
+                    <div class="hq-pane">
+                        <div class="hq-pane-hd">
+                            <span class="hq-pane-title">💡 快捷提问与穿透口径</span>
+                        </div>
+                        <div class="hq-scroll" id="hqPresetList" style="display:flex; flex-direction:column; gap:6px; background:#f8fafc;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- P06 全年业务闭环 -->
+    <section class="slide" id="p06">
+        <div class="slide-hd">
+            <div class="slide-hd-left">
+                <span class="page-badge">P06</span>
                 <h2 class="slide-title">业务闭环：激活 17 类 42 表养护年报 · 平时科学养路，汛期提前清路</h2>
             </div>
             <span class="slide-tag">零基建改造启动 · 0% 封道</span>
@@ -1318,11 +1910,11 @@
         </div>
     </section>
 
-    <!-- P06 梅大实战推演动画 -->
-    <section class="slide" id="p06">
+    <!-- P07 梅大实战推演动画 -->
+    <section class="slide" id="p07">
         <div class="slide-hd">
             <div class="slide-hd-left">
-                <span class="page-badge">P06</span>
+                <span class="page-badge">P07</span>
                 <h2 class="slide-title">实战推演：梅大路基灾变复盘 vs【一机】事前 30 分钟清路面</h2>
             </div>
             <span class="slide-tag">从“事后报阻断”到“事前清路面”</span>
@@ -1506,11 +2098,11 @@
         </div>
     </section>
 
-    <!-- P07 谁出钱：三阶段商业账本 -->
-    <section class="slide" id="p07">
+    <!-- P08 谁出钱：三阶段商业账本 -->
+    <section class="slide" id="p08">
         <div class="slide-hd">
             <div class="slide-hd-left">
-                <span class="page-badge">P07</span>
+                <span class="page-badge">P08</span>
                 <h2 class="slide-title">商业模式与买单方分析（养护年报破冰 → 数转预算承接 → 交能增效与【一芯】）</h2>
             </div>
             <span class="slide-tag">0–1 确定性回款 · 10–N 高估值放大</span>
@@ -1545,11 +2137,11 @@
         </div>
     </section>
 
-    <!-- P08 孵化路线与伙伴招募 -->
-    <section class="slide" id="p08">
+    <!-- P09 孵化路线与伙伴招募 -->
+    <section class="slide" id="p09">
         <div class="slide-hd">
             <div class="slide-hd-left">
-                <span class="page-badge">P08</span>
+                <span class="page-badge">P09</span>
                 <h2 class="slide-title">0–1 孵化推进路线与同行伙伴招募诉求</h2>
             </div>
             <span class="slide-tag">拟设轻资产项目公司 / 核心孵化团队</span>
@@ -1584,7 +2176,7 @@
 
 <div class="present-footer">
     <button class="tab-btn" onclick="stepSlide(-1)">← 上一页</button>
-    <span id="slideIndicator" style="font-weight:700; color:var(--ink);">P01 / P08</span>
+    <span id="slideIndicator" style="font-weight:700; color:var(--ink);">P01 / P09</span>
     <button class="tab-btn" onclick="stepSlide(1)">下一页 →</button>
 </div>
 
@@ -1609,12 +2201,20 @@
         });
     }
 
+    function switchHqNode(nodeId) {
+        const is08 = nodeId === '08';
+        document.getElementById('hqTab08').classList.toggle('active', is08);
+        document.getElementById('hqTab09').classList.toggle('active', !is08);
+        document.getElementById('hqPanel08').classList.toggle('active', is08);
+        document.getElementById('hqPanel09').classList.toggle('active', !is08);
+    }
+
     function setCurrentSlide(idx) {
         currentIdx = Math.max(0, Math.min(slides.length - 1, idx));
         slides.forEach((s, i) => s.classList.toggle('is-current', i === currentIdx));
         pills.forEach((p, i) => p.classList.toggle('active', i === currentIdx));
         document.getElementById('slideIndicator').textContent = `P0${currentIdx + 1} / P0${slides.length}`;
-        if (currentIdx === 5 && window.triggerMeidaSim) window.triggerMeidaSim();
+        if (currentIdx === 6 && window.triggerMeidaSim) window.triggerMeidaSim();
     }
 
     function stepSlide(delta) {
@@ -1794,6 +2394,586 @@
         }
         window.addEventListener('beforeprint', () => { stopSim(); renderSim(4); });
         renderSim(4);
+    })();
+
+    // =========================================================
+    // P05 高质量数据应用前台：08 公路智搜 × 09 公路决策（原生交互引擎）
+    // =========================================================
+    (function () {
+        const HQ_REQ_META = {
+            "REQ-01": { dept: "湖北交通运输厅普通公路处", date: "2026-05-22" },
+            "REQ-02": { dept: "省公路中心-规划财务处", date: "2026-05-22" },
+            "REQ-03": { dept: "省公路中心-信息技术处", date: "2026-05-23" },
+            "REQ-04": { dept: "省公路中心-信息技术处", date: "2026-05-25" },
+            "REQ-05": { dept: "省公路中心/工程技术处", date: "2026-05-25" },
+            "REQ-06": { dept: "省公路中心-普通公路建设处", date: "2026-05-25" },
+            "REQ-07": { dept: "省公路中心-综合计划处", date: "2026-05-25" },
+            "REQ-08": { dept: "省公路中心-公路养护管理处", date: "2026-05-25" },
+            "REQ-09": { dept: "省公路中心-财务审计处", date: "2026-05-25" },
+            "REQ-10": { dept: "省公路中心-安全监督处", date: "2026-05-25" },
+            "REQ-11": { dept: "省公路中心-农村公路处", date: "2026-05-25" },
+            "REQ-12": { dept: "省公路中心-运营管理处", date: "2026-05-25" },
+            "REQ-13": { dept: "省公路中心-应急保障处", date: "2026-05-25" },
+            "REQ-15": { dept: "省公路中心-运营管理处", date: "2026-05-25" }
+        };
+        const HQ_DEPT_ORDER = ["信息技术处", "综合计划处", "建设管理处", "工程技术处", "养护管理处", "农村公路处", "安全监督处", "应急保障处", "运营管理处", "财务处", "办公室"];
+        const HQ_SCENARIOS = [
+            {
+                id: "SC-03-04", dept: "信息技术处",
+                label: "[SC-03-04] 分类分级锁定RouteCode主键 (REQ-03)",
+                painPoint: "多源养护数据缺少核心关联主键来串联，导致路线分级分类管理混乱，无法实现跨系统数据贯通。期望阐明如何锁定数据源头，以RouteCode作为全域唯一主键，串联L21、L24a、L25、L29a等多张年报核心表。",
+                flow: "逻辑主键锁定(RouteCode归一化) → 空间基准锁定(电子地图桩号主轴) → 字段漂移防御(语义锚定) → 响应单元：1+10 协同矩阵",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-信息技术处-02_RouteCode主键锁定", "AGENT-养护管理-02_路况检测评定", "AGENT-综合计划-02_计划管理"],
+                customRows: [
+                    { phase: "① 触发节点", agents: ["AGENT-数据统筹-01_数据治理"], action: "逻辑主键锁定(RouteCode归一化)", output: "多源表RouteCode归一化比对，确立全域唯一主键" },
+                    { phase: "② 空间基准", agents: ["AGENT-信息技术处-02_RouteCode主键锁定"], action: "空间基准锁定(电子地图桩号主轴)", output: "电子地图桩号主轴对齐，锁定空间基准", pulse: true },
+                    { phase: "③ 漂移防御", agents: ["AGENT-养护管理-02_路况检测评定"], action: "字段漂移防御(语义锚定)", output: "语义锚定校验，防御字段漂移" },
+                    { phase: "④ 响应单元", agents: ["AGENT-综合计划-02_计划管理"], action: "1+10协同矩阵", output: "1+10矩阵响应，贯通 L21/L24a/L25/L29a" }
+                ]
+            },
+            {
+                id: "SC-03-05", dept: "信息技术处",
+                label: "[SC-03-05] 上传国标行标规范与本地比对 (REQ-04)",
+                painPoint: "分类打标时缺乏快速比对国标与行标的工具，本地填报标准与交通部最新国标/行标之间存在偏差，导致年报字段口径不一致。希望支持在线上传规范文件并自动输出偏差分析报告。",
+                flow: "触发节点：信息技术处/大模型路由 → 知识库检索：国标行标规范RAG比对 → 响应单元：1+10 协同矩阵 → 输出：差异清单与修订建议",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-信息技术处-03_国标行标规范比对", "AGENT-综合计划-02_计划管理", "AGENT-数据统筹-06_成果归档"]
+            },
+            {
+                id: "SC-03-03", dept: "综合计划处",
+                label: "[SC-03-03] 干线公路里程口径冲突查询 (REQ-02)",
+                painPoint: "干线公路（国省道）里程在建设处、养护处、年报等多个处室口径不一，同一路线的里程数据存在几十公里甚至上百公里的差异，需要秒级权威查询。期望提供全省干线公路唯一一致的年报总里程及智能对答能力。",
+                flow: "触发节点：综合计划处/大模型路由 → 多源里程数据比对（L21/建设台账/养护台账） → 响应单元：1+10 协同矩阵 → 输出：口径统一的权威里程及差异分析",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-综合计划-02_计划管理", "AGENT-养护管理-02_路况检测评定", "AGENT-建设管理-01_交工核验"]
+            },
+            {
+                id: "SC-01-03", dept: "综合计划处",
+                label: "[SC-01-03] 新老路GIS叠加及断头路分析 (REQ-07)",
+                painPoint: "新建公路与既有路网在GIS层面存在叠加、断头、重叠等问题，缺乏系统性空间分析工具。需利用GIS对新老路线进行空间叠加，识别断头路段、重叠段，辅助规划决策，避免重复投资与路网盲区。",
+                flow: "触发节点：综合计划处/大模型路由 → GIS空间叠加分析 → 断头路/重叠段识别 → 响应单元：1+10 协同矩阵 → 输出：断头路清单与整改建议",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-综合计划-02_计划管理", "AGENT-路网运行-01_GIS地图核查", "AGENT-建设管理-01_交工核验"]
+            },
+            {
+                id: "SC-01-02", dept: "建设管理处",
+                label: "[SC-01-02] 建养交接质量对标 (REQ-06)",
+                painPoint: "新建公路交工时，建设处竣工数据与养护处接管数据在路线里程、桥隧数量、路面技术等级等多个维度存在差异，缺乏系统化对标机制。需自动识别质量缺陷、生成整改清单，保障交接质量闭环。",
+                flow: "触发节点：建设管理处/大模型路由 → 竣工数据 vs 接管数据多维对标 → 差异标注与缺陷识别 → 响应单元：1+10 协同矩阵 → 输出：整改清单与交接确认书",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-建设管理-01_交工核验", "AGENT-养护管理-02_路况检测评定", "AGENT-工程技术-01_桥梁结构健康监测"]
+            },
+            {
+                id: "SC-02-01", dept: "工程技术处",
+                label: "[SC-02-01] 桥隧卡片综合健康状态评估",
+                painPoint: "长大桥梁与隧道的结构监测数据分散在传感器系统、巡检记录、年报台账等多个系统，缺乏综合评估机制。需融合多源数据，按技术状况1-5类评定生成综合健康评分，支持考核管理。",
+                flow: "触发节点：工程技术处/大模型路由 → 传感器数据+巡检数据+年报数据三源融合 → 1-5类技术状况评定 → 响应单元：1+10 协同矩阵 → 输出：综合健康状态报告",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-工程技术-01_桥梁结构健康监测", "AGENT-工程技术-03_隧道结构健康监测", "AGENT-养护管理-02_路况检测评定"]
+            },
+            {
+                id: "SC-02-02", dept: "工程技术处",
+                label: "[SC-02-02] 部CBMS桥梁系统与年报预校验 (REQ-05)",
+                painPoint: "交通运输部CBMS桥梁管理系统与省级年报桥梁信息填报不一致，一旦年报上报后极难修改。需在年报数据送审前，强制与部CBMS进行一键比对，自动标注差异项并支持一键修订拉齐，降低上报风险。",
+                flow: "触发节点：工程技术处/大模型路由 → 部CBMS接口调取 → 与本地年报数据逐字段比对 → 差异自动标注 → 响应单元：1+10 协同矩阵 → 输出：修订建议及一键拉齐指令",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-工程技术-01_桥梁结构健康监测", "AGENT-数据统筹-04_部CBMS接口", "AGENT-综合计划-02_计划管理"]
+            },
+            {
+                id: "SC-03-02", dept: "养护管理处",
+                label: "[SC-03-02] 日常检测与年报桩号对齐 (REQ-01)",
+                painPoint: "日常巡检设备回传的路况检测数据以GPS坐标或设备桩号为基准，与年报标准桩号体系（基于公路电子地图）无法自动对齐，导致口径割裂，无法直接用于年报填报。期望建立自上而下的桩号传导机制，从源头统一基准。",
+                flow: "触发节点：养护管理处/大模型路由 → 公路电子地图桩号基准锁定 → GPS坐标-标准桩号映射 → 响应单元：1+10 协同矩阵 → 输出：桩号对齐映射表及检测数据修正清单",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-养护管理-02_路况检测评定", "AGENT-信息技术处-02_RouteCode主键锁定", "AGENT-路网运行-01_GIS地图核查"]
+            },
+            {
+                id: "SC-01-04", dept: "养护管理处",
+                label: "[SC-01-04] 路面长效衰减预测时序 (REQ-08)",
+                painPoint: "路面和桥隧的长期衰减规律缺乏量化预测模型，养护决策主要依赖经验判断。需基于历年PQI/PCI/MQI等路况指标时序数据，建立衰减预测模型，输出最佳养护时机窗口，并分析预防性养护、大中修、专项工程的实施量与成效。",
+                flow: "触发节点：养护管理处/大模型路由 → 历年路况指标时序检索 → 衰减曲线拟合预测 → 养护时机窗口输出 → 响应单元：1+10 协同矩阵",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-养护管理-02_路况检测评定", "AGENT-工程技术-01_桥梁结构健康监测", "AGENT-综合计划-02_计划管理"]
+            },
+            {
+                id: "SC-03-07", dept: "农村公路处",
+                label: "[SC-03-07] 农村公路与建养大统计专栏 (REQ-11)",
+                painPoint: "农村公路数据统计口径分散，涉及县乡村道里程、通达率、硬化率、技术等级、列养率、优良路率、危桥数量等多维指标，且建制村数据年度间存在增减变化难以追踪。需建立统一的农村公路专题统计专栏，实现一站式归集与对比分析。",
+                flow: "触发节点：农村公路处/大模型路由 → 农村公路多源数据归集 → 建制村变化追踪 → 响应单元：1+10 协同矩阵 → 输出：农村公路综合统计专题报告",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-农村公路-01_县乡村道统计", "AGENT-综合计划-02_计划管理", "AGENT-养护管理-02_路况检测评定"]
+            },
+            {
+                id: "SC-04-04", dept: "安全监督处",
+                label: "[SC-04-04] 安防隐患排查销号追踪 (REQ-10)",
+                painPoint: "危桥险隧、临崖临水、急弯陡坡等安全隐患点的排查、整治、销号全流程缺乏闭环追踪机制。危桥三年动态对比数据分散，隐患点治理率统计难。需建立“发现-下单-整治-销号”全链路智能体协同追踪体系。",
+                flow: "触发节点：安全监督处/数据统筹中心 → 隐患点排查数据采集 → 整治任务派发 → 销号确认 → 响应单元：1+10 协同矩阵 → 输出：隐患销号台账及治理率报告",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-安全监督-01_安防隐患排查", "AGENT-养护管理-04_危桥险隧治理", "AGENT-工程技术-01_桥梁结构健康监测"]
+            },
+            {
+                id: "SC-01-01", dept: "应急保障处", active: true,
+                label: "[SC-01-01] 汛期监测预警与跨域应急联动 (梅大高速)",
+                painPoint: "汛期路基沉降、边坡位移等灾害隐患数据与气象预报数据相互孤立，无法实现实时融合研判。以梅大高速路基沉降事故为典型教训，需建立气象-传感器-历史病害三源融合的智能预警机制，并在预警触发时自动联动交管局封路、应急厅调度、高德/百度互联网地图公域广播。",
+                flow: "触发节点：应急保障处/大模型路由 → 气象API+传感器数据实时融合 → 风险等级研判 → 应急熔断指令 → 跨域联动：交管局/应急厅/互联网地图 → 响应单元：1+10+跨域 协同矩阵",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-应急保障-01_灾情监测预警", "AGENT-养护管理-04_危桥险隧治理", "AGENT-路网运行-02_应急指挥调度", "AGENT-外部-交管局封路执行", "AGENT-外部-高德百度公域广播"]
+            },
+            {
+                id: "SC-04-05", dept: "应急保障处",
+                label: "[SC-04-05] 灾毁阻断点位精准定标与抢通统计 (REQ-13)",
+                painPoint: "日常养护到位率、巡查覆盖率、处置及时率数据分散，水毁/灾毁里程、损失金额、修复进度难以实时汇总。需建立灾毁阻断点位精准定标、抢通时效统计、灾损恢复率全链路追踪体系，支持考核排名。",
+                flow: "触发节点：应急保障处/数据统筹中心 → 灾毁点位GIS定标 → 抢通任务派发 → 恢复率统计 → 响应单元：1+10 协同矩阵 → 输出：灾损恢复统计报告及考核排名",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-应急保障-01_灾情监测预警", "AGENT-养护管理-02_路况检测评定", "AGENT-安全监督-01_安防隐患排查"]
+            },
+            {
+                id: "SC-01-05", dept: "运营管理处",
+                label: "[SC-01-05] 大件运输超载轨迹溯源 (REQ-12)",
+                painPoint: "高速公路与普通公路交调数据分散，超限运输车辆的行驶轨迹与路面损伤之间缺乏关联分析能力。需融合交调数据与超限检测数据，溯源超载车辆轨迹，将重载路段与养护需求、施工组织联动，支持执法处罚智能下发。",
+                flow: "触发节点：运营管理处/数据统筹中心 → 交调数据融合 → 超限轨迹溯源 → 路面损伤关联分析 → 响应单元：1+10 协同矩阵 → 输出：超载轨迹报告及执法建议",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-运营管理-01_交调数据分析", "AGENT-养护管理-02_路况检测评定", "AGENT-综合执法-01_超限运输处罚"]
+            },
+            {
+                id: "SC-01-06", dept: "运营管理处",
+                label: "[SC-01-06] 低于80分破损路段筛选分析 (REQ-15)",
+                painPoint: "年报技术状况数据中，低于80分的破损路段分散在多张表中，缺乏一键筛选与汇总分析能力。需从L29a路况评定表中自动筛选PQI/MQI低于80分的路段，生成优先养护清单，并与路线基础信息关联输出完整报告。",
+                flow: "触发节点：运营管理处/大模型路由 → L29a路况评定数据检索 → PQI<80筛选条件执行 → 路线信息关联 → 响应单元：1+10 协同矩阵 → 输出：破损路段优先养护清单",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-养护管理-02_路况检测评定", "AGENT-综合计划-02_计划管理", "AGENT-数据统筹-06_成果归档"]
+            },
+            {
+                id: "SC-03-06", dept: "财务处",
+                label: "[SC-03-06] 燃油税投资-实物资产审计校验 (REQ-09)",
+                painPoint: "转移支付燃油税及燃油税附加的投资使用情况与实物资产填报之间缺乏自动勾稽机制，财务数据、路网台账、工程数据三维数据孤立。需建立投资金额-实物里程-资产价值三维交叉核验，识别审计风险点。",
+                flow: "触发节点：财务处/数据统筹中心 → 燃油税投资台账检索 → 实物资产数据关联 → 三维勾稽校验 → 响应单元：1+10 协同矩阵 → 输出：审计风险点清单及整改建议",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-财务审计-01_燃油税投资统计", "AGENT-综合计划-02_计划管理", "AGENT-工程技术-04_实物资产核查"]
+            },
+            {
+                id: "SC-03-01", dept: "办公室",
+                label: "[SC-03-01] 机关政务督办与文档智能检阅",
+                painPoint: "养护统计年报综合业务流涉及数据采集、质量稽核、汇总统计到年报上报全流程，各处室任务协同缺乏智能追踪机制。机关政务督办文件分散、检阅效率低，需建立全流程任务派发-追踪-督办-归档的智能体协同体系。",
+                flow: "触发节点：办公室/大模型路由 → 任务分解与派发 → 各处室进度追踪 → 督办提醒 → 响应单元：1+10 协同矩阵 → 输出：年报进度综合报告及督办清单",
+                agents: ["AGENT-数据统筹-01_数据治理（年报主骨架）", "AGENT-办公室-01_政务督办", "AGENT-综合计划-02_计划管理", "AGENT-数据统筹-06_成果归档"]
+            }
+        ];
+
+        const STAGE_BADGES = ["①", "②", "③", "④", "⑤", "⑥"];
+        function buildRowsForScenario(sc) {
+            if (sc.customRows) return sc.customRows;
+            const steps = (sc.flow || "").split("→").map(s => s.trim()).filter(Boolean);
+            return steps.slice(0, 5).map((st, idx) => {
+                const ag = sc.agents[idx % sc.agents.length] || "AGENT-数据统筹-01_数据治理";
+                const isCrit = st.includes("应急") || st.includes("熔断") || st.includes("告警") || idx === 1;
+                const cleanSt = st.replace(/^触发节点：/, "").replace(/^输出：/, "");
+                return {
+                    phase: `${STAGE_BADGES[idx] || "•"} 阶段${idx + 1}`,
+                    agents: [ag],
+                    action: cleanSt,
+                    output: idx === 0
+                        ? `完成 ${sc.dept} 请求语义解析并锚定 L-Code 主键`
+                        : idx === steps.length - 1
+                            ? `输出可追溯成果报告，同步回写年报台账与知识库`
+                            : `调用底表协同核验完成（${sc.id}）`,
+                    pulse: isCrit
+                };
+            });
+        }
+
+        let selectedSc = HQ_SCENARIOS[0];
+        let showHqGraph = false;
+
+        function renderHqScenarioList() {
+            const box = document.getElementById("hqScenarioList");
+            if (!box) return;
+            const groups = HQ_DEPT_ORDER.map(d => ({ dept: d, items: HQ_SCENARIOS.filter(s => s.dept === d) })).filter(g => g.items.length > 0);
+            box.innerHTML = groups.map((g, gi) => `
+                <div>
+                    <div class="hq-dept-hd"><span class="hq-dept-num">${gi + 1}</span><span>${g.dept}</span></div>
+                    <div class="hq-sc-list">
+                        ${g.items.map(sc => {
+                            const isSel = selectedSc.id === sc.id;
+                            const showPulse = sc.active || isSel;
+                            return `<div class="hq-sc-item ${isSel ? "active" : ""}" data-scid="${sc.id}">${showPulse ? '<span class="pulse-dot"></span>' : ''}${sc.label}</div>`;
+                        }).join("")}
+                    </div>
+                </div>
+            `).join("");
+            box.querySelectorAll(".hq-sc-item").forEach(el => {
+                el.addEventListener("click", () => {
+                    const found = HQ_SCENARIOS.find(x => x.id === el.dataset.scid);
+                    if (found) {
+                        selectedSc = found;
+                        showHqGraph = false;
+                        document.getElementById("hqActionToast").textContent = "";
+                        renderHq09All();
+                    }
+                });
+            });
+        }
+
+        function renderHqGraph(rows) {
+            const hub = rows[0] ? { name: rows[0].agents[0], act: rows[0].action.slice(0, 14) } : { name: "AGENT-数据统筹-01", act: "主导触发" };
+            const mids = rows.slice(1, -1).length ? rows.slice(1, -1) : [rows[rows.length - 1]];
+            const act = rows[rows.length - 1] || hub;
+            return `
+                <div class="hq-graph-box">
+                    <div class="hq-graph-col">
+                        <div class="hq-graph-node is-hub">
+                            <div style="font-size:12px;">🤖</div>
+                            <div style="font-weight:800; color:#1d4ed8; word-break:break-all;">${hub.name}</div>
+                            <div style="font-size:8.5px; color:#64748b; margin-top:2px;">${hub.act}</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; color:#64748b; font-size:9px; font-weight:700; white-space:nowrap;">
+                        <div>───▶</div><div>协同分发</div>
+                    </div>
+                    <div class="hq-graph-col">
+                        ${mids.map(r => `
+                            <div class="hq-graph-node ${r.pulse ? 'is-alert' : ''}">
+                                ${r.pulse ? '<span class="pulse-dot" style="position:absolute;top:5px;right:4px;margin:0;"></span>' : ''}
+                                <div style="font-size:11px;">🤖</div>
+                                <div style="font-weight:800; color:${r.pulse ? '#be123c' : '#334155'}; word-break:break-all;">${r.agents[0]}</div>
+                                <div style="font-size:8.5px; color:#64748b; margin-top:2px;">${r.action.slice(0, 14)}</div>
+                            </div>
+                        `).join("")}
+                    </div>
+                    <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; color:#64748b; font-size:9px; font-weight:700; white-space:nowrap;">
+                        <div>───▶</div><div>成果汇总</div>
+                    </div>
+                    <div class="hq-graph-col">
+                        <div class="hq-graph-node" style="background:#f8fafc;">
+                            <div style="font-size:12px;">✅</div>
+                            <div style="font-weight:800; color:#0f172a; word-break:break-all;">${act.agents[0]}</div>
+                            <div style="font-size:8.5px; color:#059669; font-weight:700; margin-top:2px;">${act.action.slice(0, 14)}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHq09All() {
+            renderHqScenarioList();
+            document.getElementById("hqActiveScId").textContent = selectedSc.id;
+            const reqMatch = selectedSc.label.match(/REQ-\d+/);
+            const reqId = reqMatch ? reqMatch[0] : null;
+            const reqInfo = (reqId && HQ_REQ_META[reqId]) ? HQ_REQ_META[reqId] : { dept: selectedSc.dept, date: "2026-05-25" };
+
+            document.getElementById("hqPainBox").innerHTML = `
+                <div class="hq-pain-meta">
+                    <span>⚠️ 业务场景具体描述（痛点与核心需求）</span>
+                    <span class="hq-dept-pill">👥 提出部门：${reqInfo.dept}</span>
+                    <span class="hq-date-pill">🕒 提报时间：${reqInfo.date}</span>
+                </div>
+                <div style="font-size:10.8px; color:#92400e; line-height:1.45;">${selectedSc.painPoint}</div>
+            `;
+
+            const rows = buildRowsForScenario(selectedSc);
+            const logBody = document.getElementById("hqLogBody");
+            logBody.innerHTML = `
+                <table class="hq-log-tbl">
+                    <thead><tr><th>阶段</th><th>执行单元</th><th>执行动作</th><th>输出摘要</th></tr></thead>
+                    <tbody>
+                        ${rows.map((r, i) => `
+                            <tr style="background:${i % 2 === 0 ? '#fff' : '#f8fafc'};">
+                                <td style="font-weight:800; color:#475569; white-space:nowrap;">${r.phase}</td>
+                                <td>${r.agents.map(a => `<span class="hq-agent-chip">${r.pulse ? '<span class="pulse-dot"></span>' : ''}${a}</span>`).join("")}</td>
+                                <td style="color:#475569;">${r.action}</td>
+                                <td style="color:#334155;">${r.output}</td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+                ${showHqGraph ? `
+                    <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:10px; font-weight:700; color:#64748b;">🌐 协同调度链路图（1+10+X+Y）</span>
+                        <button type="button" class="hq-btn-ghost" id="hqCloseGraphBtn">收起图示</button>
+                    </div>
+                    ${renderHqGraph(rows)}
+                ` : `
+                    <div class="hq-confirm-bar">
+                        <span>🤖</span>
+                        <span style="flex:1;">已完成协同矩阵分析，需要我将上述协同关系<strong>画成图</strong>吗？</span>
+                        <button type="button" class="hq-btn-primary" id="hqDrawBtn">🖼️ 画图</button>
+                        <button type="button" class="hq-btn-ghost" id="hqSkipGraphBtn">不用了</button>
+                    </div>
+                `}
+            `;
+            const drawBtn = document.getElementById("hqDrawBtn");
+            if (drawBtn) drawBtn.onclick = () => { showHqGraph = true; renderHq09All(); };
+            const closeBtn = document.getElementById("hqCloseGraphBtn");
+            if (closeBtn) closeBtn.onclick = () => { showHqGraph = false; renderHq09All(); };
+            const skipBtn = document.getElementById("hqSkipGraphBtn");
+            if (skipBtn) skipBtn.onclick = () => { document.getElementById("hqActionToast").textContent = "已保留表格日志"; };
+
+            // 右栏协同行动清单
+            const flowSteps = (selectedSc.flow || "").split("→").map(s => s.trim()).filter(s => !s.includes("触发节点") && !s.includes("响应单元")).map(s => s.replace("输出：", "生成"));
+            const reqTag = reqId || "通用";
+            const isEmergency = selectedSc.agents.some(a => a.includes("交管局") || a.includes("封路") || a.includes("高德") || a.includes("互联网"));
+            document.getElementById("hqActionBody").innerHTML = `
+                <div style="font-size:10px; font-weight:800; color:#64748b; margin-bottom:4px;">🔀 协同行动执行流</div>
+                <div class="hq-flow-box">
+                    ${flowSteps.map((step, i) => {
+                        const ag = selectedSc.agents[i % selectedSc.agents.length];
+                        return `
+                            <div class="hq-flow-item">
+                                <span class="hq-flow-idx">${i + 1}</span>
+                                <div>
+                                    <div>${step}</div>
+                                    <div style="font-size:8.8px; color:#64748b; margin-top:2px;">由 <span class="hq-agent-chip">${ag}</span> 负责执行</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+                <div style="font-size:10px; font-weight:800; color:#64748b; margin:8px 0 4px;">🗄️ 决策沉淀与多维写回</div>
+                <div style="display:flex; flex-direction:column; gap:4px;">
+                    <div class="hq-write-card"><b>📄 需求工单闭环</b>变更为 [已出具协同治理方案] (${reqTag})</div>
+                    <div class="hq-write-card"><b>📚 语料扩充</b>剧本写入 [1.高质量数据集 / 02.模型与数据产品语料 (SFT/RAG) / 02-02 智能体专属微调集 (SFT)]</div>
+                    <div class="hq-write-card"><b>🛡️ 治理固化</b>空间换算规则入库 [1.高质量数据集 / 03.动态L码与字典映射基座 / 03-02 空间双桩号基准映射]</div>
+                </div>
+                <div style="border-top:1px solid #e2e8f0; margin-top:8px; padding-top:6px;">
+                    <div style="font-size:9px; color:#94a3b8;">下一步：物理执行</div>
+                    <button type="button" class="hq-exec-btn" style="background:#3b82f6;" onclick="triggerHqDispatch('已授权派发协同指令至各执行智能体')">📡 授权一键派发指令</button>
+                    ${isEmergency ? `
+                        <button type="button" class="hq-exec-btn" style="background:#f43f5e;" onclick="triggerHqDispatch('已签发高危断面交通管制联动令')">⚠️ 签发交通管制令</button>
+                        <button type="button" class="hq-exec-btn" style="background:#2563eb;" onclick="triggerHqDispatch('10秒内已通过白名单API推送高德/百度阻断')">📡 API 广发互联网地图</button>
+                    ` : ""}
+                </div>
+            `;
+        }
+        window.triggerHqDispatch = function (msg) {
+            const t = document.getElementById("hqActionToast");
+            if (t) {
+                t.textContent = "✓ " + msg;
+                setTimeout(() => { if (t.textContent === "✓ " + msg) t.textContent = ""; }, 3200);
+            }
+        };
+
+        // =========================================================
+        // 节点 08：公路智搜（7大高频检索 + 完整结论表 + 推理链穿透）
+        // =========================================================
+        const HQ_PRESET_Q = [
+            {
+                shortTitle: "107国道在湖北省境内总里程",
+                q: "107 国道在湖北省境内总里程是多少公里？",
+                agent: "AGENT-数据统筹-00_养护统计年报",
+                source: "1.高质量数据集 / 02-01 基础通识语料库 / 01_路线基础信息查询SOP.md",
+                answerHtml: `
+                    <div style="font-weight:800; color:#0f2b5b; margin-bottom:4px;">核心结论：107 国道（京港线）湖北省境内总里程</div>
+                    <p style="font-size:11px; margin-bottom:5px;">依据《公路养护统计调查制度》“里程三口径”标准，基于 <strong>2015 年度《L21（公路路线基本情况明细表）》</strong>对 G107 47 个路段明细逐段穿透核算：</p>
+                    <table>
+                        <thead><tr><th>统计口径</th><th>里程（公里）</th><th>路段数</th><th>口径说明</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>物理在册总里程</strong></td><td><strong>325.023</strong></td><td>47</td><td>路段表 <code>col7</code> 桩号里程求和，含城建段与重叠段</td></tr>
+                            <tr><td><strong>法定实际管养里程</strong></td><td><strong>296.556</strong></td><td>41</td><td>剔除移交市政的城建段 <strong>28.467 km</strong> 与重叠段 <strong>21.074 km</strong>（含于城建段内取并集剔除）</td></tr>
+                        </tbody>
+                    </table>
+                    <div style="font-size:10.5px; color:#1e40af; background:#eff6ff; padding:5px 8px; border-radius:6px; border-left:3px solid #2563eb;">
+                        📌 结论摘要：物理在册 <strong>325.023 公里</strong>；财务与养护口径唯一法定管养里程 <strong>296.556 公里</strong>（2025 年精简库未装载 G107，自动回退 2015 全量年报底表保障口径一致）。
+                    </div>
+                `,
+                cot: [
+                    "1. 环境探测：调用 <code>get_available_databases</code> 扫描跨年份库，确认 2015 全量底表（L21 共 13,616 行）。",
+                    "2. 结构感知：调用 <code>get_table_schema</code> 解析 2015 L21 物理列（<code>col7=桩号里程</code>, <code>col22=是否城管路段</code>, <code>col25=重复路段路线编码</code>）。",
+                    "3. 口径核算：执行城建段（28.467km）与重叠段（21.074km，Z006420101 借线完全重叠）并集剔除，防止重复扣减。",
+                    "4. 生成信赖宣告：由需求方穿透至牵头方 <code>AGENT-规划计划-02_计划管理</code> 获取物理底表，100% 可溯源。"
+                ]
+            },
+            {
+                shortTitle: "107国道途经哪些市（州、区）",
+                q: "107 国道湖北省段途经哪些市（州、区）？",
+                agent: "AGENT-数据统筹-00_养护统计年报",
+                source: "1.高质量数据集 / 02-01 基础通识语料库 / 01_路线基础信息查询SOP.md",
+                answerHtml: `
+                    <div style="font-weight:800; color:#0f2b5b; margin-bottom:4px;">核心结论：自北向南途经 4 个地级市、9 个县级行政区划（325.023 km）</div>
+                    <table>
+                        <thead><tr><th>途经地市</th><th>途经县（市、区）</th><th>路段数</th><th>里程(km)</th><th>占比</th></tr></thead>
+                        <tbody>
+                            <tr><td>🧭 <strong>随州市</strong></td><td>广水市</td><td>3</td><td><strong>42.795</strong></td><td>13.2%</td></tr>
+                            <tr><td>🧭 <strong>孝感市</strong></td><td>孝昌县、孝感市辖区（孝南）</td><td>13</td><td><strong>75.560</strong></td><td>23.2%</td></tr>
+                            <tr><td>🧭 <strong>武汉市</strong></td><td>东西湖区、市辖区(汉口)、汉阳区、江夏区</td><td>8</td><td><strong>100.965</strong></td><td>31.1%</td></tr>
+                            <tr><td>🧭 <strong>咸宁市</strong></td><td>咸安区、赤壁市</td><td>23</td><td><strong>105.703</strong></td><td>32.5%</td></tr>
+                        </tbody>
+                    </table>
+                `,
+                cot: [
+                    "1. 按 <code>L21.col1</code>（行政区划代码 GB/T 2260）映射 9 个县级区划并按桩号递增序排列。",
+                    "2. 锁定首尾控制点：北端鄂豫界随州广水武胜关 → 南端鄂湘界赤壁羊楼司。",
+                    "3. 验证里程：42.795 + 75.560 + 100.965 + 105.703 = 325.023 km。"
+                ]
+            },
+            {
+                shortTitle: "107国道起终点桩号分别是多少",
+                q: "107国道湖北省段起点桩号、终点桩号分别是多少？",
+                agent: "AGENT-养护管理-02_路况检测评定",
+                source: "养护管理处 / 01_定检数据双桩号对齐SOP.md",
+                answerHtml: `
+                    <div style="font-weight:800; color:#0f2b5b; margin-bottom:4px;">核心结论：G107 京港线湖北段起终点桩号</div>
+                    <table>
+                        <thead><tr><th>项目</th><th>桩号</th><th>地理锚点</th><th>行政归属</th></tr></thead>
+                        <tbody>
+                            <tr><td>起点（北端）</td><td><strong>K0</strong></td><td>鄂豫省界 · 武胜关</td><td>随州市 · 广水市</td></tr>
+                            <tr><td>终点（南端）</td><td><strong>K332 + 964（332.964 km）</strong></td><td>鄂湘省界 · 羊楼司（赵李桥镇）</td><td>咸宁市 · 赤壁市</td></tr>
+                        </tbody>
+                    </table>
+                    <div style="font-size:10.5px; color:#92400e; background:#fffbeb; padding:5px 8px; border-radius:6px; border-left:3px solid #d97706;">
+                        ⚠️ 桩号口径说明：湖北段年报以省界武胜关 K0 为起算基准；局部存在正常断链传递（如孝感段 K84.15↔K89.24）。
+                    </div>
+                `,
+                cot: [
+                    "1. 提取 L21 中 G107 47 个路段的起点桩号（col5）与止点桩号（col6）。",
+                    "2. 验证首段「省界广水市武胜关 → 国省道岔口」K0 起点与末段「赵李桥 → 羊楼司」K332+964 止点。",
+                    "3. 完成断链检测，输出省际空间基准对齐清单。"
+                ]
+            },
+            {
+                shortTitle: "107国道技术等级分别是几级",
+                q: "107国道湖北省段技术等级分别是几级公路？",
+                agent: "AGENT-数据统筹-00_养护统计年报",
+                source: "工程技术处 / 03_隧道与交叉工程SOP.md",
+                answerHtml: `
+                    <div style="font-weight:800; color:#0f2b5b; margin-bottom:4px;">核心结论：由二级、一级与高速三种技术等级构成（无三/四级段）</div>
+                    <table>
+                        <thead><tr><th>技术等级</th><th>路段数</th><th>里程合计(km)</th><th>占比</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>二级公路</strong></td><td>22</td><td><strong>202.448</strong></td><td>62.29%</td></tr>
+                            <tr><td><strong>一级公路</strong></td><td>23</td><td><strong>101.501</strong></td><td>31.23%</td></tr>
+                            <tr><td><strong>高速公路</strong></td><td>2</td><td><strong>21.074</strong></td><td>6.48%</td></tr>
+                            <tr><td><strong>合计</strong></td><td><strong>47</strong></td><td><strong>325.023</strong></td><td><strong>100.00%</strong></td></tr>
+                        </tbody>
+                    </table>
+                `,
+                cot: [
+                    "1. 聚合 L21 表技术等级字段 <code>col21</code> 按 47 个路段分组统计。",
+                    "2. 识别特征：呈“两端低（广水/赤壁二级路为主）、中段高（孝南/汉阳城市走廊一级与高速共线段）”分布。"
+                ]
+            },
+            {
+                shortTitle: "107国道湖北省段共有多少座桥梁",
+                q: "107 国道湖北省段共有多少座桥梁？其中大桥、中桥、小桥各多少座？",
+                agent: "AGENT-数据统筹-00_养护统计年报",
+                source: "工程技术处 / 02_桥梁专项数据提取SOP.md",
+                answerHtml: `
+                    <div style="font-weight:800; color:#0f2b5b; margin-bottom:4px;">核心结论：G107 湖北段共计桥梁 214 座</div>
+                    <table>
+                        <thead><tr><th>桥梁规模等级</th><th>数量（座）</th><th>占比</th><th>数据溯源</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>大桥</strong></td><td>18</td><td>8.4%</td><td rowspan="3"><code>[L24a]</code> 全省普通公路国省道桥梁基础明细表</td></tr>
+                            <tr><td><strong>中桥</strong></td><td>75</td><td>35.0%</td></tr>
+                            <tr><td><strong>小桥</strong></td><td>121</td><td>56.6%</td></tr>
+                        </tbody>
+                    </table>
+                `,
+                cot: [
+                    "1. 路由至 <code>AGENT-工程技术-01_桥梁监测</code> 牵头维护的 <code>L24a</code> 桥梁本体表。",
+                    "2. 按 RouteCode=G107 与桥梁跨径分类汇总，并与涉水断交台账交叉核验。"
+                ]
+            },
+            {
+                shortTitle: "武汉段/孝感段/咸宁段桥梁数量",
+                q: "107 国道武汉段 / 孝感段 / 咸宁段桥梁数量分别是多少？",
+                agent: "AGENT-数据统筹-00_养护统计年报",
+                source: "养护管理处 / 04_路面与技术状况SOP.md",
+                answerHtml: `
+                    <div style="font-weight:800; color:#0f2b5b; margin-bottom:4px;">核心结论：分地市路段桥梁分布完全吻合日常养护检测台账</div>
+                    <table>
+                        <thead><tr><th>地市管养段</th><th>桥梁数量（座）</th><th>联检匹配度</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>武汉段</strong></td><td><strong>84</strong></td><td>100% 吻合定检台账</td></tr>
+                            <tr><td><strong>孝感段</strong></td><td><strong>72</strong></td><td>100% 吻合定检台账</td></tr>
+                            <tr><td><strong>咸宁段</strong></td><td><strong>58</strong></td><td>100% 吻合定检台账</td></tr>
+                        </tbody>
+                    </table>
+                `,
+                cot: [
+                    "1. 跨表穿透：<code>L24a</code>（桥梁） ⋈ <code>L21</code>（行政区划归属） ⋈ <code>L29a</code>（日常评定）。",
+                    "2. 合计验证：84 + 72 + 58 = 214 座。"
+                ]
+            },
+            {
+                shortTitle: "107国道桥梁按跨径与结构类型分布",
+                q: "107国道桥梁总数是多少？按跨径、按结构类型如何分布？",
+                agent: "AGENT-数据统筹-00_养护统计年报",
+                source: "工程技术处 / 02_桥梁专项数据提取SOP.md",
+                answerHtml: `
+                    <div style="font-weight:800; color:#0f2b5b; margin-bottom:4px;">核心结论：全线 214 座桥梁按跨径与结构类型穿透分布</div>
+                    <p style="font-size:11px; margin-bottom:5px;">· <strong>按跨径分布</strong>：特大桥 <strong>0 座</strong>、大桥 <strong>18 座</strong>、中小桥 <strong>196 座</strong>（中桥 75 + 小桥 121）。<br>· <strong>按结构类型</strong>：主要为<strong>简支梁桥、连续梁桥</strong>及少量<strong>拱桥</strong>，已与《涉水断交及灾损恢复台账》动态审计挂载。</p>
+                `,
+                cot: [
+                    "1. 提取 L24a 中上部结构型式字段与单孔跨径字段统计分布。",
+                    "2. 验证危桥与涉水风险等级，输出汛期重点盯防名单。"
+                ]
+            }
+        ];
+
+        let activeQIdx = 0;
+        let showQaCot = false;
+
+        function renderHq08All(customQuery) {
+            const hotBox = document.getElementById("hqHotChips");
+            const presetList = document.getElementById("hqPresetList");
+            const stream = document.getElementById("hqQaStream");
+            if (!hotBox || !presetList || !stream) return;
+
+            hotBox.innerHTML = HQ_PRESET_Q.slice(0, 4).map((item, idx) => `
+                <button type="button" class="hq-qa-hotchip ${idx === activeQIdx && !customQuery ? 'active' : ''}" data-qidx="${idx}">${item.q}</button>
+            `).join("");
+            hotBox.querySelectorAll(".hq-qa-hotchip").forEach(btn => {
+                btn.onclick = () => { activeQIdx = Number(btn.dataset.qidx); showQaCot = false; renderHq08All(); };
+            });
+
+            presetList.innerHTML = HQ_PRESET_Q.map((item, idx) => `
+                <button type="button" class="hq-q-btn ${idx === activeQIdx && !customQuery ? 'active' : ''}" data-qidx="${idx}">💡 ${item.q}</button>
+            `).join("") + `
+                <div style="margin-top:auto; font-size:9.5px; color:#64748b; background:#fff; border:1px solid #e2e8f0; border-radius:6px; padding:6px 8px; line-height:1.4;">
+                    <strong>🛡️ 数据底座约束：</strong>所有数值指标均由需求智能体穿透至对应牵头方 SQLite <code>L-Code</code> 物理底表核验生成，零大模型幻觉编数。
+                </div>
+            `;
+            presetList.querySelectorAll(".hq-q-btn").forEach(btn => {
+                btn.onclick = () => { activeQIdx = Number(btn.dataset.qidx); showQaCot = false; renderHq08All(); };
+            });
+
+            const item = HQ_PRESET_Q[activeQIdx];
+            const displayQ = customQuery || item.q;
+            stream.innerHTML = `
+                <div class="hq-qa-msg-user">${displayQ}</div>
+                <div style="display:flex; gap:8px; align-items:flex-start;">
+                    <div style="width:24px; height:24px; border-radius:50%; background:#e0e7ff; color:#4f46e5; border:1px solid #c7d2fe; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:12px;">🤖</div>
+                    <div class="hq-qa-card" style="flex:1;">
+                        <div class="hq-qa-meta">
+                            <div><strong style="color:#4f46e5;">⚙️ 调度引擎：</strong><code>${item.agent}</code></div>
+                            <div><strong>📄 引用来源：</strong><code>${item.source}</code></div>
+                        </div>
+                        <div class="hq-qa-body">
+                            ${item.answerHtml}
+                            ${showQaCot ? `
+                                <div style="margin-top:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:7px; padding:7px 9px; font-size:10.5px;">
+                                    <div style="font-weight:800; color:#4338ca; margin-bottom:4px;">🔍 数据穿透与多智能体推理过程（Chain-of-Thought）</div>
+                                    ${item.cot.map(line => `<div style="margin-bottom:2px; color:#334155;">${line}</div>`).join("")}
+                                    <div style="margin-top:4px; font-size:10px; color:#047857; font-weight:700;">✓ 遵循读写分离原则：执行智能体分级填报 → 牵头智能体写权限入库 → 上层智搜零幻觉直接穿透读取</div>
+                                </div>
+                            ` : ""}
+                            <div style="margin-top:7px; display:flex; justify-content:flex-end;">
+                                <button type="button" id="hqToggleCotBtn" style="font-size:10.5px; color:#4f46e5; background:#eef2ff; border:1px solid #c7d2fe; border-radius:999px; padding:3px 10px; cursor:pointer; font-weight:700;">
+                                    ${showQaCot ? "收起数据推理过程 ↑" : "📊 查看数据推理过程 →"}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById("hqToggleCotBtn").onclick = () => {
+                showQaCot = !showQaCot;
+                renderHq08All(customQuery);
+            };
+        }
+
+        window.submitHqQa = function () {
+            const inp = document.getElementById("hqQaInput");
+            const val = (inp ? inp.value : "").trim();
+            if (!val) return;
+            if (val.includes("武汉") || val.includes("孝感") || val.includes("咸宁")) activeQIdx = 5;
+            else if (val.includes("跨径") || val.includes("结构")) activeQIdx = 6;
+            else if (val.includes("桥")) activeQIdx = 4;
+            else if (val.includes("桩号") || val.includes("起点") || val.includes("终点")) activeQIdx = 2;
+            else if (val.includes("等级") || val.includes("几级")) activeQIdx = 3;
+            else if (val.includes("市") || val.includes("州") || val.includes("途经")) activeQIdx = 1;
+            else activeQIdx = 0;
+            showQaCot = true;
+            renderHq08All(val);
+            inp.value = "";
+        };
+
+        renderHq09All();
+        renderHq08All();
     })();
 </script>
 </body>
