@@ -440,7 +440,7 @@
         }
     </style>
 </head>
-<body>
+<body class="present-mode">
 
 <header class="topbar">
     <div class="topbar-brand">
@@ -457,7 +457,7 @@
     </nav>
     <div class="topbar-actions">
         <a href="./zero_carbon_corridor.html" class="btn-mode" style="text-decoration:none;">← 返回零碳走廊</a>
-        <button class="btn-mode" id="toggleModeBtn" onclick="togglePresentMode()">单页路演模式</button>
+        <button class="btn-mode" id="toggleModeBtn" onclick="togglePresentMode()">全览模式</button>
         <button class="btn-mode" onclick="window.print()">打印 / 存PDF</button>
     </div>
 </header>
@@ -802,7 +802,7 @@
 
     function togglePresentMode() {
         const isPresent = document.body.classList.toggle('present-mode');
-        document.getElementById('toggleModeBtn').textContent = isPresent ? '退出路演模式（全览）' : '单页路演模式';
+        document.getElementById('toggleModeBtn').textContent = isPresent ? '全览模式' : '单页模式';
         if (isPresent) setCurrentSlide(currentIdx);
     }
 
