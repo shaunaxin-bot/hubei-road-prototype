@@ -145,9 +145,9 @@
                         radial-gradient(circle at 12% 90%, rgba(37, 99, 235, 0.16) 0%, transparent 40%),
                         linear-gradient(135deg, #070b14 0%, var(--obsidian) 52%, #0f2922 100%);
             color: #ffffff;
-            padding: 24px 34px 24px;
+            padding: 18px 32px 18px;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
         }
         .cover-meta {
             display: flex;
@@ -158,7 +158,7 @@
         .cover-hero {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 7px;
             margin: 0;
         }
         .cover-kicker {
@@ -183,9 +183,9 @@
             letter-spacing: 0.8px;
         }
         .slide-cover h1 {
-            font-size: 27px;
+            font-size: 25px;
             font-weight: 800;
-            line-height: 1.25;
+            line-height: 1.22;
             letter-spacing: -0.3px;
             margin-bottom: 0;
             color: #ffffff;
@@ -196,16 +196,16 @@
             background: rgba(16, 185, 129, 0.15);
             border: 1px solid rgba(110, 231, 183, 0.35);
             color: #6ee7b7;
-            padding: 5px 13px;
+            padding: 4px 12px;
             border-radius: 6px;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             margin-bottom: 0;
         }
         .cover-lead {
-            font-size: 13px;
+            font-size: 12.2px;
             color: #cbd5e1;
-            line-height: 1.62;
+            line-height: 1.5;
             max-width: 1020px;
             margin-bottom: 0;
         }
@@ -215,10 +215,10 @@
             border: 1px solid rgba(251, 191, 36, 0.38);
             border-left: 4px solid #f59e0b;
             border-radius: 8px;
-            padding: 10px 15px;
+            padding: 9px 13px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
         .cover-note-hd {
             display: flex;
@@ -228,12 +228,12 @@
             flex-wrap: wrap;
         }
         .cover-note-title {
-            font-size: 12.6px;
+            font-size: 12.2px;
             font-weight: 800;
             color: #fde68a;
         }
         .cover-note-badge {
-            font-size: 10.5px;
+            font-size: 10.2px;
             font-weight: 700;
             color: #fef3c7;
             background: rgba(245, 158, 11, 0.22);
@@ -242,53 +242,64 @@
             border-radius: 999px;
         }
         .cover-note-text {
-            font-size: 12px;
+            font-size: 11.5px;
             color: #e2e8f0;
-            line-height: 1.56;
+            line-height: 1.46;
         }
+        .cover-note-text strong { color: #fde68a; }
         .cover-note-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 7px;
-            margin-top: 2px;
+            gap: 6px;
+            margin-top: 1px;
         }
         .cover-note-item {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 6px;
-            padding: 6px 8px;
-            font-size: 11px;
+            padding: 5px 7px;
+            font-size: 10.6px;
             color: #cbd5e1;
-            line-height: 1.42;
+            line-height: 1.38;
         }
         .cover-note-item strong {
             display: block;
             color: #6ee7b7;
-            font-size: 11.2px;
+            font-size: 10.9px;
             margin-bottom: 1px;
         }
+        .cover-note-rep {
+            background: rgba(16, 185, 129, 0.11);
+            border: 1px solid rgba(110, 231, 183, 0.28);
+            border-radius: 6px;
+            padding: 5px 9px;
+            font-size: 11.2px;
+            color: #d1fae5;
+            line-height: 1.44;
+        }
+        .cover-note-rep strong { color: #6ee7b7; font-weight: 700; }
         .cover-stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 11px;
+            gap: 10px;
         }
         .stat-box {
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 9px;
-            padding: 12px 13px;
+            padding: 9px 12px;
         }
         .stat-val {
-            font-size: 18.5px;
+            font-size: 17px;
             font-weight: 800;
             color: #6ee7b7;
             line-height: 1.2;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
         .stat-lbl {
-            font-size: 11.5px;
+            font-size: 11.1px;
             color: #cbd5e1;
-            line-height: 1.45;
+            line-height: 1.38;
         }
 
         /* 通用内页头部与主体 */
@@ -1334,17 +1345,20 @@
         </div>
         <div class="cover-note">
             <div class="cover-note-hd">
-                <span class="cover-note-title">📌 核心概念释义：什么是“公路养护统计年报”？（并非单一养护业务报表）</span>
-                <span class="cover-note-badge">国家统计局批准 · 交公路表法定全口径家底</span>
+                <span class="cover-note-title">📌 核心概念释义：什么是“公路养护统计年报”？（全行业总账 × 全国省市县统一可复制）</span>
+                <span class="cover-note-badge">2008年立制（国统制〔2008〕71号）· 2010年全国统型 · 现行国统制〔2025〕25号延至2028年</span>
             </div>
             <div class="cover-note-text">
-                名称虽称“养护统计年报”（依据交通运输部与国家统计局批准的《公路养护统计调查制度》），但在实际公路管理体系中，它是<strong>覆盖全行业全口径资产与跨部门业务的总账底座</strong>——贯穿规划计划、工程技术、费收、运营、养护、农村公路、财务资产、数据统筹及应急保障全部职能条线：
+                依据交通运输部与国家统计局批准的《公路养护统计调查制度》（2006年村道入统、2008年纳入国家统计审批、2010年推行全国统一年报软件与电子地图“图数一体化”，连续运行15+年），该年报<strong>并非单一养护科室报表</strong>，而是贯穿全部职能条线的全口径总账底座：
             </div>
             <div class="cover-note-grid">
                 <div class="cover-note-item"><strong>路线与通达底座</strong><code>L21 / L22 / L23</code><br>国省道与农路里程、桩号、通达属性（规划·农路）</div>
                 <div class="cover-note-item"><strong>桥涵隧与地灾工程</strong><code>L24a–L27 / L30b</code><br>桥梁涵洞隧道、地灾点、大中修工程（工程·建设）</div>
-                <div class="cover-note-item"><strong>运营交通量与费收</strong><code>L26 / L28 / L29a / L30a</code><br>收费服务设施、交调站点、路况评定与作业（费收·养护）</div>
-                <div class="cover-note-item"><strong>资金编制与应急储备</strong><code>L30c / L31 / L32</code><br>养护资金决算、管养机构、应急物资库（财务·应急）</div>
+                <div class="cover-note-item"><strong>运营交通量与费收</strong><code>L26 / L28 / L29a / L30a</code><br>收费服务设施、交调、路况评定（费收·养护）</div>
+                <div class="cover-note-item"><strong>资金编制与应急储备</strong><code>L30c / L31 / L32</code><br>养护资金、管养机构、应急物资库（财务·应急）</div>
+            </div>
+            <div class="cover-note-rep">
+                <strong>🌐 全国可复制依据：</strong>全国所有<strong>省、市、县三级</strong>公路管理机构均按“县级填报 → 市级汇审 → 省级复核 → 部级入库”执行同一国家法定主表格式、指标口径与编码规范（覆盖国省干线及农村公路）。湖北完成全流程验证的<strong>17套国标本体与42张年报解析引擎</strong>具备跨省通用底座，仅需通过元映射层自动兼容约每3年一轮的历史版本列差异与少量省级扩展字段，即可面向全国各省、市、县规模化复制落地。
             </div>
         </div>
         <div class="cover-stats">
