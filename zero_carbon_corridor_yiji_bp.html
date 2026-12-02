@@ -676,6 +676,7 @@
             <div class="tab-bar">
                 <button class="tab-btn active" onclick="switchTab(this, 'tabA')">形态 A：独立免运维 AI 一体机（机房自带算力）</button>
                 <button class="tab-btn" onclick="switchTab(this, 'tabB')">形态 B：轻量化内网镜像 / 无 GPU 融合一体机（调市级云 DeepSeek）</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tabC')">多智能体内核：17 类 42 表 × 8 大板块 32 智能体</button>
             </div>
 
             <div id="tabA" class="tab-panel active">
@@ -712,6 +713,26 @@
                         <ul class="clean">
                             <li><strong>免除 5～10 万硬件/GPU 采购</strong>：直接以纯软件私有化镜像交付，精准承接 <strong>35 万私有化平台</strong>或 <strong>22 万一体机软件预算</strong>。</li>
                             <li><strong>100% 满足等保红线</strong>：全程在政务/交通内网 VPC 内完成 DeepSeek 调用，不接入公网 API，严守涉密路网档案安全边界。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tabC" class="tab-panel">
+                <div class="grid-2">
+                    <div class="card-dark" style="padding:12px 14px;">
+                        <div class="card-title">中枢大脑：42 张年报表 = 行业“通用通信骨架”</div>
+                        <ul class="clean">
+                            <li><strong>【1】数据统筹中枢（AGENT-数据统筹-00）</strong>：基于交通部《公路养护统计报表制度》国标 L 码主骨架，内置<strong>路线、桥梁、隧道交叉、路面技术状况、养护资产、农村公路、跨期宏观对比</strong> 7 大标准 SOP，将 42 张表转化为全域统一主键路由。</li>
+                            <li><strong>核心主键外键血缘</strong>：<code>L21 路线表</code> · <code>L24a/b 桥涵表</code> · <code>L25 隧道表</code> · <code>L27 易发地质灾害点表</code> · <code>L29a 日常路况评定表</code> · <code>L30a/b/c 养护作业/工程/资金表</code> · <code>L32 应急机具储备表</code>。</li>
+                        </ul>
+                    </div>
+                    <div class="card-emerald" style="padding:12px 14px;">
+                        <div class="card-title">“1+10+X+Y” 8 大板块 32 个专门智能体协同</div>
+                        <ul class="clean">
+                            <li><strong>工程与养护专员</strong>：<code>AGENT-工程技术-01 桥梁结构健康监测</code>、<code>AGENT-养护管理-02 路况检测评定(MQI)</code>、<code>日常养护</code>。</li>
+                            <li><strong>防灾与应急调度</strong>：<code>AGENT-运营管理-08 基础设施监测预警</code>、<code>09 防汛防灾指导</code>、<code>10 应急处置预案</code>、<code>11 路网监测与调度指挥</code>。</li>
+                            <li><strong>资金/执法/农路/法规</strong>：<code>财务资产-01 资金拨付</code>、<code>执法监督-01 隐患排查整治</code>、<code>农村公路-01</code>、<code>法规审批-01/02 大件运输与过桥评价</code>；支持 <code>L33a/b</code> 应急安全旁路跨域直报。</li>
                         </ul>
                     </div>
                 </div>
@@ -794,14 +815,14 @@
 
             <div class="flow-row">
                 <div class="flow-step">
-                    <div class="flow-time">STEP 1 · 年报底座激活</div>
-                    <div class="flow-title">17 类 42 表语义对齐</div>
-                    <p style="font-size:11.8px;">导入客户自有养护年报，【一机】智能体自动对齐国标本体、定检评定与高填方/暗涵档案，筛出重点盯防桩号。</p>
+                    <div class="flow-time">STEP 1 · 骨架锚定</div>
+                    <div class="flow-title">L21/L27 年报主键对齐</div>
+                    <p style="font-size:11.8px;">导入客户自有 17 类 42 表年报，<code>AGENT-数据统筹-00</code> 自动锚定 <code>L21 路线</code>、<code>L27 地质灾害点</code>与国标 L 码，筛出高危桩号。</p>
                 </div>
                 <div class="flow-step">
-                    <div class="flow-time">STEP 2 · 事发前 ≥30 分钟</div>
-                    <div class="flow-title">巡查触发 AI 因果定性</div>
-                    <p style="font-size:11.8px;">日常巡查或前端病害触发，耦合暴雨渗流与 49 吨重卡动载，1～2 秒完成长链条因果推演，精准预警。</p>
+                    <div class="flow-time">STEP 2 · 链式唤醒（≥30分）</div>
+                    <div class="flow-title">多智能体顺藤摸瓜协同</div>
+                    <p style="font-size:11.8px;">巡查/雨情触发后，沿外键血缘精准唤醒<code>桥梁监测</code>+<code>基础设施预警</code>+<code>路网调度</code>+<code>资金拨付</code>智能体联合定性。</p>
                 </div>
                 <div class="flow-step">
                     <div class="flow-time">STEP 3 · ≤10 秒跨端直达</div>
@@ -810,8 +831,8 @@
                 </div>
                 <div class="flow-step">
                     <div class="flow-time">STEP 4 · 零伤亡闭环</div>
-                    <div class="flow-title">清路面与年报台账回写</div>
-                    <p style="font-size:11.8px;">危险路段前方提前清空实现零伤亡，处置结果自动回写更新养护年报与“建管养”台账，形成持续迭代。</p>
+                    <div class="flow-title">清路面与 42 表台账回写</div>
+                    <p style="font-size:11.8px;">危险路段前方提前清空实现零伤亡，处置结果与 <code>L30c</code> 资金/工程台账自动回写更新，形成持续迭代。</p>
                 </div>
             </div>
 
