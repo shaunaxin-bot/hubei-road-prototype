@@ -461,7 +461,7 @@
         #p04 .grid-2 > div { min-height: 0; }
         #p06 .flow-row { margin-top: 0; }
         #p06 .flow-step { padding: 8px 10px; }
-        #p07 .slide-bd { gap: 4px; padding: 7px 24px 8px; justify-content: flex-start; }
+        #p07 .slide-bd { gap: 3px; padding: 6px 24px 7px; justify-content: flex-start; }
 
         /* 网格与卡片 */
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -727,7 +727,7 @@
         .sim-kpi { font-size: 12px; font-weight: 800; transition: all 0.25s ease; }
         .sim-kpi.pend { opacity: 0.65; font-size: 11px; }
         .sim-bp {
-            display: grid; grid-template-columns: 1fr 164px; height: 78px; background: #ffffff;
+            display: grid; grid-template-columns: 1fr 164px; height: 66px; background: #ffffff;
         }
         .sim-svg { width: 100%; height: 100%; display: block; border-right: 1px solid #e2e8f0; }
         .sim-tel {
@@ -855,10 +855,10 @@
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: 7px;
-            padding: 5px 8px;
+            padding: 4px 8px;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
             flex-shrink: 0;
         }
         .e2e-hd {
@@ -923,6 +923,17 @@
         }
         .e2e-row.is-old .e2e-arr { color: #dc2626; }
         .e2e-row.is-new .e2e-arr { color: #059669; }
+        .e2e-gis-cmp {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 3.5px solid #d97706;
+            border-radius: 5px;
+            padding: 3px 7px;
+            font-size: 9.4px;
+            color: #78350f;
+            line-height: 1.3;
+        }
+        .e2e-gis-cmp strong { color: #92400e; }
         /* 部门分组可滑动手风琴容器 */
         .dept-scroll-wrap {
             flex: 1;
@@ -2582,10 +2593,10 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>① 前日 17:30</strong><span class="sub">巡查触发档案核验</span></td>
-                        <td class="col-old">手写“局部积水”按小修留存，与竣工图、定检报告脱节。</td>
-                        <td class="col-new">工单接入<strong>【一机】</strong>对齐客户自有年报与定检档案（高填方/暗涵），定性高危并启动重点盯防。</td>
-                        <td><span class="tag">【一机】</span><span class="sub">年报+建管养底座</span></td>
+                        <td><strong>① 前日 17:30</strong><span class="sub">巡查触发语义核验</span></td>
+                        <td class="col-old">手写“局部积水”无 GIS 坐标且按小修留存，与竣工及定检脱节。</td>
+                        <td class="col-new">靠<strong>生成式 AI 语义匹配</strong>对齐年报 LRS 桩号与“高填方暗涵”档案（免坐标）。</td>
+                        <td><span class="tag">【一机】</span><span class="sub">语义匹配+年报底座</span></td>
                     </tr>
                     <tr>
                         <td><strong>② 事发前 35 分</strong><span class="sub">01:25:00 耦合研判</span></td>
@@ -2622,12 +2633,12 @@
 
             <div class="e2e-box">
                 <div class="e2e-hd">
-                    <span>💡 智能体并非新概念，核心即「端到端主动安全管控」：把原来割裂的四个环节全链串起来</span>
-                    <span class="e2e-tag">原来人工断点多 ➔ 现在数据与指令直通闭环</span>
+                    <span>💡 智能体不是新概念，就是「端到端主动安全管控」：靠年报 LRS 桩号＋生成式 AI 语义匹配在时空全链串起</span>
+                    <span class="e2e-tag">当前 GIS“一张图”做不到 ➔ 语义直接串通</span>
                 </div>
                 <div class="e2e-row is-old">
                     <div class="e2e-row-lbl">✕ 原来割裂<br>四大人工断点</div>
-                    <div class="e2e-step"><b>[原源端] 巡查积水手工留存</b>未关联 L21/L27 高填方年报</div>
+                    <div class="e2e-step"><b>[原源端] 巡查积水手工留存</b>无 GIS 坐标，未挂年报桩号</div>
                     <div class="e2e-arr">人工断点 ➔</div>
                     <div class="e2e-step"><b>[原中枢] 隐患与定检孤立</b>仅看地表，缺因果联算预判</div>
                     <div class="e2e-arr">无法推演 ➔</div>
@@ -2637,13 +2648,16 @@
                 </div>
                 <div class="e2e-row is-new">
                     <div class="e2e-row-lbl">🔗 现在串起<br>全链直通闭环</div>
-                    <div class="e2e-step"><b>① [输入端] 工单直连年报底座</b>对齐高填方/暗涵定检与动载</div>
+                    <div class="e2e-step"><b>① [输入端] AI 语义对齐年报</b>无须地图坐标，锁定暗涵桩号</div>
                     <div class="e2e-arr">数据直通 ➔</div>
-                    <div class="e2e-step"><b>② [中枢端] 雨情×49t重卡研判</b>事发前35分给出可信高危定性</div>
+                    <div class="e2e-step"><b>② [中枢端] 时空因果长链研判</b>雨情×49t重卡前35分定性高危</div>
                     <div class="e2e-arr">指令直通 ➔</div>
                     <div class="e2e-step"><b>③ [协同端] 10秒并发多方通道</b>情报板+交管+图商同屏联动</div>
                     <div class="e2e-arr">闭环直达 ➔</div>
                     <div class="e2e-step is-end"><b>④ [输出端] 提前20分清路闭环</b>0坠落0伤亡，处置回写 L30c</div>
+                </div>
+                <div class="e2e-gis-cmp">
+                    <strong>🆚 当前 GIS“一张图”为何做不到（梅大实例）：</strong>“一张图”必须按<strong>精确经纬度坐标硬叠加</strong>，面对无坐标老旧图纸与口语工单天然断开；【一机】以<strong>年报 LRS 桩号</strong>为尺，用生成式 AI 做<strong>语义匹配</strong>，把 <strong>①1～3年前“残坡积层暗涵”定检文本 ＋ ②前日17:30口语工单“局部积水” ＋ ③14天暴雨与深夜49t重卡</strong> 在时空准确串起并推导出渗流软化因果链。
                 </div>
             </div>
         </div>
