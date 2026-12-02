@@ -636,29 +636,69 @@
             display: inline-block; background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
             border-radius: 3px; padding: 0 4px; font-size: 10px; font-weight: 700;
         }
-        /* 可滑动完整 17 本体 42 表容器 */
-        .scroll-tbl-wrap {
-            max-height: 295px;
+        /* 部门分组可滑动手风琴容器 */
+        .dept-scroll-wrap {
+            max-height: 410px;
             overflow-y: auto;
-            overflow-x: auto;
-            border: 1px solid var(--line);
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .dept-scroll-wrap::-webkit-scrollbar { width: 6px; }
+        .dept-scroll-wrap::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 3px; }
+        .dept-scroll-wrap::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+        details.dept-acc {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: 7px;
-            background: #fff;
+            overflow: hidden;
+            flex-shrink: 0;
         }
-        .scroll-tbl-wrap::-webkit-scrollbar { width: 6px; height: 6px; }
-        .scroll-tbl-wrap::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 3px; }
-        .scroll-tbl-wrap::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
-        .scroll-tbl-wrap table.bp-table { margin-top: 0; font-size: 10.8px; }
-        .scroll-tbl-wrap table.bp-table thead th {
-            position: sticky;
-            top: 0;
-            z-index: 2;
-            padding: 6px 8px;
+        details.dept-acc[open] { border-color: #93c5fd; box-shadow: 0 2px 6px rgba(15,76,129,0.06); }
+        details.dept-acc summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 7px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--ink);
+            background: #ffffff;
+            user-select: none;
         }
-        .scroll-tbl-wrap table.bp-table td {
-            padding: 5px 8px;
-            line-height: 1.38;
+        details.dept-acc summary::-webkit-details-marker { display: none; }
+        details.dept-acc summary:hover { background: #f8fbff; }
+        details.dept-acc[open] summary { background: #eff6ff; border-bottom: 1px solid #dbeafe; color: var(--primary-dark); }
+        .dept-arrow { font-size: 10px; color: #64748b; transition: transform 0.15s ease; }
+        details.dept-acc[open] .dept-arrow { transform: rotate(90deg); color: var(--primary); }
+        .dept-body {
+            padding: 7px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-left: 3px solid #10b981;
+            margin: 6px 8px 8px;
+            background: #f8fafc;
+            border-radius: 0 6px 6px 0;
         }
+        .onto-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px 9px;
+            font-size: 11px;
+            line-height: 1.44;
+        }
+        .onto-item-hd { font-weight: 800; color: var(--ink); font-size: 11.5px; margin-bottom: 2px; }
+        .onto-lead { color: #92400e; font-weight: 700; font-size: 10.8px; }
+        .onto-exec { color: #334155; font-size: 10.6px; margin-top: 2px; }
+        .onto-xy { color: #64748b; font-size: 10.2px; margin-top: 2px; }
     </style>
 </head>
 <body class="present-mode">
@@ -894,146 +934,224 @@
 
             <!-- 中间双栏：左侧 牵头×执行实战解剖 / 右侧 没有这个框架的4大后果 -->
             <div class="grid-2" style="gap:12px;">
-                <!-- 左栏 -->
-                <div style="display:flex; flex-direction:column; gap:8px;">
-                    <div class="card-blue" style="padding:10px 12px;">
-                        <div class="card-title" style="margin-bottom:5px;">底座样本解剖：<code>L21（公路路线基本情况明细表）</code> 牵头与执行分工</div>
-                        <div style="background:#ffffff; border:1px solid #bfdbfe; border-radius:6px; padding:7px 10px; font-size:11.3px; line-height:1.48;">
-                            <div style="margin-bottom:4px;"><span style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; border-radius:4px; padding:1px 5px; font-weight:800; font-size:10.5px;">👑 牵头（唯一写权限核验）</span> <code>AGENT-规划计划-02_计划管理</code> <span style="color:#64748b;">（口径对齐 · 冲突消解 · 审核入库）</span></div>
-                            <div style="padding-left:10px; border-left:2px solid #93c5fd; display:flex; flex-direction:column; gap:2px; font-size:11px;">
-                                <div><span style="color:#0f4c81; font-weight:700;">🤝 执行① 规划计划-02（同牵头）</span> → 更新填报 <code>01.路段</code> · <code>02.公路排桩</code></div>
-                                <div><span style="color:#0f4c81; font-weight:700;">🤝 执行② 规划计划-04（交调融合）</span> → 更新填报 <code>03.交通量观测站点</code></div>
-                                <div><span style="color:#0f4c81; font-weight:700;">🤝 执行③ 农村公路-01（农路评价）</span> → 更新填报 <code>04.农村公路安防设施</code></div>
-                                <div><span style="color:#0f4c81; font-weight:700;">🤝 执行④ 法规审批-01（大件选线）</span> → 更新填报 <code>05.国道路线数据变更</code> <span style="color:#64748b;">+ 🏢设计院X / 🏛️自然资源&amp;交管Y</span></div>
-                            </div>
+                <!-- 左栏：按全部业务部门分组的可滑动手风琴 -->
+                <div style="display:flex; flex-direction:column; gap:7px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:800; color:var(--ink); padding:0 2px; flex-wrap:wrap; gap:6px;">
+                        <span>全量业务部门 × 17 个国标本体 × 42 张底表（+ 应急 7 表）</span>
+                        <div style="display:flex; gap:5px; align-items:center;">
+                            <button type="button" class="tab-btn" style="padding:2px 8px; font-size:10.5px;" onclick="toggleAllDepts(true)">全部展开</button>
+                            <button type="button" class="tab-btn" style="padding:2px 8px; font-size:10.5px;" onclick="toggleAllDepts(false)">全部收起</button>
+                            <span style="font-size:10.5px; color:var(--primary); background:#eff6ff; border:1px solid #bfdbfe; padding:1px 7px; border-radius:999px;">↕ 可滑动全览</span>
                         </div>
                     </div>
 
-                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:800; color:var(--ink); padding:0 2px;">
-                        <span>完整映射清单：17 个国标本体 × 42 张物理底表 × 牵头/执行智能体</span>
-                        <span style="font-size:10.5px; color:var(--primary); background:#eff6ff; border:1px solid #bfdbfe; padding:1px 7px; border-radius:999px;">↕ 上下滑动查看全表（17/17 · 42/42）</span>
-                    </div>
-                    <div class="scroll-tbl-wrap">
-                        <table class="bp-table">
-                            <thead>
-                                <tr>
-                                    <th style="width:18%;">本体 L 码</th>
-                                    <th style="width:24%;">👑 牵头智能体（写权限）</th>
-                                    <th style="width:28%;">【来源】42 张物理底表</th>
-                                    <th style="width:30%;">🤝 执行填报 + 🏢X / 🏛️Y</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>L21</strong><br><span style="color:var(--muted);">公路路线基本情况</span></td>
-                                    <td><code>规划计划-02</code><br>计划管理</td>
-                                    <td>01.路段 · 02.排桩 · 03.交调观测点 · 04.农路安防 · 05.国道路线变更</td>
-                                    <td>规划-02/04 · 农路-01 · 法规-01<br><span style="color:var(--muted);">X:设计院20 | Y:自资18·交管19</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L22</strong><br><span style="color:var(--muted);">乡镇/建制村通达</span></td>
-                                    <td><code>农村公路-01</code><br>农路养护评价</td>
-                                    <td>06.乡镇通达表 · 07.建制村通达表 · 08.自然村通达表</td>
-                                    <td>农村公路-01（多源核验）<br><span style="color:var(--muted);">X:农路管养企业12</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L23</strong><br><span style="color:var(--muted);">亚洲公路网路线</span></td>
-                                    <td><code>规划计划-02</code><br>计划管理</td>
-                                    <td>09.亚洲公路网路线明细</td>
-                                    <td>规划计划-02<br><span style="color:var(--muted);">X:设计院20 | Y:自资18·交管19</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L24a</strong><br><span style="color:var(--muted);">公路桥梁基本情况</span></td>
-                                    <td><code>工程技术-01</code><br>桥梁健康监测</td>
-                                    <td>10.桥梁 · 11.农村桥梁</td>
-                                    <td>工程-01 · 农路-01 · 建设-01<br><span style="color:var(--muted);">X:专检测14·设备21 | Y:应急厅17</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L24b</strong><br><span style="color:var(--muted);">公路涵洞明细表</span></td>
-                                    <td><code>工程技术-02</code><br>养护工程管控</td>
-                                    <td>12.公路涵洞</td>
-                                    <td>工程技术-02<br><span style="color:var(--muted);">X:高速运营11·养护施工15</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L25</strong><br><span style="color:var(--muted);">公路隧道基本情况</span></td>
-                                    <td><code>工程技术-03</code><br>隧道健康监测</td>
-                                    <td>13.隧道</td>
-                                    <td>工程技术-03<br><span style="color:var(--muted);">X:专检测14·设备21 | Y:应急厅17</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L26</strong><br><span style="color:var(--muted);">沿线服务收费设施</span></td>
-                                    <td><code>费收-01</code><br>收费管理</td>
-                                    <td>14.沿线服务设施 · 15.收费站 · 16.服务区 · 17.高速出入口</td>
-                                    <td>费收-01 · 运营管理-02<br><span style="color:var(--muted);">X:高速运营11·养护施工15</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L27</strong><br><span style="color:var(--muted);">地质灾害点明细</span></td>
-                                    <td><code>工程技术-04</code><br>边坡健康监测</td>
-                                    <td>18.地质灾害 · 19.灾毁-桥 · 20.灾毁-全省线 · 21.灾毁-农路</td>
-                                    <td>工程-04 · 地灾预警-05<br><span style="color:var(--muted);">X:高速11·应急13·检测14 | Y:气象16·应急17·自资18</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L28</strong><br><span style="color:var(--muted);">交通量及沿线设施</span></td>
-                                    <td><code>养护管理-03</code><br>日常养护</td>
-                                    <td>22. 06交通设施</td>
-                                    <td>养护管理-03<br><span style="color:var(--muted);">X:高速运营11·专检测14</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L29a</strong><br><span style="color:var(--muted);">日常路况评定明细</span></td>
-                                    <td><code>养护管理-02</code><br>路况检测评定</td>
-                                    <td>23. 12-1路况明细-全省干线 · 24. 12-2抽检明细-农路</td>
-                                    <td>养护-02 · 运营-06（路网监督）<br><span style="color:var(--muted);">X:AI巡检服务商22 | Y:交管19</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L30a</strong><br><span style="color:var(--muted);">公路养护作业统计</span></td>
-                                    <td><code>养护管理-03</code><br>日常养护</td>
-                                    <td>25. 13-1日常养护作业</td>
-                                    <td>养护管理-03<br><span style="color:var(--muted);">X:养护施工企业15</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L30b</strong><br><span style="color:var(--muted);">公路养护工程统计</span></td>
-                                    <td><code>工程技术-02</code><br>养护工程管控</td>
-                                    <td>26. 13-2季报 · 27. 13-3高速 · 28. 13-4国省道 · 29. 13-5农路</td>
-                                    <td>工程-02 · 建设市场-02<br><span style="color:var(--muted);">X:养护施工企业15</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L30c</strong><br><span style="color:var(--muted);">公路养护资金统计</span></td>
-                                    <td><code>财务资产-01</code><br>资金拨付管理</td>
-                                    <td>30. 14-1资金投入 · 31. 14-2国省道 · 32. 14-3农路</td>
-                                    <td>财务资产-01<br><span style="color:var(--muted);">X:养护施工企业15</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L31a</strong><br><span style="color:var(--muted);">高速管养单位属性</span></td>
-                                    <td><code>数据统筹-01</code><br>年报主骨架</td>
-                                    <td>33. 15-1高速管养单位</td>
-                                    <td>数据统筹-01<br><span style="color:var(--muted);">X:应急13 | Y:气象16·应急17</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L31b</strong><br><span style="color:var(--muted);">国省干线管养单位</span></td>
-                                    <td><code>数据统筹-01</code><br>数据治理</td>
-                                    <td>34. 15-2干线 · 35. 15-3职工 · 36. 15-4农路岗位 · 37.乡镇属性</td>
-                                    <td>数据统筹-01 · 法规审批-02<br><span style="color:var(--muted);">X:应急13 | Y:气象16·应急17</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L31c</strong><br><span style="color:var(--muted);">农村公路管养单位</span></td>
-                                    <td><code>农村公路-02</code><br>农路智慧监管</td>
-                                    <td>38. 15-5路长制 · 39.建制村属性 · 40.自然村属性</td>
-                                    <td>农村公路-02<br><span style="color:var(--muted);">X:应急13 | Y:气象16·应急17</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>L32</strong><br><span style="color:var(--muted);">应急储备库及队伍</span></td>
-                                    <td><code>运营管理-03</code><br>出行信息服务</td>
-                                    <td>41. 16-1高速应急物资 · 42. 16-2普通公路应急</td>
-                                    <td>运营-03 · 运营-07（救援队伍）<br><span style="color:var(--muted);">X:应急13 | Y:应急厅17</span></td>
-                                </tr>
-                                <tr style="background:#fffbeb;">
-                                    <td><strong>扩展 L33a-g</strong><br><span style="color:#92400e;">安全应急7专题</span></td>
-                                    <td><code>应急管理厅</code><br>7大直属专责处</td>
-                                    <td>43.减灾 · 44.危化 · 45.矿山 · 46.工贸 · 47.防汛 · 48.火灾 · 49.地灾</td>
-                                    <td>责任中心 + 运营08/11·工程05<br><span style="color:#92400e;">X:保险25·危运24 | Y:气象·交管·自资</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
+                    <div class="dept-scroll-wrap" id="deptScrollWrap">
+                        <!-- 1. 规划计划 -->
+                        <details class="dept-acc" open>
+                            <summary><span>📊 规划计划（2 表 · 6 张底表）</span><span class="dept-arrow">▶</span></summary>
+                            <div class="dept-body">
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L21（公路路线基本情况明细表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-规划计划-02_计划管理</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>规划计划-02</code>（01.路段｜02.公路排桩）· <code>规划计划-04_交调融合</code>（03.交通量观测站点）· <code>农村公路-01</code>（04.农路安防）· <code>法规审批-01_大件选线</code>（05.国道路线变更）</div>
+                                    <div class="onto-xy">🏢 X: <code>企业-20_设计与科研院所</code> ｜ 🏛️ Y: <code>外部-18_自然资源厅</code> · <code>外部-19_公安交管局</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L23（亚洲公路网路线明细表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-规划计划-02_计划管理</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>规划计划-02</code>（09.亚洲公路网路线明细）</div>
+                                    <div class="onto-xy">🏢 X: <code>企业-20_设计与科研院所</code> ｜ 🏛️ Y: <code>自然资源厅18</code> · <code>公安交管局19</code></div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 2. 农村公路 -->
+                        <details class="dept-acc">
+                            <summary><span>🌾 农村公路（2 表 · 6 张底表）</span><span class="dept-arrow">▶</span></summary>
+                            <div class="dept-body">
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L22（乡镇/建制村/自然村通达及属性表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-农村公路-01_农村公路养护管理评价</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>农村公路-01</code>（06.乡镇通达表｜07.建制村通达表｜08.自然村通达表）</div>
+                                    <div class="onto-xy">🏢 X: <code>企业-12_农路管养企业</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L31c（农村公路管养单位属性表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-农村公路-02_农村公路智慧监管监督</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>农村公路-02</code>（38.15-5路长制执行表｜39.建制村属性｜40.自然村属性）</div>
+                                    <div class="onto-xy">🏢 X: <code>企业-13_应急处置服务中心</code> ｜ 🏛️ Y: <code>气象局16</code> · <code>应急管理厅17</code></div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 3. 工程技术 -->
+                        <details class="dept-acc">
+                            <summary><span>🏗️ 工程技术（5 表 · 12 张底表）</span><span class="dept-arrow">▶</span></summary>
+                            <div class="dept-body">
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L24a（公路桥梁基本情况明细表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-工程技术-01_桥梁结构健康监测</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>工程技术-01</code> · <code>农村公路-01</code> · <code>建设市场-01_招投标管理</code>（10.桥梁｜11.农村桥梁）</div>
+                                    <div class="onto-xy">🏢 X: <code>专检测企业14</code> · <code>监测设备厂商21</code> ｜ 🏛️ Y: <code>应急管理厅17</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L24b（公路涵洞明细表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-工程技术-02_养护工程智能管控</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>工程技术-02</code>（12.公路涵洞）</div>
+                                    <div class="onto-xy">🏢 X: <code>高速运营企业11</code> · <code>养护施工企业15</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L25（公路隧道基本情况明细表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-工程技术-03_隧道结构健康监测</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>工程技术-03</code>（13.隧道）</div>
+                                    <div class="onto-xy">🏢 X: <code>专检测企业14</code> · <code>监测设备厂商21</code> ｜ 🏛️ Y: <code>应急管理厅17</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L27（地质灾害点明细表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-工程技术-04_边坡结构健康监测</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>工程技术-04</code> · <code>工程技术-05_地灾预警</code>（18.地质灾害｜19.11-1桥灾毁｜20.11-2干线灾毁｜21.11-3农路灾毁）</div>
+                                    <div class="onto-xy">🏢 X: <code>高速11·应急13·检测14</code> ｜ 🏛️ Y: <code>气象局16</code> · <code>应急厅17</code> · <code>自然资源厅18</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L30b（公路养护工程统计表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-工程技术-02_养护工程智能管控</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>工程技术-02</code> · <code>建设市场-02_初步设计审查</code>（26.13-2季报｜27.13-3高速｜28.13-4国省道｜29.13-5农路）</div>
+                                    <div class="onto-xy">🏢 X: <code>企业-15_养护施工企业</code></div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 4. 费收 -->
+                        <details class="dept-acc">
+                            <summary><span>💳 费收（1 表 · 4 张底表）</span><span class="dept-arrow">▶</span></summary>
+                            <div class="dept-body">
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L26（公路沿线服务及收费设施明细表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-费收-01_收费管理</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>费收-01</code> · <code>运营管理-02_服务区监督整治</code>（14.沿线服务设施｜15.收费站｜16.服务区｜17.高速出入口）</div>
+                                    <div class="onto-xy">🏢 X: <code>高速运营企业11</code> · <code>养护施工企业15</code></div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 5. 养护管理 -->
+                        <details class="dept-acc">
+                            <summary><span>🛠️ 养护管理（3 表 · 4 张底表）</span><span class="dept-arrow">▶</span></summary>
+                            <div class="dept-body">
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L28（交通量及沿线设施汇总表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-养护管理-03_日常养护</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>养护管理-03</code>（22. 06交通设施）</div>
+                                    <div class="onto-xy">🏢 X: <code>高速运营企业11</code> · <code>专检测企业14</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L29a（日常路况评定明细表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-养护管理-02_路况检测评定</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>养护管理-02</code> · <code>运营管理-06_路网监督</code>（23.12-1全省干线路况明细｜24.12-2农路抽检明细）</div>
+                                    <div class="onto-xy">🏢 X: <code>企业-22_AI自动巡检服务商</code> ｜ 🏛️ Y: <code>外部-19_公安交管局</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L30a（公路养护作业统计表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-养护管理-03_日常养护</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>养护管理-03</code>（25.13-1日常养护作业）</div>
+                                    <div class="onto-xy">🏢 X: <code>企业-15_养护施工企业</code></div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 6. 财务资产 -->
+                        <details class="dept-acc">
+                            <summary><span>💰 财务资产（1 表 · 3 张底表）</span><span class="dept-arrow">▶</span></summary>
+                            <div class="dept-body">
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L30c（公路养护资金统计表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-财务资产-01_资金拨付管理</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>财务资产-01</code>（30.14-1养护资金投入｜31.14-2国省道｜32.14-3农路）</div>
+                                    <div class="onto-xy">🏢 X: <code>企业-15_养护施工企业</code></div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 7. 数据统筹 -->
+                        <details class="dept-acc">
+                            <summary><span>🧭 数据统筹（2 表 · 5 张底表）</span><span class="dept-arrow">▶</span></summary>
+                            <div class="dept-body">
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L31a（高速公路管养单位属性表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-数据统筹-01_数据治理（年报主骨架）</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>数据统筹-01</code>（33.15-1高速管养单位）</div>
+                                    <div class="onto-xy">🏢 X: <code>应急处置服务中心13</code> ｜ 🏛️ Y: <code>气象局16</code> · <code>应急管理厅17</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L31b（国省干线公路管养单位属性表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-数据统筹-01_数据治理</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>数据统筹-01</code> · <code>法规审批-02_过桥快速评价</code>（34.15-2干线管养｜35.15-3机构职工｜36.15-4农路岗位｜37.乡镇属性）</div>
+                                    <div class="onto-xy">🏢 X: <code>应急处置服务中心13</code> ｜ 🏛️ Y: <code>气象局16</code> · <code>应急管理厅17</code></div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 8. 运营管理 -->
+                        <details class="dept-acc">
+                            <summary><span>🚦 运营管理（1 表 · 2 张底表）</span><span class="dept-arrow">▶</span></summary>
+                            <div class="dept-body">
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L32（公路应急机具储备库及应急队伍明细表）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-运营管理-03_出行信息服务</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>运营管理-03</code> · <code>运营管理-07_救援队伍管理</code>（41.16-1高速应急物资｜42.16-2普通公路应急）</div>
+                                    <div class="onto-xy">🏢 X: <code>应急处置服务中心13</code> ｜ 🏛️ Y: <code>外部-17_应急管理厅</code></div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- 9. 应急（扩展7专题） -->
+                        <details class="dept-acc">
+                            <summary><span>🚨 应急管理扩展（7 表 · 安全旁路协同）</span><span class="dept-arrow">▶</span></summary>
+                            <div class="dept-body">
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L33a（自然灾害风控与综合减灾专题）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-应急-应急管理厅_风险监测和综合减灾处</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>AGENT-数据统筹-安全生产责任数据运营中心</code>（43.综合减灾与风险监测）</div>
+                                    <div class="onto-xy">🏢 X: <code>保险25·施工15·高速11·设备21·培训26</code> ｜ 🏛️ Y: <code>气象16</code> · <code>运营08_预警</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L33b（危险化学品安全监管专题）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-应急-应急管理厅_危险化学品安全监督管理处</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>AGENT-数据统筹-安全生产责任数据运营中心</code>（44.危险化学品监管）</div>
+                                    <div class="onto-xy">🏢 X: <code>保险25·危运车队24·高速11·培训26</code> ｜ 🏛️ Y: <code>交管19</code> · <code>执法监督01</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L33c（非煤矿山安全监管专题）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-应急-应急管理厅_非煤矿山安全监管处</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>AGENT-数据统筹-安全生产责任数据运营中心</code>（45.非煤矿山安全台账）</div>
+                                    <div class="onto-xy">🏢 X: <code>保险25·危大工程23·高速11·培训26</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L33d（工贸安全监管专题）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-应急-应急管理厅_工贸安全监管处</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>AGENT-数据统筹-安全生产责任数据运营中心</code>（46.工贸企业监管台账）</div>
+                                    <div class="onto-xy">🏢 X: <code>保险25·危大工程23·应急13·培训26</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L33e（防汛抗旱专题）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-应急-应急管理厅_防汛抗旱处</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>AGENT-数据统筹-安全生产责任数据运营中心</code>（47.防汛抗旱调度台账）</div>
+                                    <div class="onto-xy">🏢 X: <code>保险25·应急13·高速11·培训26</code> ｜ 🏛️ Y: <code>气象16·自资18·运营11_指挥调度</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L33f（火灾防治救援专题）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-应急-应急管理厅_火灾防治救援管理处</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>AGENT-数据统筹-安全生产责任数据运营中心</code>（48.火灾防治救援台账）</div>
+                                    <div class="onto-xy">🏢 X: <code>保险25·施工15·高速11·应急13·培训26</code> ｜ 🏛️ Y: <code>气象局16</code></div>
+                                </div>
+                                <div class="onto-item">
+                                    <div class="onto-item-hd">L33g（地震和地质灾害救援专题）</div>
+                                    <div class="onto-lead">👑 牵头：<code>AGENT-应急-应急管理厅_地震和地质灾害救援处</code></div>
+                                    <div class="onto-exec">🤝 执行：<code>AGENT-数据统筹-安全生产责任数据运营中心</code>（49.地震地质灾害救援表）</div>
+                                    <div class="onto-xy">🏢 X: <code>保险25·检测14·高速11·应急13·培训26</code> ｜ 🏛️ Y: <code>自资18·工程05·运营11</code></div>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                 </div>
 
@@ -1482,6 +1600,13 @@
         const bd = bar.parentElement;
         bd.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
         document.getElementById(panelId).classList.add('active');
+    }
+
+    function toggleAllDepts(expand) {
+        document.querySelectorAll('#deptScrollWrap details.dept-acc').forEach(d => {
+            if (expand) d.setAttribute('open', '');
+            else d.removeAttribute('open');
+        });
     }
 
     function setCurrentSlide(idx) {
