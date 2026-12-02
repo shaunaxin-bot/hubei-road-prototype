@@ -636,6 +636,29 @@
             display: inline-block; background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
             border-radius: 3px; padding: 0 4px; font-size: 10px; font-weight: 700;
         }
+        /* 可滑动完整 17 本体 42 表容器 */
+        .scroll-tbl-wrap {
+            max-height: 295px;
+            overflow-y: auto;
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #fff;
+        }
+        .scroll-tbl-wrap::-webkit-scrollbar { width: 6px; height: 6px; }
+        .scroll-tbl-wrap::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 3px; }
+        .scroll-tbl-wrap::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+        .scroll-tbl-wrap table.bp-table { margin-top: 0; font-size: 10.8px; }
+        .scroll-tbl-wrap table.bp-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            padding: 6px 8px;
+        }
+        .scroll-tbl-wrap table.bp-table td {
+            padding: 5px 8px;
+            line-height: 1.38;
+        }
     </style>
 </head>
 <body class="present-mode">
@@ -886,42 +909,132 @@
                         </div>
                     </div>
 
-                    <table class="bp-table" style="margin-top:0; font-size:11px;">
-                        <thead>
-                            <tr>
-                                <th style="width:18%;">本体 L 码</th>
-                                <th style="width:31%;">👑 牵头智能体（核验入库）</th>
-                                <th style="width:51%;">🤝 执行填报智能体 + X/Y（来源底表）</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>L24a 桥梁</strong></td>
-                                <td><code>工程技术-01</code> 桥梁监测</td>
-                                <td>桥梁/农路-01/建设-01 + 专检测·设备商X（<code>10.桥梁/11.农桥</code>）</td>
-                            </tr>
-                            <tr>
-                                <td><strong>L27 地灾</strong></td>
-                                <td><code>工程技术-04</code> 边坡监测</td>
-                                <td>边坡-04/地灾预警-05 + 气象/应急/自资Y（<code>18.地灾/19-21灾毁</code>）</td>
-                            </tr>
-                            <tr>
-                                <td><strong>L29a 路况</strong></td>
-                                <td><code>养护管理-02</code> 路况评定</td>
-                                <td>路况评定-02/路网监督-06 + <strong>AI巡检商X</strong>（<code>23-24路况明细</code>）</td>
-                            </tr>
-                            <tr>
-                                <td><strong>L30c 资金</strong></td>
-                                <td><code>财务资产-01</code> 资金拨付</td>
-                                <td>财务资产-01 + 养护施工企业X（<code>30-32养护资金投入</code>）</td>
-                            </tr>
-                            <tr>
-                                <td><strong>L32 / L33</strong></td>
-                                <td><code>运营-03</code> / <code>应急管理厅</code></td>
-                                <td>救援队伍-07 / 责任中心 + <code>L33</code> 安全旁路直报保险·交管</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:800; color:var(--ink); padding:0 2px;">
+                        <span>完整映射清单：17 个国标本体 × 42 张物理底表 × 牵头/执行智能体</span>
+                        <span style="font-size:10.5px; color:var(--primary); background:#eff6ff; border:1px solid #bfdbfe; padding:1px 7px; border-radius:999px;">↕ 上下滑动查看全表（17/17 · 42/42）</span>
+                    </div>
+                    <div class="scroll-tbl-wrap">
+                        <table class="bp-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:18%;">本体 L 码</th>
+                                    <th style="width:24%;">👑 牵头智能体（写权限）</th>
+                                    <th style="width:28%;">【来源】42 张物理底表</th>
+                                    <th style="width:30%;">🤝 执行填报 + 🏢X / 🏛️Y</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>L21</strong><br><span style="color:var(--muted);">公路路线基本情况</span></td>
+                                    <td><code>规划计划-02</code><br>计划管理</td>
+                                    <td>01.路段 · 02.排桩 · 03.交调观测点 · 04.农路安防 · 05.国道路线变更</td>
+                                    <td>规划-02/04 · 农路-01 · 法规-01<br><span style="color:var(--muted);">X:设计院20 | Y:自资18·交管19</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L22</strong><br><span style="color:var(--muted);">乡镇/建制村通达</span></td>
+                                    <td><code>农村公路-01</code><br>农路养护评价</td>
+                                    <td>06.乡镇通达表 · 07.建制村通达表 · 08.自然村通达表</td>
+                                    <td>农村公路-01（多源核验）<br><span style="color:var(--muted);">X:农路管养企业12</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L23</strong><br><span style="color:var(--muted);">亚洲公路网路线</span></td>
+                                    <td><code>规划计划-02</code><br>计划管理</td>
+                                    <td>09.亚洲公路网路线明细</td>
+                                    <td>规划计划-02<br><span style="color:var(--muted);">X:设计院20 | Y:自资18·交管19</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L24a</strong><br><span style="color:var(--muted);">公路桥梁基本情况</span></td>
+                                    <td><code>工程技术-01</code><br>桥梁健康监测</td>
+                                    <td>10.桥梁 · 11.农村桥梁</td>
+                                    <td>工程-01 · 农路-01 · 建设-01<br><span style="color:var(--muted);">X:专检测14·设备21 | Y:应急厅17</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L24b</strong><br><span style="color:var(--muted);">公路涵洞明细表</span></td>
+                                    <td><code>工程技术-02</code><br>养护工程管控</td>
+                                    <td>12.公路涵洞</td>
+                                    <td>工程技术-02<br><span style="color:var(--muted);">X:高速运营11·养护施工15</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L25</strong><br><span style="color:var(--muted);">公路隧道基本情况</span></td>
+                                    <td><code>工程技术-03</code><br>隧道健康监测</td>
+                                    <td>13.隧道</td>
+                                    <td>工程技术-03<br><span style="color:var(--muted);">X:专检测14·设备21 | Y:应急厅17</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L26</strong><br><span style="color:var(--muted);">沿线服务收费设施</span></td>
+                                    <td><code>费收-01</code><br>收费管理</td>
+                                    <td>14.沿线服务设施 · 15.收费站 · 16.服务区 · 17.高速出入口</td>
+                                    <td>费收-01 · 运营管理-02<br><span style="color:var(--muted);">X:高速运营11·养护施工15</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L27</strong><br><span style="color:var(--muted);">地质灾害点明细</span></td>
+                                    <td><code>工程技术-04</code><br>边坡健康监测</td>
+                                    <td>18.地质灾害 · 19.灾毁-桥 · 20.灾毁-全省线 · 21.灾毁-农路</td>
+                                    <td>工程-04 · 地灾预警-05<br><span style="color:var(--muted);">X:高速11·应急13·检测14 | Y:气象16·应急17·自资18</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L28</strong><br><span style="color:var(--muted);">交通量及沿线设施</span></td>
+                                    <td><code>养护管理-03</code><br>日常养护</td>
+                                    <td>22. 06交通设施</td>
+                                    <td>养护管理-03<br><span style="color:var(--muted);">X:高速运营11·专检测14</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L29a</strong><br><span style="color:var(--muted);">日常路况评定明细</span></td>
+                                    <td><code>养护管理-02</code><br>路况检测评定</td>
+                                    <td>23. 12-1路况明细-全省干线 · 24. 12-2抽检明细-农路</td>
+                                    <td>养护-02 · 运营-06（路网监督）<br><span style="color:var(--muted);">X:AI巡检服务商22 | Y:交管19</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L30a</strong><br><span style="color:var(--muted);">公路养护作业统计</span></td>
+                                    <td><code>养护管理-03</code><br>日常养护</td>
+                                    <td>25. 13-1日常养护作业</td>
+                                    <td>养护管理-03<br><span style="color:var(--muted);">X:养护施工企业15</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L30b</strong><br><span style="color:var(--muted);">公路养护工程统计</span></td>
+                                    <td><code>工程技术-02</code><br>养护工程管控</td>
+                                    <td>26. 13-2季报 · 27. 13-3高速 · 28. 13-4国省道 · 29. 13-5农路</td>
+                                    <td>工程-02 · 建设市场-02<br><span style="color:var(--muted);">X:养护施工企业15</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L30c</strong><br><span style="color:var(--muted);">公路养护资金统计</span></td>
+                                    <td><code>财务资产-01</code><br>资金拨付管理</td>
+                                    <td>30. 14-1资金投入 · 31. 14-2国省道 · 32. 14-3农路</td>
+                                    <td>财务资产-01<br><span style="color:var(--muted);">X:养护施工企业15</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L31a</strong><br><span style="color:var(--muted);">高速管养单位属性</span></td>
+                                    <td><code>数据统筹-01</code><br>年报主骨架</td>
+                                    <td>33. 15-1高速管养单位</td>
+                                    <td>数据统筹-01<br><span style="color:var(--muted);">X:应急13 | Y:气象16·应急17</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L31b</strong><br><span style="color:var(--muted);">国省干线管养单位</span></td>
+                                    <td><code>数据统筹-01</code><br>数据治理</td>
+                                    <td>34. 15-2干线 · 35. 15-3职工 · 36. 15-4农路岗位 · 37.乡镇属性</td>
+                                    <td>数据统筹-01 · 法规审批-02<br><span style="color:var(--muted);">X:应急13 | Y:气象16·应急17</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L31c</strong><br><span style="color:var(--muted);">农村公路管养单位</span></td>
+                                    <td><code>农村公路-02</code><br>农路智慧监管</td>
+                                    <td>38. 15-5路长制 · 39.建制村属性 · 40.自然村属性</td>
+                                    <td>农村公路-02<br><span style="color:var(--muted);">X:应急13 | Y:气象16·应急17</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L32</strong><br><span style="color:var(--muted);">应急储备库及队伍</span></td>
+                                    <td><code>运营管理-03</code><br>出行信息服务</td>
+                                    <td>41. 16-1高速应急物资 · 42. 16-2普通公路应急</td>
+                                    <td>运营-03 · 运营-07（救援队伍）<br><span style="color:var(--muted);">X:应急13 | Y:应急厅17</span></td>
+                                </tr>
+                                <tr style="background:#fffbeb;">
+                                    <td><strong>扩展 L33a-g</strong><br><span style="color:#92400e;">安全应急7专题</span></td>
+                                    <td><code>应急管理厅</code><br>7大直属专责处</td>
+                                    <td>43.减灾 · 44.危化 · 45.矿山 · 46.工贸 · 47.防汛 · 48.火灾 · 49.地灾</td>
+                                    <td>责任中心 + 运营08/11·工程05<br><span style="color:#92400e;">X:保险25·危运24 | Y:气象·交管·自资</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 <!-- 右栏：没有这个框架会有什么致命后果 -->
