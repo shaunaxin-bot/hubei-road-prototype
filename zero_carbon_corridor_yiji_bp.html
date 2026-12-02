@@ -913,6 +913,83 @@
         .onto-lead { color: #92400e; font-weight: 700; font-size: 10.8px; }
         .onto-exec { color: #334155; font-size: 10.6px; margin-top: 2px; }
         .onto-xy { color: #64748b; font-size: 10.2px; margin-top: 2px; }
+        .p04-tab-btn {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #475569;
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-size: 10.3px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .p04-tab-btn.active {
+            background: #0f4c81;
+            color: #ffffff;
+            border-color: #0f4c81;
+        }
+        .kb-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 3.5px solid #2563eb;
+            border-radius: 7px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .kb-card.is-flood { border-left-color: #059669; }
+        .kb-card.is-bypass { border-left-color: #d97706; }
+        .kb-card-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .kb-card-title { font-size: 11.4px; font-weight: 800; color: #0f172a; }
+        .kb-badge {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #1d4ed8;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+        .kb-badge.green { color: #065f46; background: #ecfdf5; border-color: #a7f3d0; }
+        .kb-badge.amber { color: #92400e; background: #fffbeb; border-color: #fde68a; }
+        .kb-mini-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10.2px;
+        }
+        .kb-mini-tbl th {
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 800;
+            text-align: left;
+            padding: 4px 6px;
+            border: 1px solid #e2e8f0;
+        }
+        .kb-mini-tbl td {
+            padding: 4px 6px;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+            line-height: 1.38;
+            vertical-align: top;
+        }
+        .kb-redline {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 5px;
+            padding: 5px 8px;
+            font-size: 10.2px;
+            color: #991b1b;
+            line-height: 1.42;
+        }
 
         /* P05 高质量数据应用前台（08 公路智搜 × 09 公路决策） */
         .hq-pipe-bar {
@@ -1662,7 +1739,7 @@
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P04</span>
-                <h2 class="slide-title">为什么【年报智能体】是上层智能体的唯一地基？（17 类 42 表 × 牵头与执行分工）</h2>
+                <h2 class="slide-title">为什么【年报智能体】是上层智能体的唯一地基？（表骨架 × 知识库规则流程）</h2>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
                 <a href="./business_model_aip_demo.html" target="_blank" style="font-size:11px; font-weight:700; color:#0f4c81; background:#eff6ff; border:1px solid #bfdbfe; padding:3px 9px; border-radius:999px; text-decoration:none;">体验数据本体 AIP 交互原型 ↗</a>
@@ -1673,8 +1750,8 @@
             <!-- 顶部：地基支撑上层两大智能体 -->
             <div style="background:linear-gradient(90deg, #0b1120 0%, #112a24 100%); color:#e2e8f0; border-radius:8px; padding:9px 14px; margin-bottom:0; flex-shrink:0; display:grid; grid-template-columns:1.25fr auto 1fr; gap:10px; align-items:center;">
                 <div>
-                    <div style="font-size:12px; font-weight:800; color:#6ee7b7; margin-bottom:3px;">地基层 · 年报智能体（AGENT-数据统筹-00）搭起 LRS 桩号与业务逻辑骨架</div>
-                    <div style="font-size:11.3px; line-height:1.45;">年报本体（<code>L21–L32</code>）遵循 <strong>LRS 桩号体系</strong>（与“一张图”完全匹配而无笨重 GIS 数据，是 <strong>AI 因果链</strong>理想数据源及整合 <strong>CPMS / CBMS / 交通量</strong>的业务逻辑基座），并由<strong>【牵头智能体 👑】×【执行智能体 🤝 + 企事业 X】</strong>分工核验入库，确保<strong>每条输出数据均经更新验证</strong>。</div>
+                    <div style="font-size:12px; font-weight:800; color:#6ee7b7; margin-bottom:3px;">地基层 · 年报智能体：不是简单 SQL 连表，而是“表骨架 × 知识规则流程”双驱动</div>
+                    <div style="font-size:11.2px; line-height:1.44;">年报（<code>L21–L32</code>）遵循 LRS 桩号体系并整合 CPMS/CBMS/交调；每次调度除<strong>【牵头👑×执行🤝】更新验证</strong>外，还强受后台<strong>《业务规则库》（三类桩号/口径）与《协同场景库》（如防汛分级与红线）</strong>约束。</div>
                 </div>
                 <div style="font-size:18px; font-weight:900; color:#6ee7b7; text-align:center;">➔</div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -1691,14 +1768,19 @@
 
             <!-- 中间双栏：左侧 牵头×执行实战解剖 / 右侧 没有这个框架的4大后果 -->
             <div class="grid-2" style="gap:12px;">
-                <!-- 左栏：按全部业务部门分组的可滑动手风琴 -->
+                <!-- 左栏：按全部业务部门分组的可滑动手风琴 / 后台知识库流程定义切换 -->
                 <div style="display:flex; flex-direction:column; gap:7px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:800; color:var(--ink); padding:0 2px; flex-wrap:wrap; gap:6px;">
-                        <span>全量业务部门 × 17 个国标本体 × 42 张底表（+ 应急 7 表）</span>
-                        <div style="display:flex; gap:5px; align-items:center;">
-                            <button type="button" class="tab-btn" style="padding:2px 8px; font-size:10.5px;" onclick="toggleAllDepts(true)">全部展开</button>
-                            <button type="button" class="tab-btn" style="padding:2px 8px; font-size:10.5px;" onclick="toggleAllDepts(false)">全部收起</button>
-                            <span style="font-size:10.5px; color:var(--primary); background:#eff6ff; border:1px solid #bfdbfe; padding:1px 7px; border-radius:999px;">↕ 可滑动全览</span>
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:800; color:var(--ink); padding:0 2px; flex-wrap:nowrap; gap:4px;">
+                        <div style="display:flex; gap:4px; align-items:center;">
+                            <button type="button" class="p04-tab-btn active" id="p04TabTables" onclick="switchP04LeftTab('tables')">📊 17类42表骨架</button>
+                            <button type="button" class="p04-tab-btn" id="p04TabKb" onclick="switchP04LeftTab('kb')">📖 知识库流程定义（三类桩号/防汛）</button>
+                        </div>
+                        <div style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
+                            <span id="p04TableCtrls" style="display:inline-flex; gap:3px;">
+                                <button type="button" class="tab-btn" style="padding:2px 6px; font-size:9.8px; white-space:nowrap;" onclick="toggleAllDepts(true)">全部展开</button>
+                                <button type="button" class="tab-btn" style="padding:2px 6px; font-size:9.8px; white-space:nowrap;" onclick="toggleAllDepts(false)">全部收起</button>
+                            </span>
+                            <span style="font-size:9.8px; color:var(--primary); background:#eff6ff; border:1px solid #bfdbfe; padding:1px 6px; border-radius:999px; white-space:nowrap;">↕ 可滑动</span>
                         </div>
                     </div>
 
@@ -1910,6 +1992,88 @@
                             </div>
                         </details>
                     </div>
+
+                    <!-- 后台知识库规则与流程定义（默认隐藏，切换 Tab 显示） -->
+                    <div class="dept-scroll-wrap" id="kbDefScrollWrap" style="display:none;">
+                        <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:6px 9px; font-size:10.5px; color:#1e3a8a; line-height:1.44; flex-shrink:0;">
+                            <strong>🧠 为何不是简单的 SQL 表关联？</strong> 42 张表仅提供空间与资产外键协议；真正决定“算得对、调得动、可签批”的，是后台知识库预置的<strong>业务口径规则（RuleEngine）</strong>与<strong>协同流程剧本（WorkflowBuilder）</strong>。
+                        </div>
+
+                        <div class="kb-card">
+                            <div class="kb-card-hd">
+                                <span class="kb-card-title">📐 规则库定义①：里程“三口径”与跨参考系三类桩号规则</span>
+                                <span class="kb-badge">02_RuleEngine / 里程计算综合业务口径</span>
+                            </div>
+                            <table class="kb-mini-tbl">
+                                <thead>
+                                    <tr><th style="width:24%;">口径/桩号类型</th><th style="width:38%;">底层表与知识规则约束</th><th style="width:38%;">若只连表不读规则的必错风险</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>① 物理在册桩号</strong></td>
+                                        <td><code>L21</code> 全量里程累加（含城建与借线重叠，如 G107=<code>325.023km</code>，断链跨度 <code>K0~K332.964</code>）</td>
+                                        <td>混淆断链跳变与物理里程，误用总里程直接替代拨款口径</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>② 法定实际管养</strong></td>
+                                        <td>强制扣减 <code>col22=城建段</code> 与 <code>col25=重叠借线</code>（重叠部分不重复扣，G107=<code>296.556km</code>）</td>
+                                        <td>城建重叠段双重扣除或漏扣，导致养护资金预算测算失真</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>③ 检测双幅与对齐</strong></td>
+                                        <td><code>L29a</code> 强制 <code>WHERE 检测方向 IN ('双向','上行')</code>；实测桩号经<strong>共线重定向→沙箱隔离→人工审批</strong>四步写库</td>
+                                        <td>分离式双幅上下行重复累加导致检测里程翻倍；MQI 挂错路段被退回</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div style="font-size:10px; color:#475569; line-height:1.4;">
+                                <strong>补充硬规程：</strong><code>L21</code> 农路录入率低，计算农村公路总量规则强制切换省级汇总表 <code>T1a</code>（代码 <code>29县/30乡/32村</code>）；优良路率严格按 <code>JTG 5210-2018</code>（MQI ≥ 80）过滤计算。
+                            </div>
+                        </div>
+
+                        <div class="kb-card is-flood">
+                            <div class="kb-card-hd">
+                                <span class="kb-card-title">🌊 场景流程定义②：防汛预警防御与应急处置（场景1原件）</span>
+                                <span class="kb-badge green">03_WorkflowBuilder / 32+1战时协同</span>
+                            </div>
+                            <div style="font-size:10.3px; color:#1e293b; line-height:1.44;">
+                                <div><strong>• 战区指挥权移交：</strong><code>AGENT-数据统筹-01</code> 锚定 <code>L21</code> 桩号与管辖权 ➔ 正式移交战时总指挥 <code>AGENT-运营管理-09_防汛指导</code></div>
+                                <div><strong>• 四色分级权限矩阵：</strong>🔴 红色重大（<strong>省级组织</strong>）｜🟠 橙色较大（<strong>市州·高速组织</strong>）｜🟡🔵 黄蓝一般（<strong>区县组织</strong>）</div>
+                            </div>
+                            <table class="kb-mini-tbl">
+                                <thead>
+                                    <tr><th style="width:18%;">作战阶段</th><th style="width:82%;">1+10+X+Y 预定义唤醒链路与核心动作（场景图-04.30）</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>灾前防范</strong></td>
+                                        <td><code>16气象局</code>推流 ➔ <code>10执法监督</code>转 <code>00数据统筹</code> 锚 <code>L21</code> ➔ <code>04养护</code>下发“即刻巡查+围挡”工单 + <code>03工程</code> 调高位桥隧/边坡传感器评估 + <code>08农路</code> 向沿河临崖村道下发封路指令</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>灾中应急</strong></td>
+                                        <td><code>10应急处置</code> 穿透 <code>16-1应急储备物资表</code> 盘点方圆 50km 沙袋并生成调拨单 + <code>04建设市场</code> 强制向暴雨区施工标段下发停工撤离令</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>灾后复盘</strong></td>
+                                        <td><code>01财务资产</code> 核算抗洪备用金工单 + <code>04规划计划</code> 结合灾情交调数据评估全年流量损失</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="kb-redline">
+                                <strong>🚫 七、前端思维链展示红线（反幻觉硬约束）：</strong>回答必须显式输出唤醒智能体名称、真实 <code>L21</code> 数据输入及引用分级分工表；<strong>严禁伪造“检查成功”进度条（必须输出真实接口值/SQL过滤条数）</strong>；<strong>严禁自行编造未量化的响应时效数字</strong>。
+                            </div>
+                        </div>
+
+                        <div class="kb-card is-bypass">
+                            <div class="kb-card-hd">
+                                <span class="kb-card-title">🛡️ 路由宪法③：L33 应急安全旁路直报法则</span>
+                                <span class="kb-badge amber">01_Multi-Agent_Routing / 跨域特例</span>
+                            </div>
+                            <div style="font-size:10.3px; color:#334155; line-height:1.42;">
+                                触发危化品、地灾或防汛等 <code>L33a–g</code> 突发高危事件时，知识库规则允许<strong>绕过常规层级审批节点</strong>，由企事业侧直报应急管理厅并同步联动保险机构；公路局仅被动提供 <code>L21/L24a</code> 空间基准锚定，杜绝紧急险情因流程阻塞延误。
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 右栏：没有这个框架会有什么致命后果 -->
@@ -1936,7 +2100,7 @@
                         </div>
                     </div>
                     <div style="margin-top:8px; font-size:11px; color:#065f46; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:6px; padding:6px 10px; font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                        <span>✓ 核心结论：须先由年报智能体构建“牵头核验 × 执行更新”底座，上层路网监测与养护决策智能体方可实现精准计量、可信签批与跨域协同。</span>
+                        <span>✓ 核心结论：须先构建“表骨架 × 牵头核验 × 知识库规则流程”底座，上层智能体方可实现精准计量、可信签批与反幻觉协同。</span>
                         <button type="button" onclick="setCurrentSlide(4)" style="background:#059669; color:#fff; border:none; border-radius:999px; padding:3px 10px; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap;">查看 P05 上层智能体前台实效 →</button>
                     </div>
                 </div>
@@ -2021,11 +2185,15 @@
                         <div class="hq-scroll" id="hqScenarioList"></div>
                     </div>
 
-                    <!-- 中列：数据统筹助手 · 协同执行日志 -->
+                    <!-- 中列：数据统筹助手 · 协同执行日志 / 后台知识库流程定义 -->
                     <div class="hq-pane">
-                        <div class="hq-pane-hd">
-                            <span class="hq-pane-title">🌐 数据统筹助手 · 协同执行日志</span>
-                            <span id="hqActiveScId" style="font-size:10px; font-family:ui-monospace,monospace; background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe; padding:1px 7px; border-radius:999px; font-weight:700;">SC-03-04</span>
+                        <div class="hq-pane-hd" style="gap:4px;">
+                            <span class="hq-pane-title" id="hqMidPaneTitle">🌐 数据统筹助手 · 协同执行日志</span>
+                            <div style="display:flex; align-items:center; gap:4px;">
+                                <button type="button" class="p04-tab-btn active" id="hqModeLogBtn" onclick="toggleHqKbView(false)" style="padding:1px 7px; font-size:9.5px;">协同日志</button>
+                                <button type="button" class="p04-tab-btn" id="hqModeKbBtn" onclick="toggleHqKbView(true)" style="padding:1px 7px; font-size:9.5px;">📖 知识库定义</button>
+                                <span id="hqActiveScId" style="font-size:10px; font-family:ui-monospace,monospace; background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe; padding:1px 7px; border-radius:999px; font-weight:700;">SC-03-04</span>
+                            </div>
                         </div>
                         <div class="hq-pain-box" id="hqPainBox"></div>
                         <div class="hq-scroll" id="hqLogBody"></div>
@@ -2483,6 +2651,15 @@
         });
     }
 
+    function switchP04LeftTab(mode) {
+        const isKb = mode === 'kb';
+        document.getElementById('p04TabTables').classList.toggle('active', !isKb);
+        document.getElementById('p04TabKb').classList.toggle('active', isKb);
+        document.getElementById('deptScrollWrap').style.display = isKb ? 'none' : 'flex';
+        document.getElementById('kbDefScrollWrap').style.display = isKb ? 'flex' : 'none';
+        document.getElementById('p04TableCtrls').style.display = isKb ? 'none' : 'inline-flex';
+    }
+
     function switchHqNode(nodeId) {
         const is08 = nodeId === '08';
         document.getElementById('hqTab08').classList.toggle('active', is08);
@@ -2851,6 +3028,102 @@
 
         let selectedSc = HQ_SCENARIOS[0];
         let showHqGraph = false;
+        let showHqKb = false;
+
+        const HQ_KB_MAP = {
+            "SC-01-01": {
+                file: "03_WorkflowBuilder / 场景1_汛期预警防御与应急处置.md（场景图-04.30）",
+                ruleTitle: "战区指挥权移交 + 红橙黄蓝分级权限 + 32+1 链式唤醒",
+                badge: "非简单连表 · 预置战时流程",
+                summary: "平时由 <code>AGENT-数据统筹-01</code> 锚定 <code>L21</code> 桩号与管辖权，触发防汛预警后强制移交战时总指挥 <code>AGENT-运营管理-09_防汛指导</code>；分级响应：🔴 红（<strong>省级组织</strong>）/ 🟠 橙（<strong>市州·高速组织</strong>）/ 🟡🔵 黄蓝（<strong>区县组织</strong>）。",
+                tableHead: ["阶段", "1+10+X+Y 预定义流转与刚性动作"],
+                rows: [
+                    ["灾前防范", "<code>16气象局</code>推流 ➔ <code>10执法</code>转 <code>00数据统筹</code> 锚 L21 ➔ <code>04养护</code>围挡工单 + <code>03工程</code>高危桥隧边坡传感 + <code>08农路</code>沿河临崖村道封路"],
+                    ["灾中应急", "<code>10应急处置</code>穿透 <code>16-1应急储备物资表</code> 盘点 50km 沙袋生成调拨单 + <code>04建设市场</code>暴雨区标段强制停工撤离令"],
+                    ["灾后复盘", "<code>01财务资产</code>核算抗洪备用金工单 + <code>04规划计划</code>评估受灾全年交通流量损失"]
+                ],
+                redline: "七、前端思维链展示红线：必须显式输出唤醒智能体名称、真实 <code>L21</code> 输入及分级表依据；<strong>严禁伪造“检查成功”进度条（须输出真实 SQL/接口值）</strong>；<strong>严禁自行编造未量化的时效阈值</strong>。"
+            },
+            "SC-03-02": {
+                file: "03_WorkflowBuilder / 场景3(专业)_年报业务.md + 02_RuleEngine / 里程计算口径",
+                ruleTitle: "三类桩号隔离对照 + 四道沙箱入库防线（REQ-01）",
+                badge: "三类桩号 · 沙箱防线",
+                summary: "检测车实测桩号与年报基准桩号来自不同空间参考系，禁止直接硬 JOIN 覆盖主库，必须依据《公路网桩号体系基准审核规范》走完四道防线：",
+                tableHead: ["防线 / 口径", "知识库强制规则与政企协同动作"],
+                rows: [
+                    ["① 准入判定", "<code>养护02</code>+<code>数据统筹00</code> 比对 <code>L21</code> 主被共线边界，发现越界或共线混用立即阻断入库并派发修正令"],
+                    ["② 共线重映射", "<code>交投-01</code> 接令 ➔ <code>交规院-02</code> 依《主被共线映射规则》重定向至主线基准桩号 ➔ <code>路桥-03</code> 加密重传"],
+                    ["③ 沙箱+签批", "二次数据严禁直写主库，全部入隔离沙箱校验；仅当养护处专员人工审批通过后，方可写入 <code>L29a</code>（且强制 <code>双向/上行</code> 去重）"]
+                ],
+                redline: "计算红线：任何涉及 <code>L29a</code> 的检测覆盖里程统计，SQL 必须强制过滤 <code>检测方向 IN ('双向','上行')</code>，严格排除“下行”以防里程翻倍。"
+            },
+            "SC-03-03": {
+                file: "02_RuleEngine_业务口径与计算规则库 / 里程计算综合业务口径.md",
+                ruleTitle: "法定“里程三口径” + 农村公路切表刚性规则（REQ-02）",
+                badge: "三口径硬约束",
+                summary: "同一路线在不同处室差异达百公里级，智能体禁止按单一字段求里程，须严格区分并并行核算以下三口径：",
+                tableHead: ["里程口径", "底层表、过滤规则与严禁错误"],
+                rows: [
+                    ["① 物理在册", "<code>L21</code> 路段长度全量累加（含城建与借线重叠段，反映路网绝对空间延展；例 G107=<code>325.023km</code>）"],
+                    ["② 法定管养", "在物理口径上扣除 <code>是否城建段=是</code> 与 <code>重复路线段非空</code>（重叠部分不重复扣，为经费下拨唯一法人口径）"],
+                    ["③ 检测覆盖", "取 <code>L29a</code>，强制过滤 <code>检测方向</code> 仅留“双向+上行”排除“下行”；<strong>农路总量严禁查 L21，须切 T1a（29/30/32）</strong>"]
+                ],
+                redline: "物理列容错红线：跨年度查库前必须先执行 <code>get_table_schema</code> 探测历史列位置（如 2015 vs 2025 字典差异），禁止盲目写死列名报错或估算。"
+            }
+        };
+
+        function buildHqKbHtml(sc) {
+            const def = HQ_KB_MAP[sc.id];
+            if (def) {
+                return `
+                    <div class="kb-card ${sc.id === 'SC-01-01' ? 'is-flood' : ''}" style="margin-bottom:6px;">
+                        <div class="kb-card-hd">
+                            <span class="kb-card-title">📖 ${def.ruleTitle}</span>
+                            <span class="kb-badge ${sc.id === 'SC-01-01' ? 'green' : ''}">${def.badge}</span>
+                        </div>
+                        <div style="font-size:9.8px; color:#64748b; font-family:ui-monospace,monospace;">源文件溯源：${def.file}</div>
+                        <div style="font-size:10.5px; color:#1e293b; line-height:1.45;">${def.summary}</div>
+                        <table class="kb-mini-tbl">
+                            <thead><tr><th style="width:22%;">${def.tableHead[0]}</th><th style="width:78%;">${def.tableHead[1]}</th></tr></thead>
+                            <tbody>
+                                ${def.rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td></tr>`).join("")}
+                            </tbody>
+                        </table>
+                        <div class="kb-redline"><strong>🚫 知识库防幻觉红线：</strong>${def.redline}</div>
+                    </div>
+                    <div style="display:flex; justify-content:flex-end;">
+                        <button type="button" class="hq-btn-primary" onclick="toggleHqKbView(false)">← 返回前台协同执行日志</button>
+                    </div>
+                `;
+            }
+            return `
+                <div class="kb-card" style="margin-bottom:6px;">
+                    <div class="kb-card-hd">
+                        <span class="kb-card-title">📖 场景知识库规则与流程绑定（${sc.id} · ${sc.dept}）</span>
+                        <span class="kb-badge">RuleEngine × WorkflowBuilder</span>
+                    </div>
+                    <div style="font-size:9.8px; color:#64748b; font-family:ui-monospace,monospace;">关联底座：01_全域L码映射字典 + 02_RuleEngine + 03_WorkflowBuilder/${sc.id}</div>
+                    <div style="font-size:10.5px; color:#1e293b; line-height:1.45;">本场景在后台受三层知识定义驱动，而非单纯表关联查询：</div>
+                    <table class="kb-mini-tbl">
+                        <thead><tr><th style="width:24%;">知识引擎层级</th><th style="width:76%;">对应硬约束与预编排规则（${sc.dept}）</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>① 口径与列容错</strong></td><td>先调用 <code>get_table_schema</code> 核对历史库物理列映射，严格遵循 LRS 桩号、三口径及 JTG 5210 指标规范</td></tr>
+                            <tr><td><strong>② 牵头×执行权限</strong></td><td>仅 <code>${sc.agents[0]}</code> 等主导单元握有校验写权限，多源异构提报需入暂存隔离区复核</td></tr>
+                            <tr><td><strong>③ 1+10+X+Y 剧本</strong></td><td>按预定义节点唤醒 <code>${sc.agents.slice(1).join("、")}</code> 完成闭环回写（02-02 微调集 + 03-02 基准库）</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="kb-redline"><strong>🚫 前端思维链展示红线：</strong>必须显式报出唤醒智能体矩阵与真实 SQL 检索行数；严禁伪造进度条、严禁直写物理主库或编造未量化阈值。</div>
+                </div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="hq-btn-primary" onclick="toggleHqKbView(false)">← 返回前台协同执行日志</button>
+                </div>
+            `;
+        }
+
+        window.toggleHqKbView = function (isKb) {
+            showHqKb = Boolean(isKb);
+            renderHq09All();
+        };
 
         function renderHqScenarioList() {
             const box = document.getElementById("hqScenarioList");
@@ -2938,42 +3211,54 @@
             `;
 
             const rows = buildRowsForScenario(selectedSc);
+            const logBtn = document.getElementById("hqModeLogBtn");
+            const kbBtn = document.getElementById("hqModeKbBtn");
+            const midTitle = document.getElementById("hqMidPaneTitle");
+            if (logBtn && kbBtn && midTitle) {
+                logBtn.classList.toggle("active", !showHqKb);
+                kbBtn.classList.toggle("active", showHqKb);
+                midTitle.textContent = showHqKb ? "📖 后台知识库定义 · 规则与流程" : "🌐 数据统筹助手 · 协同执行日志";
+            }
             const logBody = document.getElementById("hqLogBody");
-            logBody.innerHTML = `
-                <table class="hq-log-tbl">
-                    <thead><tr><th>阶段</th><th>执行单元</th><th>执行动作</th><th>输出摘要</th></tr></thead>
-                    <tbody>
-                        ${rows.map((r, i) => `
-                            <tr style="background:${i % 2 === 0 ? '#fff' : '#f8fafc'};">
-                                <td style="font-weight:800; color:#475569; white-space:nowrap;">${r.phase}</td>
-                                <td>${r.agents.map(a => `<span class="hq-agent-chip">${r.pulse ? '<span class="pulse-dot"></span>' : ''}${a}</span>`).join("")}</td>
-                                <td style="color:#475569;">${r.action}</td>
-                                <td style="color:#334155;">${r.output}</td>
-                            </tr>
-                        `).join("")}
-                    </tbody>
-                </table>
-                ${showHqGraph ? `
-                    <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-size:10px; font-weight:700; color:#64748b;">🌐 协同调度链路图（1+10+X+Y）</span>
-                        <button type="button" class="hq-btn-ghost" id="hqCloseGraphBtn">收起图示</button>
-                    </div>
-                    ${renderHqGraph(rows)}
-                ` : `
-                    <div class="hq-confirm-bar">
-                        <span>🤖</span>
-                        <span style="flex:1;">已完成协同矩阵分析，需要我将上述协同关系<strong>画成图</strong>吗？</span>
-                        <button type="button" class="hq-btn-primary" id="hqDrawBtn">🖼️ 画图</button>
-                        <button type="button" class="hq-btn-ghost" id="hqSkipGraphBtn">不用了</button>
-                    </div>
-                `}
-            `;
-            const drawBtn = document.getElementById("hqDrawBtn");
-            if (drawBtn) drawBtn.onclick = () => { showHqGraph = true; renderHq09All(); };
-            const closeBtn = document.getElementById("hqCloseGraphBtn");
-            if (closeBtn) closeBtn.onclick = () => { showHqGraph = false; renderHq09All(); };
-            const skipBtn = document.getElementById("hqSkipGraphBtn");
-            if (skipBtn) skipBtn.onclick = () => { document.getElementById("hqActionToast").textContent = "已保留表格日志"; };
+            if (showHqKb) {
+                logBody.innerHTML = buildHqKbHtml(selectedSc);
+            } else {
+                logBody.innerHTML = `
+                    <table class="hq-log-tbl">
+                        <thead><tr><th>阶段</th><th>执行单元</th><th>执行动作</th><th>输出摘要</th></tr></thead>
+                        <tbody>
+                            ${rows.map((r, i) => `
+                                <tr style="background:${i % 2 === 0 ? '#fff' : '#f8fafc'};">
+                                    <td style="font-weight:800; color:#475569; white-space:nowrap;">${r.phase}</td>
+                                    <td>${r.agents.map(a => `<span class="hq-agent-chip">${r.pulse ? '<span class="pulse-dot"></span>' : ''}${a}</span>`).join("")}</td>
+                                    <td style="color:#475569;">${r.action}</td>
+                                    <td style="color:#334155;">${r.output}</td>
+                                </tr>
+                            `).join("")}
+                        </tbody>
+                    </table>
+                    ${showHqGraph ? `
+                        <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-size:10px; font-weight:700; color:#64748b;">🌐 协同调度链路图（1+10+X+Y）</span>
+                            <button type="button" class="hq-btn-ghost" id="hqCloseGraphBtn">收起图示</button>
+                        </div>
+                        ${renderHqGraph(rows)}
+                    ` : `
+                        <div class="hq-confirm-bar">
+                            <span>🤖</span>
+                            <span style="flex:1;">已完成协同矩阵分析，需要我将上述协同关系<strong>画成图</strong>吗？</span>
+                            <button type="button" class="hq-btn-primary" id="hqDrawBtn">🖼️ 画图</button>
+                            <button type="button" class="hq-btn-ghost" id="hqSkipGraphBtn">不用了</button>
+                        </div>
+                    `}
+                `;
+                const drawBtn = document.getElementById("hqDrawBtn");
+                if (drawBtn) drawBtn.onclick = () => { showHqGraph = true; renderHq09All(); };
+                const closeBtn = document.getElementById("hqCloseGraphBtn");
+                if (closeBtn) closeBtn.onclick = () => { showHqGraph = false; renderHq09All(); };
+                const skipBtn = document.getElementById("hqSkipGraphBtn");
+                if (skipBtn) skipBtn.onclick = () => { document.getElementById("hqActionToast").textContent = "已保留表格日志"; };
+            }
 
             // 右栏协同行动清单
             const flowSteps = (selectedSc.flow || "").split("→").map(s => s.trim()).filter(s => !s.includes("触发节点") && !s.includes("响应单元")).map(s => s.replace("输出：", "生成"));
