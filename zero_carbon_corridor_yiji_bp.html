@@ -131,10 +131,13 @@
             box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
             overflow: hidden;
             border: 1px solid rgba(15, 23, 42, 0.07);
-            scroll-margin-top: 62px;
+            scroll-margin-top: 56px;
+            display: flex;
+            flex-direction: column;
+            height: clamp(615px, calc(100vh - 112px), 664px);
         }
         body.present-mode .slide { display: none; }
-        body.present-mode .slide.is-current { display: block; }
+        body.present-mode .slide.is-current { display: flex; }
 
         /* P01 黑金绿能封面 */
         .slide-cover {
@@ -142,19 +145,26 @@
                         radial-gradient(circle at 12% 90%, rgba(37, 99, 235, 0.16) 0%, transparent 40%),
                         linear-gradient(135deg, #070b14 0%, var(--obsidian) 52%, #0f2922 100%);
             color: #ffffff;
-            padding: 26px 30px 24px;
+            padding: 32px 36px 32px;
+            justify-content: space-between;
         }
         .cover-meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 0;
+        }
+        .cover-hero {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: auto 0;
         }
         .cover-kicker {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 600;
             color: #6ee7b7;
             letter-spacing: 0.6px;
@@ -166,60 +176,61 @@
             box-shadow: 0 0 8px var(--emerald-bright);
         }
         .cover-num {
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 700;
             color: #94a3b8;
             letter-spacing: 0.8px;
         }
         .slide-cover h1 {
-            font-size: 25px;
+            font-size: 28px;
             font-weight: 800;
             line-height: 1.28;
             letter-spacing: -0.3px;
-            margin-bottom: 10px;
+            margin-bottom: 0;
             color: #ffffff;
         }
         .cover-slogan {
             display: inline-block;
+            align-self: flex-start;
             background: rgba(16, 185, 129, 0.15);
             border: 1px solid rgba(110, 231, 183, 0.35);
             color: #6ee7b7;
-            padding: 5px 12px;
+            padding: 6px 14px;
             border-radius: 6px;
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 700;
-            margin-bottom: 12px;
+            margin-bottom: 0;
         }
         .cover-lead {
-            font-size: 13px;
+            font-size: 13.8px;
             color: #cbd5e1;
-            line-height: 1.6;
+            line-height: 1.72;
             max-width: 980px;
-            margin-bottom: 16px;
+            margin-bottom: 0;
         }
         .cover-lead strong { color: #6ee7b7; font-weight: 600; }
         .cover-stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
+            gap: 12px;
         }
         .stat-box {
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 8px;
-            padding: 10px 12px;
+            border-radius: 9px;
+            padding: 15px 14px;
         }
         .stat-val {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 800;
             color: #6ee7b7;
             line-height: 1.2;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
         .stat-lbl {
-            font-size: 11px;
+            font-size: 11.5px;
             color: #cbd5e1;
-            line-height: 1.35;
+            line-height: 1.45;
         }
 
         /* 通用内页头部与主体 */
@@ -227,9 +238,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 24px;
+            padding: 10px 24px;
             background: #f8fafc;
             border-bottom: 1px solid var(--line);
+            flex-shrink: 0;
         }
         .slide-hd-left {
             display: flex;
@@ -246,7 +258,7 @@
             letter-spacing: 0.5px;
         }
         .slide-title {
-            font-size: 16px;
+            font-size: 15.5px;
             font-weight: 800;
             color: var(--ink);
         }
@@ -260,8 +272,30 @@
             border-radius: 999px;
         }
         .slide-bd {
-            padding: 18px 24px 20px;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 24px 14px;
+            overflow-y: auto;
         }
+        #p02 .grid-3, #p08 .grid-3, #p09 .grid-2 { flex: 1; align-items: stretch; }
+        #p02 .card-soft, #p08 .card-emerald, #p08 .card-amber, #p08 .card-dark,
+        #p09 .card-soft, #p09 .card-emerald {
+            padding: 18px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        #p02 ul.clean, #p08 ul.clean, #p09 ul.clean { gap: 10px; margin-top: 4px; }
+        #p02 ul.clean li, #p08 ul.clean li, #p09 ul.clean li { font-size: 12.6px; line-height: 1.62; }
+        #p04 .grid-2 { flex: 1; min-height: 0; align-items: stretch; }
+        #p04 .grid-2 > div { min-height: 0; }
+        #p06 .flow-row { margin-top: 0; }
+        #p06 .flow-step { padding: 8px 10px; }
+        #p07 .slide-bd { gap: 6px; padding: 10px 24px 11px; justify-content: flex-start; }
 
         /* 网格与卡片 */
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -348,22 +382,22 @@
         table.bp-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 12px;
-            margin-top: 8px;
+            font-size: 11.8px;
+            margin-top: 0;
         }
         table.bp-table th {
             background: var(--obsidian);
             color: #f8fafc;
             text-align: left;
-            padding: 8px 10px;
+            padding: 7px 10px;
             font-weight: 700;
             border: 1px solid #1e293b;
         }
         table.bp-table td {
-            padding: 8px 10px;
+            padding: 7px 10px;
             border: 1px solid var(--line);
             vertical-align: top;
-            line-height: 1.48;
+            line-height: 1.44;
         }
         table.bp-table tr:nth-child(even) td { background: #f8fafc; }
 
@@ -371,7 +405,8 @@
         .tab-bar {
             display: flex;
             gap: 8px;
-            margin-bottom: 10px;
+            margin-bottom: 0;
+            flex-shrink: 0;
         }
         .tab-btn {
             padding: 6px 14px;
@@ -454,44 +489,45 @@
         @media print {
             body { padding: 0; background: #fff; }
             .topbar, .present-footer { display: none !important; }
-            .slide { display: block !important; box-shadow: none; break-inside: avoid; margin-bottom: 14px; }
+            .slide { display: flex !important; height: auto !important; box-shadow: none; break-inside: avoid; margin-bottom: 14px; overflow: visible; }
+            .slide-bd { overflow: visible; }
         }
 
         /* 梅大案例紧凑动态演练模块 */
         .sim-box {
             background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
-            padding: 12px 14px; margin-bottom: 10px;
+            padding: 8px 11px; margin-bottom: 0;
             box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
         }
         .sim-head {
             display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 8px; gap: 8px; flex-wrap: wrap;
+            margin-bottom: 6px; gap: 8px; flex-wrap: wrap;
         }
-        .sim-title { font-size: 13.5px; font-weight: 800; color: var(--primary-dark); }
+        .sim-title { font-size: 13px; font-weight: 800; color: var(--primary-dark); }
         .sim-ctrls { display: flex; align-items: center; gap: 7px; }
         .sim-clock {
             display: inline-flex; align-items: center; gap: 6px;
             background: #0f172a; color: #ffffff; padding: 3px 9px; border-radius: 5px;
-            font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700;
+            font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 700;
         }
         .sim-clock .st { color: #fde68a; font-weight: 800; }
         .sim-clock .sg {
-            font-size: 10.5px; background: rgba(245, 158, 11, 0.24); color: #fcd34d;
+            font-size: 10px; background: rgba(245, 158, 11, 0.24); color: #fcd34d;
             padding: 1px 5px; border-radius: 3px;
         }
         .sim-play-btn {
             border: 1px solid var(--primary); background: var(--primary); color: #ffffff;
-            font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 5px;
+            font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 5px;
             cursor: pointer; transition: all 0.15s ease;
         }
         .sim-play-btn:hover { background: var(--primary-dark); }
         .sim-play-btn.playing { background: #d97706; border-color: #d97706; }
         .sim-rail {
-            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 9px;
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px;
         }
         .sim-step {
             background: #f8fafc; border: 1px solid var(--border); border-radius: 5px;
-            padding: 5px 8px; cursor: pointer; font-size: 11px;
+            padding: 4px 7px; cursor: pointer; font-size: 10.8px;
             display: flex; align-items: center; justify-content: space-between;
             position: relative; overflow: hidden; transition: all 0.2s ease;
         }
@@ -509,7 +545,7 @@
             font-size: 9.5px; font-weight: 700; color: #b45309;
             background: #fef3c7; padding: 0 4px; border-radius: 3px;
         }
-        .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
         .sim-pane {
             border-radius: 7px; border: 1px solid var(--border); overflow: hidden;
             display: flex; flex-direction: column;
@@ -517,24 +553,24 @@
         .sim-pane.old { border-color: #fecaca; border-top: 3px solid #dc2626; background: #fffafa; }
         .sim-pane.new { border-color: #bfdbfe; border-top: 3px solid var(--primary); background: #f8fbff; }
         .sim-pane-head {
-            padding: 6px 10px; display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 800;
+            padding: 4px 9px; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #f1f5f9; font-size: 11px; font-weight: 800;
         }
         .sim-pane.old .sim-pane-head { color: #991b1b; }
         .sim-pane.new .sim-pane-head { color: var(--primary-dark); }
-        .sim-kpi { font-size: 13px; font-weight: 800; transition: all 0.25s ease; }
-        .sim-kpi.pend { opacity: 0.65; font-size: 11.5px; }
+        .sim-kpi { font-size: 12px; font-weight: 800; transition: all 0.25s ease; }
+        .sim-kpi.pend { opacity: 0.65; font-size: 11px; }
         .sim-bp {
-            display: grid; grid-template-columns: 1fr 164px; height: 112px; background: #ffffff;
+            display: grid; grid-template-columns: 1fr 164px; height: 96px; background: #ffffff;
         }
         .sim-svg { width: 100%; height: 100%; display: block; border-right: 1px solid #e2e8f0; }
         .sim-tel {
-            padding: 6px 8px; background: #f8fafc;
+            padding: 4px 7px; background: #f8fafc;
             display: flex; flex-direction: column; justify-content: space-between;
         }
         .sim-tel-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: var(--text-dark); }
         .sim-map {
-            border-radius: 4px; padding: 4px 6px; font-size: 10.2px; line-height: 1.3; font-weight: 700;
+            border-radius: 4px; padding: 3px 6px; font-size: 10px; line-height: 1.25; font-weight: 700;
             border: 1px solid #cbd5e1; transition: all 0.28s ease;
         }
         .sim-map.green { background: #f0fdf4; border-color: #86efac; color: #166534; }
@@ -549,7 +585,7 @@
         .sim-fiber { stroke-dasharray: 6 3; animation: simFlow 0.6s linear infinite; }
         @keyframes simFlow { to { stroke-dashoffset: -18; } }
         .sim-caption {
-            padding: 6px 10px; font-size: 11.2px; line-height: 1.4; color: var(--text-main);
+            padding: 4px 9px; font-size: 10.6px; line-height: 1.35; color: var(--text-main);
             border-top: 1px solid #f1f5f9; background: rgba(255,255,255,0.7);
         }
         @media (max-width: 860px) {
@@ -628,28 +664,29 @@
         }
         /* 梅大 6 步对比表 */
         table.meida-tbl {
-            width: 100%; border-collapse: collapse; font-size: 11.2px; margin-top: 8px;
+            width: 100%; border-collapse: collapse; font-size: 10.6px; margin-top: 2px;
         }
         table.meida-tbl th {
             background: #f1f5f9; color: var(--ink); font-weight: 700;
-            padding: 6px 8px; border: 1px solid var(--line); text-align: left;
+            padding: 4px 7px; border: 1px solid var(--line); text-align: left;
         }
         table.meida-tbl td {
-            padding: 5px 8px; border: 1px solid var(--line); vertical-align: top; line-height: 1.4;
+            padding: 3.5px 7px; border: 1px solid var(--line); vertical-align: top; line-height: 1.3;
         }
         table.meida-tbl tbody tr { cursor: pointer; transition: background 0.15s ease; }
         table.meida-tbl tbody tr:hover td { background: #f8fafc; }
         table.meida-tbl tbody tr.sim-active td { background: #fffbeb !important; border-color: #fde68a; }
-        table.meida-tbl .sub { display: block; font-size: 10px; color: var(--muted); }
+        table.meida-tbl .sub { display: block; font-size: 9.5px; color: var(--muted); }
         table.meida-tbl .col-old { color: #64748b; }
         table.meida-tbl .col-new { color: #0f172a; }
         table.meida-tbl .tag {
             display: inline-block; background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
-            border-radius: 3px; padding: 0 4px; font-size: 10px; font-weight: 700;
+            border-radius: 3px; padding: 0 4px; font-size: 9.5px; font-weight: 700;
         }
         /* 部门分组可滑动手风琴容器 */
         .dept-scroll-wrap {
-            max-height: 410px;
+            flex: 1;
+            min-height: 0;
             overflow-y: auto;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
@@ -720,8 +757,9 @@
             border: 1px solid #e2e8f0;
             border-radius: 9px;
             padding: 5px 8px;
-            margin-bottom: 8px;
+            margin-bottom: 0;
             overflow-x: auto;
+            flex-shrink: 0;
         }
         .hq-pipe-grp {
             background: #ffffff;
@@ -804,27 +842,30 @@
             border: 1px solid #dbeafe;
             color: #1d4ed8;
             border-radius: 7px;
-            padding: 6px 10px;
+            padding: 5px 10px;
             font-size: 11px;
-            line-height: 1.45;
-            margin-bottom: 8px;
+            line-height: 1.4;
+            margin-bottom: 0;
             display: flex;
             align-items: center;
             gap: 6px;
+            flex-shrink: 0;
         }
         .hq-notice-bar a { color: #1d4ed8; font-weight: 800; text-decoration: underline; }
         .hq-tab-pane { display: none; }
-        .hq-tab-pane.active { display: block; }
+        .hq-tab-pane.active { display: flex; flex-direction: column; flex: 1; min-height: 0; }
         .hq-wb-09 {
             display: grid;
             grid-template-columns: 208px minmax(0, 1fr) 232px;
             gap: 9px;
-            height: 455px;
+            flex: 1;
+            min-height: 0;
         }
         .hq-wb-08 {
             display: flex;
             flex-direction: column;
-            height: 455px;
+            flex: 1;
+            min-height: 0;
         }
         .hq-pane {
             background: #ffffff;
@@ -1185,6 +1226,8 @@
         }
         .hq-qa-hotchip:hover, .hq-qa-hotchip.active { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; font-weight: 700; }
         @media (max-width: 920px) {
+            .slide { height: auto !important; }
+            .slide-bd { overflow-y: visible; }
             .hq-wb-09 { grid-template-columns: 1fr; height: auto; }
             .hq-wb-08 { height: auto; }
             .hq-scroll { max-height: 300px; }
@@ -1224,11 +1267,13 @@
             <div class="cover-kicker">0–1 商业孵化计划书 · 轻资产内网 AI 硬件与智能体底座</div>
             <div class="cover-num">P01 / 09</div>
         </div>
-        <h1>【一机】· 公路养护统计年报智能体一体机</h1>
-        <div class="cover-slogan">激活 15+ 年全国通用养护年报底座 · 平时辅助科学养路，汛期提前 30 分钟清路防灾</div>
-        <p class="cover-lead">
-            <strong>0–1 破冰策略：</strong>客户每年按全国通用格式上报的公路养护统计年报（17 类 42 表），长期“只报不用”。【一机】以即插即用的内网智能体一体机形态，直接激活客户自有年报与定检、巡查档案，实现<strong>平时隐患排查与大中修辅助决策、汛期深层灾变事前预警</strong>；0–1 阶段先通过<strong>日常养护经费</strong>与<strong>地市数转现成采购包</strong>完成商业孵化，下一步再横向叠加<strong>服务区微网（以电养灾）</strong>与<strong>【一芯】边端控能</strong>。
-        </p>
+        <div class="cover-hero">
+            <h1>【一机】· 公路养护统计年报智能体一体机</h1>
+            <div class="cover-slogan">激活 15+ 年全国通用养护年报底座 · 平时辅助科学养路，汛期提前 30 分钟清路防灾</div>
+            <p class="cover-lead">
+                <strong>0–1 破冰策略：</strong>客户每年按全国通用格式上报的公路养护统计年报（17 类 42 表），长期“只报不用”。【一机】以即插即用的内网智能体一体机形态，直接激活客户自有年报与定检、巡查档案，实现<strong>平时隐患排查与大中修辅助决策、汛期深层灾变事前预警</strong>；0–1 阶段先通过<strong>日常养护经费</strong>与<strong>地市数转现成采购包</strong>完成商业孵化，下一步再横向叠加<strong>服务区微网（以电养灾）</strong>与<strong>【一芯】边端控能</strong>。
+            </p>
+        </div>
         <div class="cover-stats">
             <div class="stat-box">
                 <div class="stat-val">17 类 42 表</div>
@@ -1343,7 +1388,7 @@
                 </div>
             </div>
 
-            <div class="grid-2" style="margin-top:10px;">
+            <div class="grid-2" style="margin-top:0;">
                 <div class="card-soft" style="padding:9px 14px;">
                     <strong>【一机】自带底座：</strong>17 套交通国标本体 + <strong>全国通用公路养护统计年报解析模板</strong> + 1,500 份图谱 + 10,000 条 SFT 语料 + 标准化 OpenAPI。
                 </div>
@@ -1405,7 +1450,7 @@
         </div>
         <div class="slide-bd">
             <!-- 顶部：地基支撑上层两大智能体 -->
-            <div style="background:linear-gradient(90deg, #0b1120 0%, #112a24 100%); color:#e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:10px; display:grid; grid-template-columns:1.25fr auto 1fr; gap:10px; align-items:center;">
+            <div style="background:linear-gradient(90deg, #0b1120 0%, #112a24 100%); color:#e2e8f0; border-radius:8px; padding:9px 14px; margin-bottom:0; flex-shrink:0; display:grid; grid-template-columns:1.25fr auto 1fr; gap:10px; align-items:center;">
                 <div>
                     <div style="font-size:12px; font-weight:800; color:#6ee7b7; margin-bottom:3px;">地基层 · 年报智能体（AGENT-数据统筹-00）搭起业务内在关联骨架</div>
                     <div style="font-size:11.5px; line-height:1.45;">每个业务本体（<code>L21–L32</code>）均设有<strong>【牵头（主导）智能体 👑】</strong>与<strong>【执行（填报/支持）智能体 🤝 + 企事业 X】</strong>分工——由一线执行智能体实时分表填报、牵头智能体唯一写权限核验入库，确保<strong>年报输出的每个数据都经过更新验证</strong>。</div>
@@ -1844,12 +1889,12 @@
                 </div>
             </div>
 
-            <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 9px; padding: 10px 13px; margin-top: 11px; box-shadow: 0 2px 8px rgba(15,43,91,0.04);">
-                <div style="font-size: 12.5px; font-weight: 700; color: #0f2b5b; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+            <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 9px; padding: 8px 12px; margin-top: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 2px 8px rgba(15,43,91,0.04);">
+                <div style="font-size: 12px; font-weight: 700; color: #0f2b5b; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; flex-shrink: 0;">
                     <span>图：从“事后报阻断”到“事前清路面”——【一机】激活 15+ 年公路养护年报 AI 标准语义库</span>
-                    <span style="font-size: 10.8px; font-weight: 600; color: #b45309; background: #fef3c7; padding: 2px 8px; border-radius: 999px;">核心突破：补齐“事前 30 分钟”可信判断</span>
+                    <span style="font-size: 10.5px; font-weight: 600; color: #b45309; background: #fef3c7; padding: 2px 8px; border-radius: 999px;">核心突破：补齐“事前 30 分钟”可信判断</span>
                 </div>
-                <svg viewBox="0 0 960 272" width="100%" style="display: block; height: auto; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 960 272" width="100%" style="display: block; width: 100%; max-height: 245px; height: auto; margin: 0 auto; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/></marker>
                         <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2b5b"/></marker>
@@ -1936,7 +1981,7 @@
             <span class="slide-tag">从“事后报阻断”到“事前清路面”</span>
         </div>
         <div class="slide-bd">
-            <p style="font-size:12.2px; margin-bottom:10px; color:var(--slate);">
+            <p style="font-size:11.6px; margin-bottom:0; line-height:1.4; color:var(--slate); flex-shrink:0;">
                 2024年5月1日 2:00，梅大高速茶阳段 17.9 米高填方路基深层垮塌，23 车坠落、48 人遇难。以下对比传统人工巡查与<strong>【一机】· 公路养护统计年报智能体一体机</strong>在同样灾变前 35 分钟内的响应差异（点击时刻卡片或“自动推演对比”观看动画）：
             </p>
 
