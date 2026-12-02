@@ -662,12 +662,12 @@
         /* 梅大案例紧凑动态演练模块 */
         .sim-box {
             background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
-            padding: 6px 10px; margin-bottom: 0;
+            padding: 4px 10px; margin-bottom: 0;
             box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
         }
         .sim-head {
             display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 4px; gap: 8px; flex-wrap: wrap;
+            margin-bottom: 3px; gap: 8px; flex-wrap: wrap;
         }
         .sim-title { font-size: 12.5px; font-weight: 800; color: var(--primary-dark); }
         .sim-ctrls { display: flex; align-items: center; gap: 7px; }
@@ -689,11 +689,11 @@
         .sim-play-btn:hover { background: var(--primary-dark); }
         .sim-play-btn.playing { background: #d97706; border-color: #d97706; }
         .sim-rail {
-            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 4px;
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 3px;
         }
         .sim-step {
             background: #f8fafc; border: 1px solid var(--border); border-radius: 5px;
-            padding: 4px 7px; cursor: pointer; font-size: 10.8px;
+            padding: 3px 7px; cursor: pointer; font-size: 10.6px;
             display: flex; align-items: center; justify-content: space-between;
             position: relative; overflow: hidden; transition: all 0.2s ease;
         }
@@ -719,15 +719,15 @@
         .sim-pane.old { border-color: #fecaca; border-top: 3px solid #dc2626; background: #fffafa; }
         .sim-pane.new { border-color: #bfdbfe; border-top: 3px solid var(--primary); background: #f8fbff; }
         .sim-pane-head {
-            padding: 4px 9px; display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid #f1f5f9; font-size: 11px; font-weight: 800;
+            padding: 3px 9px; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #f1f5f9; font-size: 10.8px; font-weight: 800;
         }
         .sim-pane.old .sim-pane-head { color: #991b1b; }
         .sim-pane.new .sim-pane-head { color: var(--primary-dark); }
-        .sim-kpi { font-size: 12px; font-weight: 800; transition: all 0.25s ease; }
-        .sim-kpi.pend { opacity: 0.65; font-size: 11px; }
+        .sim-kpi { font-size: 11.5px; font-weight: 800; transition: all 0.25s ease; }
+        .sim-kpi.pend { opacity: 0.65; font-size: 10.8px; }
         .sim-bp {
-            display: grid; grid-template-columns: 1fr 164px; height: 66px; background: #ffffff;
+            display: grid; grid-template-columns: 1fr 164px; height: 68px; background: #ffffff;
         }
         .sim-svg { width: 100%; height: 100%; display: block; border-right: 1px solid #e2e8f0; }
         .sim-tel {
@@ -751,7 +751,7 @@
         .sim-fiber { stroke-dasharray: 6 3; animation: simFlow 0.6s linear infinite; }
         @keyframes simFlow { to { stroke-dashoffset: -18; } }
         .sim-caption {
-            padding: 4px 9px; font-size: 10.6px; line-height: 1.35; color: var(--text-main);
+            padding: 2.5px 9px; font-size: 10.2px; line-height: 1.3; color: var(--text-main);
             border-top: 1px solid #f1f5f9; background: rgba(255,255,255,0.7);
         }
         @media (max-width: 860px) {
@@ -835,10 +835,10 @@
         }
         table.meida-tbl th {
             background: #f1f5f9; color: var(--ink); font-weight: 700;
-            padding: 3px 6px; border: 1px solid var(--line); text-align: left;
+            padding: 2.5px 6px; border: 1px solid var(--line); text-align: left;
         }
         table.meida-tbl td {
-            padding: 2.5px 6px; border: 1px solid var(--line); vertical-align: top; line-height: 1.24;
+            padding: 2px 6px; border: 1px solid var(--line); vertical-align: top; line-height: 1.2;
         }
         table.meida-tbl tbody tr { cursor: pointer; transition: background 0.15s ease; }
         table.meida-tbl tbody tr:hover td { background: #f8fafc; }
@@ -850,90 +850,91 @@
             display: inline-block; background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
             border-radius: 3px; padding: 0 4px; font-size: 9px; font-weight: 700;
         }
-        /* P07 端到端主动安全管控：割裂 vs 串链对照 */
+        /* P07 端到端主动安全管控：割裂 vs 串链对照（沉稳政务风） */
         .e2e-box {
-            background: #f8fafc;
+            margin-top: 8px;
+            background: #ffffff;
             border: 1px solid #cbd5e1;
+            border-top: 3px solid #0f2b5b;
             border-radius: 7px;
-            padding: 4px 8px;
+            padding: 6px 10px;
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 4px;
             flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(15, 43, 91, 0.05);
         }
         .e2e-hd {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            font-size: 10.6px;
+            font-size: 11.4px;
             font-weight: 800;
-            color: var(--primary-dark);
+            color: #0f2b5b;
         }
         .e2e-tag {
-            font-size: 9.2px;
+            font-size: 9.6px;
             font-weight: 700;
-            color: #1d4ed8;
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            padding: 0 7px;
-            border-radius: 999px;
+            color: #334155;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 1px 8px;
+            border-radius: 4px;
             white-space: nowrap;
         }
         .e2e-row {
             display: grid;
-            grid-template-columns: 92px 1fr auto 1fr auto 1fr auto 1fr;
-            gap: 4px;
+            grid-template-columns: 88px 1fr auto 1fr auto 1fr auto 1fr;
+            gap: 5px;
             align-items: stretch;
         }
         .e2e-row-lbl {
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 5px;
-            font-size: 9.5px;
+            border-radius: 4px;
+            font-size: 9.8px;
             font-weight: 800;
             text-align: center;
             padding: 2px 4px;
         }
-        .e2e-row.is-old .e2e-row-lbl { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-        .e2e-row.is-new .e2e-row-lbl { background: #0f2b5b; color: #6ee7b7; border: 1px solid #0f2b5b; }
+        .e2e-row.is-old .e2e-row-lbl { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+        .e2e-row.is-new .e2e-row-lbl { background: #0f2b5b; color: #ffffff; border: 1px solid #0f2b5b; }
         .e2e-step {
-            border-radius: 5px;
-            padding: 2.5px 6px;
-            font-size: 9.4px;
-            line-height: 1.24;
+            border-radius: 4px;
+            padding: 3px 7px;
+            font-size: 9.6px;
+            line-height: 1.26;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
-        .e2e-row.is-old .e2e-step { background: #fff5f5; border: 1px solid #fecaca; color: #64748b; }
-        .e2e-row.is-old .e2e-step b { color: #991b1b; font-size: 9.5px; }
-        .e2e-row.is-new .e2e-step { background: #eff6ff; border: 1px solid #93c5fd; color: #1e293b; }
-        .e2e-row.is-new .e2e-step b { color: #1d4ed8; font-size: 9.5px; }
-        .e2e-row.is-new .e2e-step.is-end { background: #ecfdf5; border-color: #6ee7b7; }
-        .e2e-row.is-new .e2e-step.is-end b { color: #047857; }
+        .e2e-row.is-old .e2e-step { background: #f8fafc; border: 1px dashed #94a3b8; color: #475569; }
+        .e2e-row.is-old .e2e-step b { color: #1e293b; font-size: 9.8px; }
+        .e2e-row.is-new .e2e-step { background: #f8fbff; border: 1px solid #1e40af; color: #0f172a; }
+        .e2e-row.is-new .e2e-step b { color: #0f2b5b; font-size: 9.8px; }
         .e2e-arr {
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 8.6px;
+            font-size: 9px;
             font-weight: 800;
             white-space: nowrap;
         }
-        .e2e-row.is-old .e2e-arr { color: #dc2626; }
-        .e2e-row.is-new .e2e-arr { color: #059669; }
+        .e2e-row.is-old .e2e-arr { color: #64748b; }
+        .e2e-row.is-new .e2e-arr { color: #0f2b5b; }
         .e2e-gis-cmp {
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            border-left: 3.5px solid #d97706;
-            border-radius: 5px;
-            padding: 3px 7px;
-            font-size: 9.4px;
-            color: #78350f;
-            line-height: 1.3;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-left: 3.5px solid #0f2b5b;
+            border-radius: 4px;
+            padding: 3.5px 8px;
+            font-size: 10px;
+            color: #0f172a;
+            line-height: 1.32;
         }
-        .e2e-gis-cmp strong { color: #92400e; }
+        .e2e-gis-cmp strong { color: #0f2b5b; font-weight: 800; }
         /* 部门分组可滑动手风琴容器 */
         .dept-scroll-wrap {
             flex: 1;
@@ -2624,40 +2625,40 @@
                     </tr>
                     <tr>
                         <td><strong>⑥ 常态与灾后闭环</strong><span class="sub">长效护航 · 台账升级 ↺</span></td>
-                        <td class="col-old">传统管养以单向运维支出为主，应急处置记录未形成结构化回写。</td>
-                        <td class="col-new">常态期<strong>【一机】</strong>在内网自动化盘活年报台账开展隐患筛查；灾时处置结果自动回写更新台账 ↺（下一步叠加服务区微网协同增效）。</td>
-                        <td><span class="tag">【一机】</span>安全闭环<span class="sub">常态+灾时双态</span></td>
+                        <td class="col-old">仅按单向运维记录，灾后处置未形成结构化回写。</td>
+                        <td class="col-new">常态内网自动盘活年报排查；灾时处置自动回写台账 ↺（可扩展微网增效）。</td>
+                        <td><span class="tag">【一机】</span>双态闭环</td>
                     </tr>
                 </tbody>
             </table>
 
             <div class="e2e-box">
                 <div class="e2e-hd">
-                    <span>💡 智能体不是新概念，就是「端到端主动安全管控」：靠年报 LRS 桩号＋生成式 AI 语义匹配在时空全链串起</span>
-                    <span class="e2e-tag">当前 GIS“一张图”做不到 ➔ 语义直接串通</span>
+                    <span>智能体并非新概念，核心即「端到端主动安全管控」：靠年报 LRS 桩号 ＋ 生成式 AI 语义匹配在时空全链串起</span>
+                    <span class="e2e-tag">当前 GIS“一张图”做不到</span>
                 </div>
                 <div class="e2e-row is-old">
-                    <div class="e2e-row-lbl">✕ 原来割裂<br>四大人工断点</div>
+                    <div class="e2e-row-lbl">原来是割裂的<br>四大断点</div>
                     <div class="e2e-step"><b>[原源端] 巡查积水手工留存</b>无 GIS 坐标，未挂年报桩号</div>
-                    <div class="e2e-arr">人工断点 ➔</div>
-                    <div class="e2e-step"><b>[原中枢] 隐患与定检孤立</b>仅看地表，缺因果联算预判</div>
-                    <div class="e2e-arr">无法推演 ➔</div>
-                    <div class="e2e-step"><b>[原协同] 多部门无联动机制</b>无派单指令，事前零预警</div>
-                    <div class="e2e-arr">滞后脱节 ➔</div>
+                    <div class="e2e-arr">✕</div>
+                    <div class="e2e-step"><b>[原中枢] 隐患与定检孤立</b>无坐标老图纸难叠加研判</div>
+                    <div class="e2e-arr">✕</div>
+                    <div class="e2e-step"><b>[原协同] 跨部门无联动机制</b>无派单指令，事前零预警</div>
+                    <div class="e2e-arr">✕</div>
                     <div class="e2e-step"><b>[原末端] 夜间导航仍亮绿灯</b>路基坍塌后才人工报阻断</div>
                 </div>
                 <div class="e2e-row is-new">
-                    <div class="e2e-row-lbl">🔗 现在串起<br>全链直通闭环</div>
-                    <div class="e2e-step"><b>① [输入端] AI 语义对齐年报</b>无须地图坐标，锁定暗涵桩号</div>
-                    <div class="e2e-arr">数据直通 ➔</div>
-                    <div class="e2e-step"><b>② [中枢端] 时空因果长链研判</b>雨情×49t重卡前35分定性高危</div>
-                    <div class="e2e-arr">指令直通 ➔</div>
-                    <div class="e2e-step"><b>③ [协同端] 10秒并发多方通道</b>情报板+交管+图商同屏联动</div>
-                    <div class="e2e-arr">闭环直达 ➔</div>
-                    <div class="e2e-step is-end"><b>④ [输出端] 提前20分清路闭环</b>0坠落0伤亡，处置回写 L30c</div>
+                    <div class="e2e-row-lbl">现在串起来了<br>全链直通</div>
+                    <div class="e2e-step"><b>① 输入端 · 语义对齐年报</b>不依赖地图坐标，锁定暗涵</div>
+                    <div class="e2e-arr">➔</div>
+                    <div class="e2e-step"><b>② 中枢端 · 时空因果串联</b>雨情×49t重卡前35分定性</div>
+                    <div class="e2e-arr">➔</div>
+                    <div class="e2e-step"><b>③ 协同端 · 10秒并发派单</b>情报板＋交管＋图商联动</div>
+                    <div class="e2e-arr">➔</div>
+                    <div class="e2e-step"><b>④ 输出端 · 前20分清路闭环</b>0坠落0伤亡，回写 L30c</div>
                 </div>
                 <div class="e2e-gis-cmp">
-                    <strong>🆚 当前 GIS“一张图”为何做不到（梅大实例）：</strong>“一张图”必须按<strong>精确经纬度坐标硬叠加</strong>，面对无坐标老旧图纸与口语工单天然断开；【一机】以<strong>年报 LRS 桩号</strong>为尺，用生成式 AI 做<strong>语义匹配</strong>，把 <strong>①1～3年前“残坡积层暗涵”定检文本 ＋ ②前日17:30口语工单“局部积水” ＋ ③14天暴雨与深夜49t重卡</strong> 在时空准确串起并推导出渗流软化因果链。
+                    <strong>为何当前 GIS“一张图”做不到（梅大例证）：</strong>“一张图”必须按经纬度坐标硬叠加，遇到无坐标老图纸与口语工单天然断开；【一机】以<strong>年报 LRS 桩号</strong>为尺、用生成式 AI 做<strong>语义匹配</strong>，将 <strong>①1～3年前“高填方暗涵”定检文本 ＋ ②前日17:30“局部积水”口语工单 ＋ ③14天暴雨与深夜49t重卡</strong> 在时空准确串起，推导出渗流软化因果链。
                 </div>
             </div>
         </div>
