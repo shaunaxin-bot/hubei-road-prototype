@@ -935,6 +935,159 @@
             line-height: 1.32;
         }
         .e2e-gis-cmp strong { color: #0f2b5b; font-weight: 800; }
+        /* P06 全宽双态架构对照图（无左右留白） */
+        .p06-arch-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            padding: 8px 12px;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(15, 43, 91, 0.04);
+        }
+        .p06-arch-hd {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f2b5b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .p06-band {
+            border-radius: 8px;
+            padding: 7px 10px;
+            display: grid;
+            grid-template-columns: 82px minmax(0, 1.08fr) 64px minmax(0, 1.02fr) 56px minmax(0, 0.96fr);
+            align-items: stretch;
+            width: 100%;
+        }
+        .p06-band.is-old {
+            background: #fff5f5;
+            border: 1px solid #fecaca;
+        }
+        .p06-band.is-new {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            flex: 1;
+            min-height: 0;
+        }
+        .p06-side-tag {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding-right: 8px;
+        }
+        .p06-pill-tag {
+            width: 100%;
+            text-align: center;
+            border-radius: 4px;
+            padding: 3px 4px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .p06-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
+            text-align: center;
+        }
+        .p06-box.old-soft { background: #f8fafc; border-color: #94a3b8; }
+        .p06-box.old-end { border-color: #fca5a5; }
+        .p06-box-t { font-size: 11.2px; font-weight: 800; color: #0f2b5b; line-height: 1.25; }
+        .p06-box-s { font-size: 9.8px; color: #475569; line-height: 1.25; }
+        .p06-box-w { font-size: 10px; font-weight: 700; color: #dc2626; line-height: 1.25; }
+        .p06-conn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 9.5px;
+            font-weight: 700;
+            text-align: center;
+            padding: 0 3px;
+        }
+        .p06-inputs {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .p06-in-card {
+            background: #ffffff;
+            border: 1.3px solid #0284c7;
+            border-radius: 6px;
+            padding: 4px 8px;
+            text-align: center;
+        }
+        .p06-in-dash {
+            background: #eef2ff;
+            border: 1px dashed #6366f1;
+            border-radius: 5px;
+            padding: 3px 6px;
+            font-size: 9.8px;
+            font-weight: 700;
+            color: #4338ca;
+            text-align: center;
+        }
+        .p06-hub {
+            background: #0f2b5b;
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            padding: 7px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-align: center;
+        }
+        .p06-hub-pill {
+            background: #d97706;
+            color: #ffffff;
+            font-size: 10.6px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 4px;
+            width: 94%;
+        }
+        .p06-out {
+            background: #ecfdf5;
+            border: 1.6px solid #059669;
+            border-radius: 8px;
+            padding: 7px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 4px;
+            text-align: center;
+        }
+        .p06-out-btn {
+            background: #059669;
+            color: #ffffff;
+            font-size: 10.8px;
+            font-weight: 800;
+            padding: 3.5px 10px;
+            border-radius: 4px;
+        }
+        @media (max-width: 920px) {
+            .p06-band { grid-template-columns: 1fr; gap: 6px; }
+        }
         /* 部门分组可滑动手风琴容器 */
         .dept-scroll-wrap {
             flex: 1;
@@ -2364,84 +2517,90 @@
                 </div>
             </div>
 
-            <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 9px; padding: 8px 12px; margin-top: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 2px 8px rgba(15,43,91,0.04);">
-                <div style="font-size: 12px; font-weight: 700; color: #0f2b5b; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; flex-shrink: 0;">
+            <div class="p06-arch-card">
+                <div class="p06-arch-hd">
                     <span>图：从“事后报阻断”到“事前清路面”——【一机】盘活 15+ 年公路养护年报 AI 标准语义库</span>
-                    <span style="font-size: 10.5px; font-weight: 600; color: #b45309; background: #fef3c7; padding: 2px 8px; border-radius: 999px;">核心突破：补齐“事前 30 分钟”可信判断</span>
+                    <span style="font-size: 10.5px; font-weight: 700; color: #b45309; background: #fef3c7; border: 1px solid #fde68a; padding: 2px 9px; border-radius: 999px;">核心突破：补齐“事前 30 分钟”可信判断</span>
                 </div>
-                <svg viewBox="0 0 960 272" width="100%" style="display: block; width: 100%; max-height: 245px; height: auto; margin: 0 auto; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/></marker>
-                        <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2b5b"/></marker>
-                        <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/></marker>
-                        <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
-                    </defs>
-                    <rect x="4" y="6" width="952" height="86" rx="8" fill="#fff5f5" stroke="#fecaca" stroke-width="1"/>
-                    <rect x="14" y="16" width="76" height="22" rx="4" fill="#dc2626"/>
-                    <text x="52" y="31" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">传统 · 事后</text>
-                    <text x="52" y="56" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="600">台账闲置</text>
 
-                    <rect x="104" y="16" width="248" height="66" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
-                    <text x="228" y="35" text-anchor="middle" fill="#0f2b5b" font-size="11.5" font-weight="700">全国统一公路养护统计年报（持续15+年）</text>
-                    <text x="228" y="53" text-anchor="middle" fill="#334155" font-size="9.5">必需基石 · 提供路网基本完整业务数据(17类42表)</text>
-                    <text x="228" y="71" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="700">长期仅作年度归档 · 未接入业务推理</text>
+                <!-- 上带：传统·事后 -->
+                <div class="p06-band is-old">
+                    <div class="p06-side-tag">
+                        <span class="p06-pill-tag" style="background:#dc2626;">传统 · 事后</span>
+                        <span style="font-size:10px; font-weight:700; color:#991b1b;">台账闲置</span>
+                    </div>
+                    <div class="p06-box old-soft">
+                        <div class="p06-box-t">全国统一公路养护统计年报（持续 15+ 年）</div>
+                        <div class="p06-box-s">必需基石 · 提供路网基本完整业务数据（17类42表）</div>
+                        <div class="p06-box-w">长期仅作年度归档 · 未接入业务推理</div>
+                    </div>
+                    <div class="p06-conn" style="color:#991b1b;">
+                        <span style="font-size:9px;">缺因果联动</span>
+                        <span style="display:inline-flex; align-items:center; gap:2px; color:#dc2626;">┄ <span style="width:16px; height:16px; border-radius:50%; background:#fee2e2; border:1px solid #dc2626; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:800;">✕</span> ┄</span>
+                    </div>
+                    <div class="p06-box">
+                        <div class="p06-box-t" style="color:#1e293b;">业务监管部门 · 企事业单位 · 外部委办局</div>
+                        <div class="p06-box-s">规划/工程/养护/运营 ↔ 高速/检测 ↔ 应急/交管/气象</div>
+                        <div class="p06-box-w">台账割裂 · 事前“缺溯源、难签批、难协同”</div>
+                    </div>
+                    <div class="p06-conn" style="color:#64748b;">
+                        <span style="font-size:9.5px;">灾变后</span>
+                        <span style="font-size:14px; line-height:1;">───▶</span>
+                    </div>
+                    <div class="p06-box old-end">
+                        <div class="p06-box-t" style="color:#991b1b;">交通部阻断报送 &amp; 公路数字化转型</div>
+                        <div class="p06-box-s">既有发布通道完善，但侧重事后</div>
+                        <div class="p06-box-w">重在事后信息报送与应急抢通</div>
+                    </div>
+                </div>
 
-                    <line x1="352" y1="49" x2="410" y2="49" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-gray)"/>
-                    <circle cx="381" cy="49" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
-                    <text x="381" y="53" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">✕</text>
-                    <text x="381" y="32" text-anchor="middle" fill="#991b1b" font-size="9.5">缺因果联动</text>
-
-                    <rect x="416" y="16" width="236" height="66" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
-                    <text x="534" y="35" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700">业务监管部门 · 企事业单位 · 外部委办局</text>
-                    <text x="534" y="53" text-anchor="middle" fill="#475569" font-size="9">规划/工程/养护/运营 ↔ 高速/检测 ↔ 应急/交管/气象</text>
-                    <text x="534" y="71" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">台账割裂 · 事前“缺溯源、难签批、难协同”</text>
-
-                    <line x1="652" y1="49" x2="704" y2="49" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr-gray)"/>
-                    <text x="678" y="40" text-anchor="middle" fill="#64748b" font-size="10">灾变后</text>
-
-                    <rect x="710" y="16" width="234" height="66" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
-                    <text x="827" y="37" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">交通部阻断报送 &amp; 公路数字化转型</text>
-                    <text x="827" y="55" text-anchor="middle" fill="#475569" font-size="10.5">既有发布通道完善，但侧重事后</text>
-                    <text x="827" y="72" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="700">重在事后信息报送与应急抢通</text>
-
-                    <rect x="4" y="106" width="952" height="160" rx="8" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/>
-                    <rect x="14" y="122" width="76" height="24" rx="4" fill="#0f2b5b"/>
-                    <text x="52" y="138" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">本方案 · 事前</text>
-                    <text x="52" y="166" text-anchor="middle" fill="#0f2b5b" font-size="10.5" font-weight="700">【一机】盘活</text>
-
-                    <rect x="104" y="114" width="248" height="52" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
-                    <text x="228" y="134" text-anchor="middle" fill="#0f2b5b" font-size="11" font-weight="700">【基础版】年报解析语义模板（盘活既有年报）</text>
-                    <text x="228" y="153" text-anchor="middle" fill="#475569" font-size="9.5">客户自有15+年上报数据 · 完整业务底座(17类42表)</text>
-
-                    <rect x="104" y="172" width="248" height="26" rx="5" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="4,2"/>
-                    <text x="228" y="189" text-anchor="middle" fill="#4338ca" font-size="10" font-weight="700">+【高级版】并入 CBMS · CPMS · 交通量系统等</text>
-
-                    <rect x="104" y="205" width="248" height="50" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
-                    <text x="228" y="225" text-anchor="middle" fill="#0f2b5b" font-size="11.5" font-weight="700">巡查/定检/雨情/49t重卡动载</text>
-                    <text x="228" y="243" text-anchor="middle" fill="#475569" font-size="10">多源动态线索 · 触发高危桩号深度研判</text>
-
-                    <path d="M 352 140 L 378 140 L 378 172 L 398 172" fill="none" stroke="#0f2b5b" stroke-width="2" marker-end="url(#arr-navy)"/>
-                    <line x1="352" y1="185" x2="398" y2="185" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-indigo)"/>
-                    <path d="M 352 230 L 378 230 L 378 198 L 398 198" fill="none" stroke="#0f2b5b" stroke-width="2" marker-end="url(#arr-navy)"/>
-
-                    <rect x="404" y="120" width="244" height="134" rx="8" fill="#0f2b5b" stroke="#f59e0b" stroke-width="2.2"/>
-                    <text x="526" y="148" text-anchor="middle" fill="#fde68a" font-size="13.5" font-weight="800">【一机】事前智能判断中枢</text>
-                    <text x="526" y="172" text-anchor="middle" fill="#ffffff" font-size="11">盘活年报完整底座 · 因果长链推理</text>
-                    <rect x="424" y="185" width="204" height="24" rx="4" fill="#d97706"/>
-                    <text x="526" y="201" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">事前 30 分钟给出可信风险判断</text>
-                    <text x="526" y="232" text-anchor="middle" fill="#bae6fd" font-size="10.5" font-weight="600">可追溯依据 · 跨部门协同免责</text>
-
-                    <line x1="648" y1="187" x2="704" y2="187" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
-                    <text x="676" y="173" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="700">10 秒</text>
-                    <text x="676" y="206" text-anchor="middle" fill="#065f46" font-size="9.5">白名单直推</text>
-
-                    <rect x="710" y="120" width="234" height="134" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-                    <text x="827" y="148" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="800">既有阻断通道 · 升级为事前避险</text>
-                    <text x="827" y="172" text-anchor="middle" fill="#1e293b" font-size="11">① 百度/高德等图商 AI 导航标红警示</text>
-                    <text x="827" y="192" text-anchor="middle" fill="#1e293b" font-size="11">② 情报板 + 交管/应急协同（未来可联动微网）</text>
-                    <rect x="734" y="210" width="186" height="26" rx="4" fill="#059669"/>
-                    <text x="827" y="227" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">事前提前清路面 · 零伤亡</text>
-                </svg>
+                <!-- 下带：本方案·事前 -->
+                <div class="p06-band is-new">
+                    <div class="p06-side-tag">
+                        <span class="p06-pill-tag" style="background:#0f2b5b;">本方案 · 事前</span>
+                        <span style="font-size:10px; font-weight:800; color:#0f2b5b;">【一机】盘活</span>
+                    </div>
+                    <div class="p06-inputs">
+                        <div class="p06-in-card">
+                            <div class="p06-box-t" style="font-size:10.6px;">【基础版】年报解析语义模板（盘活既有年报）</div>
+                            <div class="p06-box-s" style="font-size:9.4px;">客户自有 15+ 年上报数据 · 完整业务底座（17类42表）</div>
+                        </div>
+                        <div class="p06-in-dash">+【高级版】并入 CBMS · CPMS · 交通量系统等</div>
+                        <div class="p06-in-card">
+                            <div class="p06-box-t" style="font-size:10.6px;">巡查 / 定检 / 雨情 / 49t 重卡动载</div>
+                            <div class="p06-box-s" style="font-size:9.4px;">多源动态线索 · 触发高危桩号深度研判</div>
+                        </div>
+                    </div>
+                    <div class="p06-conn" style="padding:0 2px;">
+                        <svg viewBox="0 0 60 120" width="100%" height="100%" preserveAspectRatio="none" style="display:block; max-height:112px;">
+                            <path d="M 4 22 L 30 22 L 30 50 L 54 50" fill="none" stroke="#0f2b5b" stroke-width="2"/>
+                            <path d="M 4 60 L 54 60" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="4,3"/>
+                            <path d="M 4 98 L 30 98 L 30 70 L 54 70" fill="none" stroke="#0f2b5b" stroke-width="2"/>
+                            <polygon points="50,46 58,50 50,54" fill="#0f2b5b"/>
+                            <polygon points="50,56 58,60 50,64" fill="#4f46e5"/>
+                            <polygon points="50,66 58,70 50,74" fill="#0f2b5b"/>
+                        </svg>
+                    </div>
+                    <div class="p06-hub">
+                        <div style="font-size:13px; font-weight:800; color:#fde68a;">【一机】事前智能判断中枢</div>
+                        <div style="font-size:10.6px; color:#ffffff;">盘活年报完整底座 · 因果长链推理</div>
+                        <div class="p06-hub-pill">事前 30 分钟给出可信风险判断</div>
+                        <div style="font-size:10px; font-weight:600; color:#bae6fd;">可追溯依据 · 跨部门协同免责</div>
+                    </div>
+                    <div class="p06-conn" style="color:#065f46;">
+                        <span style="font-size:10.5px; font-weight:800;">10 秒</span>
+                        <span style="font-size:15px; line-height:1; color:#059669;">━━▶</span>
+                        <span style="font-size:9px;">白名单直推</span>
+                    </div>
+                    <div class="p06-out">
+                        <div style="font-size:12px; font-weight:800; color:#065f46;">既有阻断通道 · 升级为事前避险</div>
+                        <div style="font-size:10.4px; color:#1e293b; line-height:1.4;">
+                            <div>① 百度/高德等图商 AI 导航标红警示</div>
+                            <div>② 情报板 + 交管/应急协同（可联动微网）</div>
+                        </div>
+                        <div class="p06-out-btn">事前提前清路面 · 零伤亡</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
