@@ -292,14 +292,29 @@
             font-weight: 700;
             color: #f8fafc;
         }
+        .cover-note-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .cover-note-lrs {
+            background: rgba(37, 99, 235, 0.14);
+            border: 1px solid rgba(147, 197, 253, 0.34);
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 10.6px;
+            color: #dbeafe;
+            line-height: 1.42;
+        }
+        .cover-note-lrs strong { color: #93c5fd; font-weight: 700; }
         .cover-note-rep {
             background: rgba(16, 185, 129, 0.11);
             border: 1px solid rgba(110, 231, 183, 0.28);
             border-radius: 6px;
-            padding: 5px 9px;
-            font-size: 11.2px;
+            padding: 5px 8px;
+            font-size: 10.6px;
             color: #d1fae5;
-            line-height: 1.44;
+            line-height: 1.42;
         }
         .cover-note-rep strong { color: #6ee7b7; font-weight: 700; }
         .cover-stats {
@@ -1397,8 +1412,13 @@
                     <div>养护资金、机构人员与应急物资</div>
                 </div>
             </div>
-            <div class="cover-note-rep">
-                <strong>🌐 全国可复制依据：</strong>全国所有<strong>省、市、县三级</strong>公路管理机构均按“县级填报 → 市级汇审 → 省级复核 → 部级入库”执行同一国家法定主表格式、指标口径与编码规范（覆盖国省干线及农村公路）。湖北完成全流程验证的<strong>17套国标本体与42张年报解析引擎</strong>具备跨省通用底座，仅需通过元映射层自动兼容约每3年一轮的历史版本列差异与少量省级扩展字段，即可面向全国各省、市、县规模化复制落地。
+            <div class="cover-note-highlights">
+                <div class="cover-note-lrs">
+                    <strong>🧭 LRS 桩号体系 × 去冗 GIS 因果基座：</strong>年报天然采用<strong>LRS（线性参照）与桩号体系</strong>，与交通“一张图”完全匹配，却剥离了“一张图”笨重的 GIS 数据——是做 <strong>AI 因果链</strong>非常理想的数据源，也是整合 <strong>CPMS（路面）、CBMS（桥梁）、交通量</strong>的统一底座和<strong>业务逻辑基座</strong>。
+                </div>
+                <div class="cover-note-rep">
+                    <strong>🌐 省市县统一格式 × 全国规模复制：</strong>全国所有<strong>省、市、县三级</strong>均按“县填→市审→省核→部入库”执行同一国家法定主表格式与口径（国省干线+农路）。湖北完成全流程验证的<strong>17套国标本体与42表引擎</strong>具备跨省通用底座，元映射兼容版本列差异与省级扩展即可批量复制。
+                </div>
             </div>
         </div>
         <div class="cover-stats">
@@ -1436,7 +1456,8 @@
                     <div class="card-title"><span class="num-chip">1</span>15+ 年养护年报“重上报、轻应用”</div>
                     <ul class="clean">
                         <li>行业单位每年按<strong>全国统一格式（《公路养护统计调查制度》17 类 42 表）</strong>填报公路养护统计年报，耗费大量人力归集审核，却长期停留在年度归档，未能活化应用于日常养护决策与风险筛查。</li>
-                        <li>基层管养机构缺乏自研与运维复杂公网大模型集群的编制及技术条件。</li>
+                        <li><strong>为何是 AI 与多系统融合的理想基座：</strong>年报采用 <strong>LRS 线性参照与桩号体系</strong>，与交通“一张图”完全匹配却没有“一张图”笨重的 GIS 数据包袱——天然适合做 <strong>AI 长链因果链</strong>推理数据源，也是统筹整合 <strong>CPMS（路面）、CBMS（桥梁）、交通量</strong>等专网的数据与<strong>业务逻辑基座</strong>。</li>
+                        <li>基层管养机构缺乏将年报底座与专网系统贯通、运维本地大模型智能体的编制与技术条件。</li>
                     </ul>
                 </div>
                 <div class="card-soft">
@@ -1455,7 +1476,7 @@
                 </div>
             </div>
             <div class="callout-bar">
-                <div><strong>【一机】核心定位：</strong>以<strong>全国通用养护统计年报（17 类 42 表）</strong>为切入底座，坚持<strong>“算力驻内网，原始数据不出域”</strong>，打造贯通<strong>内网年报台账 + 前端巡检感知 + 公众地图导航（≤10 秒事前触达）+ 远期服务区微网</strong>的合规智能体决策中枢。</div>
+                <div><strong>【一机】核心定位：</strong>以<strong>全国通用养护统计年报（17 类 42 表 · LRS 桩号体系）</strong>为轻量化底座（与“一张图”完全匹配而无笨重 GIS 数据，驱动 <strong>AI 因果链</strong>并整合 <strong>CPMS / CBMS / 交通量</strong>业务逻辑），坚持<strong>“算力驻内网，原始数据不出域”</strong>，打造贯通<strong>内网台账 + 前端巡检 + 公众地图导航（≤10 秒事前触达）+ 服务区微网</strong>的合规智能体决策中枢。</div>
                 <span style="white-space:nowrap; color:#6ee7b7; font-weight:700;">封道 0% · 免基建改造启动</span>
             </div>
         </div>
@@ -1542,9 +1563,9 @@
                     </tr>
                     <tr>
                         <td><strong>底座与系统对接</strong></td>
-                        <td>17 套国标本体 + 全国通用年报解析模板 + 客户既有年报/巡查/定检接入 + OpenAPI</td>
-                        <td>基于基础版形成标准化软硬一体交付包，输出图商预警 API 与微网预留接口</td>
-                        <td>进一步并入 <strong>CBMS（桥梁）+ CPMS（路面）+ 交调系统 + LRS 空间平差</strong>（跨系统桩号自动对齐）</td>
+                        <td>17 套国标本体 + 全国通用年报解析模板（<strong>LRS 桩号与业务逻辑基座，匹配“一张图”无笨重 GIS 数据</strong>）+ 既有年报/定检接入 + OpenAPI</td>
+                        <td>基于基础版形成标准化软硬一体交付包，开放 <strong>CPMS / CBMS / 交调</strong>集成端口，输出图商预警 API 与微网接口</td>
+                        <td>进一步全线融合 <strong>CPMS（路面）+ CBMS（桥梁）+ 交调交通量 + 跨期 LRS 空间平差</strong>（跨系统桩号自动对齐与因果联算）</td>
                     </tr>
                     <tr>
                         <td><strong>图谱与 SFT 语料</strong></td>
@@ -1579,8 +1600,8 @@
             <!-- 顶部：地基支撑上层两大智能体 -->
             <div style="background:linear-gradient(90deg, #0b1120 0%, #112a24 100%); color:#e2e8f0; border-radius:8px; padding:9px 14px; margin-bottom:0; flex-shrink:0; display:grid; grid-template-columns:1.25fr auto 1fr; gap:10px; align-items:center;">
                 <div>
-                    <div style="font-size:12px; font-weight:800; color:#6ee7b7; margin-bottom:3px;">地基层 · 年报智能体（AGENT-数据统筹-00）搭起业务内在关联骨架</div>
-                    <div style="font-size:11.5px; line-height:1.45;">每个业务本体（<code>L21–L32</code>）均设有<strong>【牵头（主导）智能体 👑】</strong>与<strong>【执行（填报/支持）智能体 🤝 + 企事业 X】</strong>分工——由一线执行智能体实时分表填报、牵头智能体唯一写权限核验入库，确保<strong>年报输出的每个数据都经过更新验证</strong>。</div>
+                    <div style="font-size:12px; font-weight:800; color:#6ee7b7; margin-bottom:3px;">地基层 · 年报智能体（AGENT-数据统筹-00）搭起 LRS 桩号与业务逻辑骨架</div>
+                    <div style="font-size:11.3px; line-height:1.45;">年报本体（<code>L21–L32</code>）遵循 <strong>LRS 桩号体系</strong>（与“一张图”完全匹配而无笨重 GIS 数据，是 <strong>AI 因果链</strong>理想数据源及整合 <strong>CPMS / CBMS / 交通量</strong>的业务逻辑基座），并由<strong>【牵头智能体 👑】×【执行智能体 🤝 + 企事业 X】</strong>分工核验入库，确保<strong>每条输出数据均经更新验证</strong>。</div>
                 </div>
                 <div style="font-size:18px; font-weight:900; color:#6ee7b7; text-align:center;">➔</div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
