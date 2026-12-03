@@ -2129,7 +2129,7 @@
     </nav>
     <div class="topbar-actions">
         <a href="./zero_carbon_corridor.html" class="btn-mode" style="text-decoration:none;">← 零碳走廊</a>
-        <button type="button" class="btn-mode btn-pitch" id="openPitchBtn" onclick="openPitchModal()" title="打开一句话 / 30秒 / 3分钟口播与沟通话术">🎤 汇报话术</button>
+        <button type="button" class="btn-mode btn-pitch" id="openPitchBtn" onclick="openPitchModal()" title="查看方案摘要（一句话 · 30秒 · 3分钟版本）">方案摘要</button>
         <button class="btn-mode" id="toggleModeBtn" onclick="togglePresentMode()">全览模式</button>
         <a href="./公路数字化转型分类分级课题和公路汛期防灾一体机交流.pdf" target="_blank" rel="noopener noreferrer" class="btn-mode" style="text-decoration:none;" title="打开/下载 9 页横版成品 PDF（键盘 Ctrl+P 亦可直接网页打印）">打印 / 存PDF</a>
     </div>
@@ -3369,34 +3369,34 @@
     <button class="tab-btn" onclick="stepSlide(-1)">← 上一页</button>
     <div style="display:flex; align-items:center; gap:10px;">
         <span id="slideIndicator" style="font-weight:700; color:var(--ink);">P01 / P09</span>
-        <button type="button" class="tab-btn" onclick="openPitchModal()" style="padding:4px 10px; font-size:11px; color:#991b1b; border-color:#fecaca; background:#fef2f2;">🎤 汇报话术（1句话/30秒/3分钟）</button>
+        <button type="button" class="tab-btn" onclick="openPitchModal()" style="padding:4px 10px; font-size:11px; color:#991b1b; border-color:#fecaca; background:#fef2f2;">方案摘要（一句话 / 30秒 / 3分钟）</button>
     </div>
     <button class="tab-btn" onclick="stepSlide(1)">下一页 →</button>
 </div>
 
-<!-- 汇报话术弹窗（一句话 / 30秒 / 3分钟版本，不影响 9 页 PDF 打印） -->
+<!-- 方案摘要弹窗（一句话 / 30秒 / 3分钟版本，不影响 9 页 PDF 打印） -->
 <div class="pitch-modal-mask" id="pitchModal" onclick="if(event.target===this) closePitchModal()">
-    <div class="pitch-modal-box" role="dialog" aria-modal="true" aria-label="【一机】汇报话术速查">
+    <div class="pitch-modal-box" role="dialog" aria-modal="true" aria-label="【一机】方案摘要">
         <div class="pitch-modal-hd">
             <div class="pitch-modal-title">
                 <span class="hero-crimson-chip">【一机】</span>
-                <span>会前汇报与沟通话术（一句话 · 30 秒 · 3 分钟版本）</span>
+                <span>方案摘要（一句话 · 30 秒 · 3 分钟版本）</span>
             </div>
             <button type="button" class="pitch-modal-close" onclick="closePitchModal()" title="关闭 (Esc)">✕</button>
         </div>
         <div class="pitch-tab-strip">
             <div class="pitch-tab-btns">
-                <button type="button" class="pitch-tab-btn active" data-pitch="all" onclick="filterPitchTab('all', this)">全部三版速览</button>
-                <button type="button" class="pitch-tab-btn" data-pitch="s1" onclick="filterPitchTab('s1', this)">10 秒 · 一句话版</button>
-                <button type="button" class="pitch-tab-btn" data-pitch="s30" onclick="filterPitchTab('s30', this)">30 秒 · 解释版</button>
-                <button type="button" class="pitch-tab-btn" data-pitch="s180" onclick="filterPitchTab('s180', this)">3 分钟 · 详细汇报稿</button>
+                <button type="button" class="pitch-tab-btn active" data-pitch="all" onclick="filterPitchTab('all', this)">全部摘要</button>
+                <button type="button" class="pitch-tab-btn" data-pitch="s1" onclick="filterPitchTab('s1', this)">一句话摘要（10 秒）</button>
+                <button type="button" class="pitch-tab-btn" data-pitch="s30" onclick="filterPitchTab('s30', this)">30 秒核心摘要</button>
+                <button type="button" class="pitch-tab-btn" data-pitch="s180" onclick="filterPitchTab('s180', this)">3 分钟详细摘要</button>
             </div>
             <span id="pitchCopyTip" style="font-size:11px; color:#0f766e; font-weight:700;">按 Esc 键或点击遮罩关闭</span>
         </div>
         <div class="pitch-modal-bd">
             <div class="pitch-card is-crimson" data-pitch-card="s1">
                 <div class="pitch-card-hd">
-                    <div class="pitch-card-title">一、一句话介绍版<span class="pitch-badge">约 10 秒 · 电梯定调 / 微信发领导</span></div>
+                    <div class="pitch-card-title">一、一句话摘要<span class="pitch-badge">约 10 秒 · 一句话把握核心定位</span></div>
                     <button type="button" class="pitch-copy-btn" onclick="copyPitchCard('pitchText1', this)">📋 一键复制</button>
                 </div>
                 <div class="pitch-body" id="pitchText1"><strong><span class="kw-crimson">【一机】（公路养护统计年报智能体一体机）</span></strong>是湖北省交通厅 <span class="kw-crimson">2026-57-3-2</span> 课题的实体成果，在不替代原系统、原始数据不出专网的前提下，盘活全国通用 <span class="kw-crimson">17 类 42 表</span>养护年报，平时辅助科学养护，汛期提前 <span class="kw-crimson">30 分钟</span>联动清路保通，未来还将作为路网数智枢纽全面用于<span class="kw-crimson">交能融合产业生态</span>。</div>
@@ -3404,33 +3404,33 @@
 
             <div class="pitch-card" data-pitch-card="s30">
                 <div class="pitch-card-hd">
-                    <div class="pitch-card-title">二、30 秒解释版<span class="pitch-badge">约 170 字 · 会前碰面 / 电话快速立项</span></div>
+                    <div class="pitch-card-title">二、30 秒核心摘要<span class="pitch-badge">约 170 字 · 快速掌握痛点、双态成效与落地节点</span></div>
                     <button type="button" class="pitch-copy-btn" onclick="copyPitchCard('pitchText30', this)">📋 一键复制</button>
                 </div>
-                <div class="pitch-body" id="pitchText30">我们依托省厅 <span class="kw-crimson">2026-57-3-2</span> 课题和约 26 亿元省公路水路数字化转型工程，把全国省市县必报、已运行 15 年以上的 <span class="kw-crimson">17 类 42 表公路养护年报</span>做成专网里的<strong>【一机】智能体</strong>。它解决两个断点：年报以前“重报轻用”，而外面的重卡车企和图商进不去专网、也没有路网隐蔽工程档案。<strong>【一机】驻扎内网机房，不改原系统、数据不出域：</strong>常态 <span class="kw-crimson">1～2 秒</span>筛出 1%～3% 高风险桩号，对接日常养护资金；汛期耦合定检档案、连续暴雨与 49 吨重卡动载，<span class="kw-crimson">提前 30 分钟</span>定性险情，<span class="kw-crimson">10 秒内</span>通过安全网闸向百度、高德推脱敏预警清路，对接防灾资金。今年 <span class="kw-crimson">12 月底前</span>就能用纯软镜像轻量嵌入既有在建市级数转项目助其验收，未来还将全面用于<span class="kw-crimson">交能融合产业生态</span>。</div>
+                <div class="pitch-body" id="pitchText30">依托省厅 <span class="kw-crimson">2026-57-3-2</span> 课题和约 26 亿元省公路水路数字化转型工程，将全国省市县必报、已运行 15 年以上的 <span class="kw-crimson">17 类 42 表公路养护年报</span>升级为专网内的<strong>【一机】智能体</strong>。方案打通两个核心断点：年报长期“重报轻用”，而外部重卡车企与图商进不去专网、也没有路网隐蔽工程档案。<strong>【一机】驻扎内网机房，不改原系统、原始数据不出域：</strong>常态 <span class="kw-crimson">1～2 秒</span>筛出 1%～3% 高风险桩号，对接日常养护资金；汛期耦合定检档案、连续暴雨与 49 吨重卡动载，<span class="kw-crimson">提前 30 分钟</span>定性险情，<span class="kw-crimson">10 秒内</span>通过安全网闸向百度、高德推脱敏预警清路，对接防灾资金。今年 <span class="kw-crimson">12 月底前</span>即可以纯软镜像轻量嵌入既有在建市级数转项目助其验收，未来还将全面用于<span class="kw-crimson">交能融合产业生态</span>。</div>
             </div>
 
             <div class="pitch-card" data-pitch-card="s180">
                 <div class="pitch-card-hd">
-                    <div class="pitch-card-title">三、3 分钟详细汇报版<span class="pitch-badge">约 780 字 · 对应 P01–P09 完整主讲词</span></div>
-                    <button type="button" class="pitch-copy-btn" onclick="copyPitchCard('pitchText180', this)">📋 一键复制完整稿</button>
+                    <div class="pitch-card-title">三、3 分钟详细摘要<span class="pitch-badge">约 780 字 · 对应 P01–P09 全案脉络</span></div>
+                    <button type="button" class="pitch-copy-btn" onclick="copyPitchCard('pitchText180', this)">📋 一键复制摘要</button>
                 </div>
                 <div class="pitch-body" id="pitchText180">
                     <div class="pitch-seg">
-                        <div class="pitch-seg-hd">1. 0:00–0:35｜是什么、谁主导、为什么由我们来做（对应 P01）</div>
-                        <div>各位领导、专家好，今天汇报的是 <span class="kw-crimson">【一机】· 公路养护统计年报智能体一体机</span>，它是湖北省交通运输厅 <span class="kw-crimson">2026-57-3-2</span> 科研课题（由湖北省公路事业发展中心主管，湖北省军民融合研究院有限责任公司牵头，华曙数字技术（浙江）有限公司与湖北铁道运输职业学院联合承担）面向工程实践的实体成果，依托省里约 26 亿元公路水路数字化转型工程。为什么不让原年报上报软件运维单位来做？因为原单位只管表单合规填报与入库归档；我们是在<span class="kw-crimson">不替代原填报系统</span>的前提下，把法定运行 15 年以上、全口径归集路线桩号、桥涵隧、病害和资金的 17 类 42 表年报盘活成全业务底座，用 <strong>17 套国标本体</strong>补齐跨系统桩号对齐、专网行业模型与“地灾—重卡—导航”联动能力。</div>
+                        <div class="pitch-seg-hd">1. 定位与依托（0:00–0:35｜对应 P01）</div>
+                        <div><span class="kw-crimson">【一机】· 公路养护统计年报智能体一体机</span>是湖北省交通运输厅 <span class="kw-crimson">2026-57-3-2</span> 科研课题（由湖北省公路事业发展中心主管，湖北省军民融合研究院有限责任公司牵头，华曙数字技术（浙江）有限公司与湖北铁道运输职业学院联合承担）面向工程实践的实体成果，依托省约 26 亿元公路水路数字化转型工程。区别于原年报上报软件运维单位仅负责表单修订与入库归档，本方案是在<span class="kw-crimson">不替代原填报系统</span>的前提下，将法定运行 15 年以上、全口径归集路线桩号、桥涵隧、病害和资金的 17 类 42 表年报盘活为全业务底座，用 <strong>17 套国标本体</strong>补齐跨系统桩号对齐、专网行业模型与“地灾—重卡—导航”联动能力。</div>
                     </div>
                     <div class="pitch-seg">
-                        <div class="pitch-seg-hd">2. 0:35–1:25｜解决什么痛点与核心商业价值（对应 P02、P04、P05）</div>
-                        <div>这套方案瞄准三大痛点：<strong>第一，年报长期“重报轻用”。</strong>年报采用 LRS 线性参照桩号体系，能与 GIS“一张图”精准映射，又没有笨重的矢量包袱，是最适合统筹 CPMS（路面）、CBMS（桥梁）、交调数据的业务逻辑地基；P04 通过“17 类 42 表骨架 × 牵头与执行智能体更新验证 × 知识规则库”防住幻觉与多头改数冲突，P05 已在 11 个处室的 08 智搜与 09 决策前台中得到实测验证。<strong>第二，常规养护与汛期防灾缺乏全链条研判依据。</strong>以梅大高速塌方复盘为例，灾前连续 14 天强降水，单点传感器和通用大模型认不出手工工单里的“局部积水”与 1～3 年老暗涵定检档案之间的因果关系。<strong>第三，外部车企与 SaaS 方案缺“路”且无公共数据授权——这正是【一机】的核心商业价值：</strong>车端 SaaS 和保险风控都在专网之外，进不去交通专网。唯有驻在内网的【一机】能在<span class="kw-crimson">原始数据不出域</span>前提下，经安全网闸输出几十字节脱敏风险指令，既帮政府实现防灾免责保通，又成为撬动重卡安全服务、营运险风控降赔与交能微网运营的核心商业枢纽。</div>
+                        <div class="pitch-seg-hd">2. 痛点与商业价值闭环（0:35–1:25｜对应 P02、P04、P05）</div>
+                        <div>本方案直击三大行业痛点：<strong>第一，年报长期“重报轻用”。</strong>年报采用 LRS 线性参照桩号体系，能与 GIS“一张图”精准映射，又无笨重的空间矢量包袱，是最适合统筹 CPMS（路面）、CBMS（桥梁）、交调数据的业务逻辑地基；P04 通过“17 类 42 表骨架 × 牵头与执行智能体更新验证 × 知识规则库”避免幻觉与多头改数冲突，P05 已在 11 个处室的 08 智搜与 09 决策前台中得到实测验证。<strong>第二，常规养护与汛期防灾缺乏全链条研判依据。</strong>以梅大高速塌方复盘为例，灾前连续 14 天强降水，单点传感器和通用大模型无法识别手工工单里的“局部积水”与 1～3 年老暗涵定检档案之间的因果联系。<strong>第三，外部车企与 SaaS 方案缺“路”且无公共数据授权——这正是【一机】的核心商业价值：</strong>车端 SaaS 和保险风控都在专网之外，无法接入交通专网。唯有驻在内网的【一机】能在<span class="kw-crimson">原始数据不出域</span>前提下，经安全网闸输出几十字节脱敏风险指令，既服务政端防灾免责保通，又成为撬动重卡安全服务、营运险风控降赔与交能微网运营的核心商业枢纽。</div>
                     </div>
                     <div class="pitch-seg">
-                        <div class="pitch-seg-hd">3. 1:25–2:15｜产品双交付形态、双态运行与实战推演（对应 P03、P06、P07）</div>
-                        <div>交付上提供双形态：<strong>形态 A</strong> 是 <span class="kw-crimson">45～50 万/套</span>的独立免运维一体机（38 万底座 + 5～10 万国产或 24G 推理卡），内置 14B 轻量化专业模型，<span class="kw-crimson">1～2 秒出结论</span>；<strong>形态 B</strong> 面向已有市级政务云 GPU 或无卡服务器，以纯软镜像调用本地 DeepSeek，直接省去算力卡重复投资。省级和集团统筹全要素版为 75.52～90 万。业务上对应<strong>常态与汛期双资金</strong>：常态筛出 1%～3% 高风险桩号辅助大中修排序；汛期对照梅大案例推演，前日“局部积水”工单经 LRS 桩号语义对齐高填方暗涵档案，事发前 <strong>35 分钟</strong> AI 因果定性险情，<span class="kw-crimson">≤10 秒</span>白名单推高德/百度标红清路，事发前 <strong>20 分钟</strong>引导重卡就近进服务区避险，把原 23 车坠落、48 人遇难的结果转化为 <span class="kw-crimson">0 坠落 0 伤亡</span>，处置闭环自动回写年报台账。</div>
+                        <div class="pitch-seg-hd">3. 产品双交付形态与“事前 30 分钟”推演（1:25–2:15｜对应 P03、P06、P07）</div>
+                        <div>交付上提供双形态：<strong>形态 A</strong> 为 <span class="kw-crimson">45～50 万/套</span>独立免运维一体机（38 万软件底座 + 5～10 万国产或 24G 推理卡），内置 14B 轻量化专业模型，<span class="kw-crimson">1～2 秒输出结论</span>；<strong>形态 B</strong> 面向已有市级政务云 GPU 或无卡服务器，以纯软镜像调用本地 DeepSeek，省去算力卡重复投入。省级和集团统筹全要素版为 75.52～90 万。业务上对应<strong>常态与汛期双资金</strong>：常态筛出 1%～3% 高风险桩号辅助大中修排序；汛期对照梅大案例推演，前日“局部积水”工单经 LRS 桩号语义对齐高填方暗涵档案，事发前 <strong>35 分钟</strong> AI 因果定性险情，<span class="kw-crimson">≤10 秒</span>白名单推高德/百度标红清路，事发前 <strong>20 分钟</strong>引导重卡就近进服务区避险，将原 23 车坠落、48 人遇难的灾变后果转化为 <span class="kw-crimson">0 坠落 0 伤亡</span>，处置闭环自动回写年报台账。</div>
                     </div>
                     <div class="pitch-seg">
-                        <div class="pitch-seg-hd">4. 2:15–3:00｜近期切入路径、经费通道与未来交能生态（对应 P08、P09）</div>
-                        <div>落地节奏上，我们不空等跨年新立项：<strong>今年 12 月底前（通道一，1～2 个月）</strong>，瞄准 <span class="kw-crimson">1 个既有在建市级公路数转项目</span>（在既有 200 万级分中心包内拆列 22 万多源融合 + 35 万私有化 = 57 万软件分项，或衔接通道二养护防汛快批），不改原架构、不增基层运维，以轻量镜像嵌入式上线，既助推在建项目“AI+业务实效”验收，又同步前置验证省厅课题原型。2027 年起扩展至 1～2 市 + 1 高速正式验收，用市级实效承接省级统建。<strong>长期生态定位：</strong><span class="kw-crimson">未来本一体机将全面用于交能融合产业生态</span>——围绕已部署的高速节点，横向衔接服务区光储充微网（如 3.7MW+3MWh 站，削峰降需量电费 15%～20%，单站年增效 30～50 万，30 对站年增效 1,000～1,500 万），向下协同【一芯】边端控能、V2G 计量与重卡绿电溯源清分及营运保险降赔（≥15%），形成“公路养护防灾 ＋ 零碳交能运营”的长期产业闭环。</div>
+                        <div class="pitch-seg-hd">4. 近期切入路径、经费通道与未来交能生态（2:15–3:00｜对应 P08、P09）</div>
+                        <div>推进节奏上不空等跨年新立项：<strong>今年 12 月底前（通道一，1～2 个月）</strong>，锁定 <span class="kw-crimson">1 个既有在建市级公路数转项目</span>（在既有 200 万级分中心包内拆列 22 万多源融合 + 35 万私有化 = 57 万软件分项，或衔接通道二养护防汛快批），不改原架构、不增基层运维，以轻量镜像嵌入式上线，助推在建项目实现“AI+业务实效”验收并同步前置验证省厅课题原型。2027 年起扩展至 1～2 市 + 1 高速正式验收，以市级实效承接省级统建。<strong>长期生态定位：</strong><span class="kw-crimson">未来本一体机将全面用于交能融合产业生态</span>——围绕已部署的高速节点，横向衔接服务区光储充微网（如 3.7MW+3MWh 站，削峰降需量电费 15%～20%，单站年增效 30～50 万，30 对站年增效 1,000～1,500 万），向下协同【一芯】边端控能、V2G 计量、重卡绿电溯源清分与营运保险降赔（≥15%），形成“公路养护防灾 ＋ 零碳交能运营”的长期产业闭环。</div>
                     </div>
                 </div>
             </div>
@@ -4255,7 +4255,7 @@
             const prev = btn.textContent;
             btn.textContent = '✓ 已复制';
             const tip = document.getElementById('pitchCopyTip');
-            if (tip) tip.textContent = '已复制话术内容到剪贴板';
+            if (tip) tip.textContent = '已复制摘要内容到剪贴板';
             setTimeout(() => { btn.textContent = prev; }, 1600);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
