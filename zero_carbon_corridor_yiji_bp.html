@@ -875,12 +875,12 @@
             color: #0f2b5b;
         }
         .e2e-tag {
-            font-size: 9.6px;
-            font-weight: 700;
-            color: #334155;
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            padding: 1px 8px;
+            font-size: 9.8px;
+            font-weight: 800;
+            color: #ffffff;
+            background: #0f2b5b;
+            border: 1px solid #0f2b5b;
+            padding: 1.5px 9px;
             border-radius: 4px;
             white-space: nowrap;
         }
@@ -926,16 +926,43 @@
         .e2e-row.is-old .e2e-arr { color: #64748b; }
         .e2e-row.is-new .e2e-arr { color: #0f2b5b; }
         .e2e-gis-cmp {
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            border-left: 3.5px solid #0f2b5b;
-            border-radius: 4px;
+            background: #eef3f9;
+            border: 1.5px solid #0f2b5b;
+            border-radius: 5px;
             padding: 3.5px 8px;
-            font-size: 10px;
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+        }
+        .e2e-gis-badge {
+            background: #0f2b5b;
+            color: #ffffff;
+            border-radius: 4px;
+            padding: 3px 9px;
+            font-size: 10.6px;
+            font-weight: 800;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.25;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .e2e-gis-badge span {
+            font-size: 8.6px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-top: 1px;
+        }
+        .e2e-gis-body {
+            font-size: 9.9px;
             color: #0f172a;
             line-height: 1.32;
+            display: flex;
+            align-items: center;
         }
-        .e2e-gis-cmp strong { color: #0f2b5b; font-weight: 800; }
+        .e2e-gis-body strong { color: #0f2b5b; font-weight: 800; }
         /* P06 全宽双态架构对照图（无左右留白） */
         .p06-arch-card {
             background: #ffffff;
@@ -2795,7 +2822,7 @@
             <div class="e2e-box">
                 <div class="e2e-hd">
                     <span>智能体并非新概念，核心即「端到端主动安全管控」：靠年报 LRS 桩号 ＋ 生成式 AI 语义匹配在时空全链串起</span>
-                    <span class="e2e-tag">当前 GIS“一张图”做不到</span>
+                    <span class="e2e-tag">关键对比：为什么 GIS 做不到</span>
                 </div>
                 <div class="e2e-row is-old">
                     <div class="e2e-row-lbl">原来是割裂的<br>四大断点</div>
@@ -2818,7 +2845,10 @@
                     <div class="e2e-step"><b>④ 输出端 · 前20分清路闭环</b>0坠落0伤亡，回写 L30c</div>
                 </div>
                 <div class="e2e-gis-cmp">
-                    <strong>为何当前 GIS“一张图”做不到（梅大例证）：</strong>“一张图”必须按经纬度坐标硬叠加，遇到无坐标老图纸与口语工单天然断开；【一机】以<strong>年报 LRS 桩号</strong>为尺、用生成式 AI 做<strong>语义匹配</strong>，将 <strong>①1～3年前“高填方暗涵”定检文本 ＋ ②前日17:30“局部积水”口语工单 ＋ ③14天暴雨与深夜49t重卡</strong> 在时空准确串起，推导出渗流软化因果链。
+                    <div class="e2e-gis-badge">为什么 GIS 做不到<span>一张图 vs 语义匹配（梅大例证）</span></div>
+                    <div class="e2e-gis-body">
+                        <div><strong>① 只认经纬度硬重合、不识语义</strong>：无坐标老图纸与口语工单“局部积水”在 GIS 图层上天然断开；<strong>② 只会静态叠加、不会时空推演</strong>：【一机】以<strong>年报 LRS 桩号</strong>为尺、用生成式 AI 做<strong>语义匹配</strong>，把 <strong>1～3年前“高填方暗涵”定检文本 ＋ 前日17:30“局部积水” ＋ 14天暴雨与49t重卡</strong> 在时空串起，推出渗流软化因果链。</div>
+                    </div>
                 </div>
             </div>
         </div>
