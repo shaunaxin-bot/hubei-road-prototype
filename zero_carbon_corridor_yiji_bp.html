@@ -500,23 +500,87 @@
             padding: 12px 24px 14px;
             overflow-y: auto;
         }
-        #p02 .grid-3, #p08 .grid-3, #p09 .grid-2 { flex: 1; align-items: stretch; }
-        #p02 .card-soft, #p09 .card-soft, #p09 .card-emerald {
+        #p02 .grid-3 { flex: 1; align-items: stretch; }
+        #p02 .card-soft {
             padding: 18px 18px;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
         }
-        #p08 .card-emerald, #p08 .card-amber, #p08 .card-dark {
-            padding: 13px 15px;
+        #p02 ul.clean { gap: 10px; margin-top: 4px; }
+        #p02 ul.clean li { font-size: 12.6px; line-height: 1.62; }
+
+        #p08 .slide-bd { gap: 8px; padding: 10px 24px 11px; justify-content: space-between; }
+        #p08 table.bp-table th, #p08 table.bp-table td { padding: 5.5px 9px; font-size: 11.1px; line-height: 1.38; }
+        #p08 .grid-2 { flex: 1; min-height: 0; align-items: stretch; gap: 12px; }
+        #p08 .card-amber, #p08 .card-soft { padding: 11px 14px; display: flex; flex-direction: column; justify-content: flex-start; }
+        #p08 ul.clean { gap: 5px; margin-top: 2px; }
+        #p08 ul.clean li { font-size: 11.4px; line-height: 1.44; }
+        #p08 .callout-bar, #p09 .callout-bar { padding: 8px 14px; font-size: 11.4px; line-height: 1.42; }
+        .cyc-pill {
+            display: inline-block;
+            font-size: 10.2px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+            margin-bottom: 2px;
+        }
+        .cyc-fast { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .cyc-mid  { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+        .cyc-proj { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .cyc-long { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+        #p09 .slide-bd { gap: 8px; padding: 10px 24px 11px; justify-content: space-between; }
+        .p09-goal-box {
+            background: #f8fafc;
+            border: 1.5px solid #0f2b5b;
+            border-left: 5px solid #059669;
+            border-radius: 8px;
+            padding: 8px 12px;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            gap: 6px;
+            flex-shrink: 0;
         }
-        #p02 ul.clean, #p09 ul.clean { gap: 10px; margin-top: 4px; }
-        #p02 ul.clean li, #p09 ul.clean li { font-size: 12.6px; line-height: 1.62; }
-        #p08 ul.clean { gap: 7px; margin-top: 4px; }
-        #p08 ul.clean li { font-size: 11.7px; line-height: 1.48; }
+        .p09-goal-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .p09-goal-title { font-size: 12.6px; font-weight: 800; color: #0f2b5b; }
+        .p09-goal-badge {
+            font-size: 10.4px;
+            font-weight: 700;
+            color: #065f46;
+            background: #d1fae5;
+            border: 1px solid #6ee7b7;
+            padding: 1px 8px;
+            border-radius: 999px;
+        }
+        .p09-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .p09-kpi {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #059669;
+            border-radius: 6px;
+            padding: 6px 9px;
+            font-size: 10.8px;
+            color: #334155;
+            line-height: 1.38;
+        }
+        .p09-kpi-val {
+            font-size: 12.6px;
+            font-weight: 800;
+            color: #0f2b5b;
+            margin-bottom: 2px;
+        }
+        #p09 .grid-2 { flex: 1; min-height: 0; align-items: stretch; gap: 12px; }
+        #p09 .card-soft, #p09 .card-emerald { padding: 11px 14px; display: flex; flex-direction: column; justify-content: flex-start; }
+        #p09 ul.clean { gap: 5px; margin-top: 2px; }
+        #p09 ul.clean li { font-size: 11.6px; line-height: 1.44; }
         #p04 .grid-2 { flex: 1; min-height: 0; align-items: stretch; }
         #p04 .grid-2 > div { min-height: 0; }
         #p06 .flow-row { margin-top: 0; }
@@ -2934,78 +2998,146 @@
         </div>
     </section>
 
-    <!-- P08 重点适用单位与经费保障 -->
+    <!-- P08 重点适用单位、经费通道与申请周期 -->
     <section class="slide" id="p08">
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P08</span>
-                <h2 class="slide-title">重点适用单位、经费保障渠道与综合效益分析</h2>
+                <h2 class="slide-title">经费保障通道、审批申请周期与综合效益评估</h2>
             </div>
-            <span class="slide-tag">集约复用既有预算 · 不增加基层运维负担</span>
+            <span class="slide-tag">按申请周期分档衔接 · 集约复用既有预算</span>
         </div>
         <div class="slide-bd">
-            <div class="grid-3">
-                <div class="card-emerald">
-                    <div class="card-title"><span class="num-chip">1</span>先行落地：重点适用单位与经费通道</div>
-                    <ul class="clean">
-                        <li><strong>地市交通运输局 / 市公路中心（主力推荐 · 市建县用）：</strong>上承省级考核、下审 6～12 县年报与水毁核报任务最重。可嵌入<strong>地市数转 200 万分中心项目（22 万多源融合 + 35 万私有化 = 57 万分项预算</strong>，调用荆楚云等政务云 GPU 算力）或养护经费，实现<strong>“市级统建审表、县区共享核报”</strong>。</li>
-                        <li><strong>地市应急防灾协同通道（内网计算 + L33 旁路报送）：</strong>应急管理专网缺少公路年报与老图纸台账，【一机】坚持<strong>驻交通内网计算、原始数据不出域</strong>，仅经 <strong>L33 旁路</strong>向应急大厅推送高危预警与 L32 物资状态（适配防汛预警 <strong>22～35 万</strong>前置节点子项）；交通内部服务<strong>应急保障与安全监督汛期防灾留痕</strong>。</li>
-                        <li><strong>高速路段运营公司（企业级高危防灾试点）：</strong>与普通公路行政序列分线实施，适配大中修顺带、安防治理或零碳试点经费（<strong>45～50 万</strong>标配 / <strong>75.52～90 万</strong>全要素），重点开展梅大式高填方事前清路示范并预留微网接口。</li>
-                    </ul>
-                </div>
+            <table class="bp-table">
+                <thead>
+                    <tr>
+                        <th style="width:18%;">经费保障通道</th>
+                        <th style="width:20%;">适用单位与牵头部门</th>
+                        <th style="width:25%;">列支科目与参考额度</th>
+                        <th style="width:18%;">申请与审批周期</th>
+                        <th style="width:19%;">部署方式与集约要点</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>通道一｜地市交通数转分中心分项（先行主力）</strong></td>
+                        <td>地市交通运输局 / 市公路中心（数据统筹、科信科牵头）</td>
+                        <td>从既有 <strong>200 万地市数转分中心包</strong>内拆列 <strong>22 万多源融合 + 35 万私有化 = 57 万软件子项</strong></td>
+                        <td><span class="cyc-pill cyc-fast">1～2 个月（最快）</span><br>预算已在库，随分中心总集或增补子项合同列支，免跨年等立项</td>
+                        <td>调荆楚云等市级政务云 GPU，纯软件镜像交付、市建县用</td>
+                    </tr>
+                    <tr>
+                        <td><strong>通道二｜市级日常养护与汛期安全保障经费</strong></td>
+                        <td>地市公路中心养护科 / 安全监督与应急保障科</td>
+                        <td>日常养护管理、灾毁排查或防汛安全保障经费（<strong>38 万基础底座 / 45～50 万标配</strong>）</td>
+                        <td><span class="cyc-pill cyc-fast">1～3 个月（汛前快批）</span><br>走年度养护经费切块调剂或限额采购，每年 3–5 月汛前最迫切</td>
+                        <td>市级统一部署、开放县区核验上报端口，县级不单独购机</td>
+                    </tr>
+                    <tr>
+                        <td><strong>通道三｜地市应急防灾与地灾预警子包（L33 协同）</strong></td>
+                        <td>市应急管理局（防汛减灾大包总集）＋ 交通应急保障处</td>
+                        <td>防汛抗旱 / 自然灾害监测预警中的<strong>涉路前置节点子项（22～35 万纯软或 45 万一体机）</strong></td>
+                        <td><span class="cyc-pill cyc-mid">2～4 个月（随包接入）</span><br>依托在建或年度增补防汛预警工程切分子项落地</td>
+                        <td>【一机】驻交通内网本地算，经 L33 旁路报预警与 L32 物资</td>
+                    </tr>
+                    <tr>
+                        <td><strong>通道四｜高速运营企业大中修 / 安防 / 零碳试点</strong></td>
+                        <td>省交投集团 / 高速路段运营公司（养护部、安监部、机电部）</td>
+                        <td>大中修顺带、安防隐患治理或零碳试点（<strong>45～50 万标配 / 75.52～90 万全要素</strong>）</td>
+                        <td><span class="cyc-pill cyc-proj">3～6 个月（随工程立项）</span><br>随集团年度计划、科研试点或大中修工可批复同步列支</td>
+                        <td>聚焦高填方防塌清路示范，并预留服务区微网接入接口</td>
+                    </tr>
+                    <tr>
+                        <td><strong>通道五｜省级公路统筹与省厅专项（中长期统建）</strong></td>
+                        <td>省公路事业发展中心 / 省厅专班（转化 2026-57-3-2 课题）</td>
+                        <td>省级公路数据治理与路网监测应急专项（<strong>75.52 万</strong>高级版 / <strong>85～90 万</strong>全要素版）</td>
+                        <td><span class="cyc-pill cyc-long">6～12 个月（跨年招标）</span><br>需经上年 Q4 申报→预算批复→财评→公开招标完整财政流程</td>
+                        <td>以地市示范验收成效反向支撑省级统建，带动全省推广</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
                 <div class="card-amber">
-                    <div class="card-title"><span class="num-chip">2</span>中期推广：省级统建扩面与交能增效</div>
+                    <div class="card-title"><span class="num-chip">1</span>中长期经济与协同效益：高速服务区交能微网 + 远期【一芯】</div>
                     <ul class="clean">
-                        <li><strong>省级公路中心统建推广与全国应用：</strong>省级专项立项周期相对较长，待地市与路段样板形成实效后，可顺畅对接<strong>省公路中心（75.52～90 万全要素版）</strong>，支撑全省数据质量通报督办，并依托全国统一 17 类 42 表国标低成本向外省推广。</li>
-                        <li><strong>高速服务区微网节能降本（交能协同）：</strong>驻高速内网【一机】横向衔接服务区光储充微网（如 3.7MW+3MWh 示范站），通过车流预测削峰降低需量电费 <strong>15%～20%</strong>、灾前调度提升快充利用率 <strong>10%～15%</strong>；单站年节电与运营效益约 <strong>30～50 万</strong>，30 对站年综合降本增收 <strong>1,000～1,500 万/年</strong>。</li>
+                        <li><strong>服务区光储充微网增效（1–10 扩展期）：</strong>驻高速内网【一机】横向衔接服务区微网（如 3.7MW+3MWh 站），车流预测削峰降低需量电费 <strong>15%～20%</strong>、灾前调度提升快充利用率 <strong>10%～15%</strong>；单站年节电与运营收益约 <strong>30～50 万</strong>，30 对站年综合增效 <strong>1,000～1,500 万/年</strong>。</li>
+                        <li><strong>远期【一芯】边端控能与行业效益（10–N）：</strong>向下衍生【一芯】模组支撑过温毫秒级联锁与 V2G 计量；远期延伸干线新能源重卡绿电溯源清分及营运货车保险风险减量（赔付率降 ≥15%）。</li>
                     </ul>
                 </div>
-                <div class="card-dark">
-                    <div class="card-title">3 · 远期演进：边端控能与行业延伸价值</div>
+                <div class="card-soft">
+                    <div class="card-title"><span class="num-chip">2</span>为什么建议“先走 1～3 个月快批通道”，再向上衔接省级专项？</div>
                     <ul class="clean">
-                        <li><strong>【一芯】边端安全控能演进：</strong>由内网【一机】下发脱敏调度指令，向下延伸标准化<strong>【一芯】控能模组</strong>，就地处理高频 BMS 与电力波形，实现过温毫秒级联锁、断网自治与 V2G 双向可信计量。</li>
-                        <li><strong>行业安全与绿色延展效益（远期全国空间）：</strong><br>· 干线新能源重卡绿电溯源清分（约 0.03～0.05 元/度，远期规模约 <strong>20 亿/年</strong>）<br>· 营运货车安全风险减量（约 200～400 元/车/年，赔付率降 ≥15%，远期约 <strong>20 亿/年</strong>）。</li>
+                        <li><strong>避开 6～12 个月新立项空窗：</strong>通过<strong>通道一（地市数转 57 万分项）</strong>与<strong>通道二（养护/防汛快批）</strong>，可在 1～3 个月内用既有在库预算启动建设，不空等跨年度财政公开招标。</li>
+                        <li><strong>县级减负与安全零突破：</strong>县区不单建算力设备（市级统建带县使用）；跨部门对接应急厅坚持交通内网本地计算 + <strong>L33 脱敏旁路</strong>，不外迁原始涉密年报与图纸。</li>
                     </ul>
                 </div>
             </div>
+
             <div class="callout-bar">
-                <div><strong>集约与边界原则：</strong><strong>① 县级不单建算力主机</strong>（由地市统一部署并向县级开放端口，避免重复建设）；<strong>② 严守交通数据不出域</strong>（不向外部迁移原表与图纸，坚持本地计算 + L33 脱敏旁路）；<strong>③ 复用既有政务云与微网共建模式</strong>，不增加高额基建投入。</div>
+                <div><strong>经费合规与集约口径：</strong>① <strong>通道一、二、三</strong>优先复用市级政务云 GPU，大幅压减硬件经费占比；② <strong>通道四</strong>结合大中修与零碳共建，不增高额基建投入；③ 通过先行地市形成可审计实效报告后，顺畅承接<strong>通道五</strong>省级统建经费。</div>
             </div>
         </div>
     </section>
 
-    <!-- P09 分阶段试点推进与多方协同 -->
+    <!-- P09 0–1 现阶段具体目标与试点推进路线 -->
     <section class="slide" id="p09">
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P09</span>
-                <h2 class="slide-title">分阶段试点推进路线与多方协同保障机制</h2>
+                <h2 class="slide-title">0–1 现阶段核心目标、分阶段推进路线与协同机制</h2>
             </div>
-            <span class="slide-tag">不替代既有系统 · 零封道快速实施</span>
+            <span class="slide-tag">先行验证可审计实效 · 不替代既有系统</span>
         </div>
         <div class="slide-bd">
+            <div class="p09-goal-box">
+                <div class="p09-goal-hd">
+                    <span class="p09-goal-title">0–1 现阶段核心量化目标（当前～6 个月先行落地期 · 验收交付硬指标）</span>
+                    <span class="p09-goal-badge">推动 2026-57-3-2 课题成果由“科研原型”转化为“可验收工程样板”</span>
+                </div>
+                <div class="p09-kpi-grid">
+                    <div class="p09-kpi">
+                        <div class="p09-kpi-val">1～2 地市 + 1 高速段</div>
+                        实质落地 1～2 个地市交通局/公路中心（市建县用）及 1 条高速高危边坡试点段并完成正式验收。
+                    </div>
+                    <div class="p09-kpi">
+                        <div class="p09-kpi-val">17 类 42 表 + 1,500 图谱</div>
+                        固化课题分类分级规范与数智工具，实现既有年报即插即用、里程三口径零错算与工单无坐标对齐。
+                    </div>
+                    <div class="p09-kpi">
+                        <div class="p09-kpi-val">前 35 分定性 / 10 秒达</div>
+                        汛期推演与演练达成灾前 ≥30 分钟风险研判、≤10 秒 L33 旁路推送应急大厅及图商导航清路。
+                    </div>
+                    <div class="p09-kpi">
+                        <div class="p09-kpi-val">1 套可复制标准包</div>
+                        形成经实测审计的“市建县用＋应急旁路”部署规范与造价模板，支撑省中心 75.52 万+部署。
+                    </div>
+                </div>
+            </div>
+
             <div class="grid-2">
                 <div class="card-soft">
-                    <div class="card-title">三阶段推进路线（先市县协同、后全省推广）</div>
+                    <div class="card-title">三阶段推进路线（0–1 落地定型 → 1–10 扩面推广 → 10–N 深化）</div>
                     <ul class="clean">
-                        <li><strong>第一阶段（先行试点验证 · 1–3 个月）</strong>：① 优先选取 1 个具备数字化转型分中心或防汛预警升级需求的<strong>地市交通局 / 公路中心</strong>，复用既有政务云算力或联合巡检设备方部署标准底座（<strong>22 万融合 / 35 万私有化或 45～50 万一体机</strong>），同步开通下辖县区核验上报与市应急 L33 联动；② 结合既有条件同步选取 1 条<strong>高速高危边坡重点路段</strong>开展汛期提前 30 分钟避险清路验证。</li>
-                        <li><strong>第二阶段（省级规范推广 · 6–12 个月）</strong>：总结试点运行实效，向上对接<strong>省公路中心（75.52～90 万全要素版）</strong>及<strong>省交投集团多路段</strong>；借助省级数据质量督办机制推广地市标准配置，并依托国家统一 17 类 42 表格式向其他省份推广应用。</li>
-                        <li><strong>第三阶段（交能融合深化 · 长期演进）</strong>：围绕已部署【一机】的高速廊道，逐步衔接服务区光储充微网与边端【一芯】控能升级，形成“常态科学养护＋汛期安全清路＋能源降费增效”长期运行机制。</li>
+                        <li><strong>第一阶段｜0–1 先行目标期（当前～6 个月，走通道一/二/三/四）：</strong><br>· 第 1～2 周：对接 1 个地市数转分中心或防汛应急项目，接入多年度 42 表年报、定检及巡查工单；<br>· 第 3～4 周：完成专网一体机或政务云（如荆楚云）纯软件镜像部署，开通县区上报核验与 L33 旁路；<br>· 第 5～8 周：完成梅大类高填方场景推演、跨处室问答核验测试及试点单位正式验收。</li>
+                        <li><strong>第二阶段｜1–10 省级推广期（6–18 个月，衔接通道五）：</strong><br>以 0–1 地市与高速试点报告为基础，向<strong>省公路中心（75.52～90 万全要素）</strong>及省交投汇报落地，依托省级督办推动省内各地市复制并向全国通用 17 类 42 表省份外拓。</li>
+                        <li><strong>第三阶段｜10–N 交能深化期（中长期演进）：</strong><br>围绕已部署的高速节点，横向接通服务区光储充微网与【一芯】边端控能，形成“护航养护＋防灾安全＋能源降费”长效机制。</li>
                     </ul>
                 </div>
                 <div class="card-emerald">
-                    <div class="card-title">试点实施四方协同分工机制（权责清晰、平稳接入）</div>
+                    <div class="card-title">0–1 现阶段落地保障：四方协同分工机制（权责清晰、平稳接入）</div>
                     <ul class="clean">
-                        <li><strong>1. 业主牵头单位（地市交通局 / 公路中心 / 高速路段公司）</strong>：<br>统筹提出年报稽核、安全督办与防汛保通业务目标，提供历年养护年报、定检档案及专网机房部署环境（全程严守原始数据不出内网）。</li>
-                        <li><strong>2. 地市数转及应急防灾总集成单位</strong>：<br>负责政务云算力接入、既有指挥大厅接口联调及项目总体实施，【一机】作为标准化年报与防灾研判单元无缝嵌入，不推翻已有平台建设成果。</li>
-                        <li><strong>3. 前端智能巡检与路基监测设备单位</strong>：<br>承担车载巡检影像采集、边坡及场坪实时监测数据上送，与内网【一机】形成“前端感知采集＋内网年报因果复核”一体化保障。</li>
-                        <li><strong>4. 【一机】技术底座支撑团队</strong>：<br>提供 17 套国标本体、42 表解析引擎、14B 行业轻量化本地模型与运行支撑，协助业主完成验证评估、一线培训及常态化台账维护。</li>
+                        <li><strong>1. 业主牵头单位（地市交通局 / 公路中心 / 高速路段公司）：</strong><br>明确年报稽核、安全督办与汛期保通目标，提供既有年报台账、定检档案及内网运行环境（全程严格执行原始数据不出内网机房）。</li>
+                        <li><strong>2. 地市数转及应急防灾总集成单位：</strong><br>承担政务云 GPU 对接、既有应急/路网平台接口联调与项目总包集成，【一机】作为标准化年报与防灾研判子系统无缝嵌入既有项目。</li>
+                        <li><strong>3. 前端智能巡检与路基监测设备单位：</strong><br>承担车载巡检影像采集、边坡及场坪实时监测数据上送，与内网【一机】形成“前端感知采集＋内网年报因果复核”一体化联动。</li>
+                        <li><strong>4. 【一机】技术底座与课题支撑团队：</strong><br>依托 <strong>2026-57-3-2</strong> 课题成果提供 17 套国标本体、42 表引擎与 14B 轻量化本地模型，完成联调交付、人员培训及验收材料归档。</li>
                     </ul>
                 </div>
             </div>
+
             <div class="callout-bar">
-                <div><strong>现阶段实施建议：</strong>优先依托地市交通数转分中心或防汛预警既有项目先行试点，以“市级统建、县级共享、应急旁路联动”集约方式最快见到安全与管理实效，再视成效稳步向省级统建与高速微网推广。</div>
-                <span style="white-space:nowrap; color:#6ee7b7; font-weight:700;">支持先行开展地市或示范路段对接评估</span>
+                <div><strong>0–1 现阶段行动聚焦：</strong>集中力量在未来 3～6 个月内完成 <strong>1～2 个地市统建标杆与 1 条高速试点</strong>，用 1–2 个月快批经费通道形成正式验收报告，为全省及跨省推广立住真实工程基准。</div>
+                <span style="white-space:nowrap; color:#6ee7b7; font-weight:700;">支持即刻启动地市或示范路段对接评估</span>
             </div>
         </div>
     </section>
