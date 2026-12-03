@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>商业计划书 - 【一机】· 公路养护统计年报智能体一体机（0–1 孵化版）</title>
+    <title>【一机】· 公路养护统计年报智能体一体机 建设与推广方案</title>
     <style>
         :root {
             --ink: #0f172a;
@@ -354,7 +354,7 @@
             color: #f1f5f9;
             line-height: 1.4;
         }
-        .cover-why-old strong {
+        .cover-why-old > strong:first-child {
             display: block;
             color: #fca5a5;
             font-size: 11px;
@@ -369,12 +369,13 @@
             color: #ffffff;
             line-height: 1.4;
         }
-        .cover-why-new strong {
+        .cover-why-new > strong:first-child {
             display: block;
             color: #6ee7b7;
             font-size: 11px;
             margin-bottom: 1px;
         }
+        .cover-why-new b { color: #a7f3d0; font-weight: 700; }
         .cover-stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -448,15 +449,22 @@
             overflow-y: auto;
         }
         #p02 .grid-3, #p08 .grid-3, #p09 .grid-2 { flex: 1; align-items: stretch; }
-        #p02 .card-soft, #p08 .card-emerald, #p08 .card-amber, #p08 .card-dark,
-        #p09 .card-soft, #p09 .card-emerald {
+        #p02 .card-soft, #p09 .card-soft, #p09 .card-emerald {
             padding: 18px 18px;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
         }
-        #p02 ul.clean, #p08 ul.clean, #p09 ul.clean { gap: 10px; margin-top: 4px; }
-        #p02 ul.clean li, #p08 ul.clean li, #p09 ul.clean li { font-size: 12.6px; line-height: 1.62; }
+        #p08 .card-emerald, #p08 .card-amber, #p08 .card-dark {
+            padding: 13px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        #p02 ul.clean, #p09 ul.clean { gap: 10px; margin-top: 4px; }
+        #p02 ul.clean li, #p09 ul.clean li { font-size: 12.6px; line-height: 1.62; }
+        #p08 ul.clean { gap: 7px; margin-top: 4px; }
+        #p08 ul.clean li { font-size: 11.7px; line-height: 1.48; }
         #p04 .grid-2 { flex: 1; min-height: 0; align-items: stretch; }
         #p04 .grid-2 > div { min-height: 0; }
         #p06 .flow-row { margin-top: 0; }
@@ -1749,7 +1757,7 @@
 <header class="topbar">
     <div class="topbar-brand">
         <span class="dot"></span>
-        <span>【一机】· 年报智能体一体机 BP</span>
+        <span>【一机】· 年报与防灾智能体方案</span>
     </div>
     <nav class="topbar-nav" id="navPills">
         <a class="nav-pill active" href="#p01" data-idx="0">P01 定位</a>
@@ -1759,8 +1767,8 @@
         <a class="nav-pill" href="#p05" data-idx="4">P05 智搜×决策</a>
         <a class="nav-pill" href="#p06" data-idx="5">P06 双态闭环</a>
         <a class="nav-pill" href="#p07" data-idx="6">P07 梅大推演</a>
-        <a class="nav-pill" href="#p08" data-idx="7">P08 商业模式</a>
-        <a class="nav-pill" href="#p09" data-idx="8">P09 孵化招募</a>
+        <a class="nav-pill" href="#p08" data-idx="7">P08 建设与经费</a>
+        <a class="nav-pill" href="#p09" data-idx="8">P09 试点推进</a>
     </nav>
     <div class="topbar-actions">
         <a href="./zero_carbon_corridor.html" class="btn-mode" style="text-decoration:none;">← 返回零碳走廊</a>
@@ -1774,19 +1782,19 @@
     <!-- P01 封面与定位 -->
     <section class="slide slide-cover is-current" id="p01">
         <div class="cover-meta">
-            <div class="cover-kicker">0–1 商业孵化计划书 · 轻资产内网 AI 硬件与智能体底座</div>
+            <div class="cover-kicker">公路数字化转型与防灾安全专项方案 · 专网智能体一体机底座</div>
             <div class="cover-num">P01 / 09</div>
         </div>
         <div class="cover-hero">
             <h1>【一机】· 公路养护统计年报智能体一体机</h1>
             <div class="cover-slogan">盘活 15+ 年全国通用养护年报底座 · 常态辅助科学养护，汛期提前 30 分钟避险清路</div>
             <p class="cover-lead">
-                <strong>0–1 现阶段卖给谁：</strong>主攻<strong>地市级交通局 / 市公路中心</strong>（承压省考核、统筹辖区国省道＋农路），优先经已入围<strong>地市数转 200 万分中心包</strong>的总包方或车载 AI 硬件商借船切入（“市买单、带县用”，不单点跑县）；并行以<strong>驻交通内网、L33 旁路报送</strong>切入<strong>地市应急防灾预警子包</strong>及<strong>高速路段公司试点</strong>，1–10 再反向推省中心扩面与服务区微网【一芯】协同。
+                <strong>现阶段重点建设与适用对象：</strong>依托全国统一的《公路养护统计调查制度》（17 类 42 表），优先面向<strong>地市级交通运输局与市公路中心</strong>统筹建设（市级统建审表、下辖县区协同上报核验，避免基层重复建设），并可顺畅嵌入既有<strong>地市数字化转型分中心（200 万分中心中的 22 万融合与 35 万私有化子项）</strong>及<strong>市应急防灾预警项目</strong>（交通内网计算、经 L33 旁路报送预警）；同步依托大中修、安防与零碳试点服务<strong>高速路段运营公司</strong>，后续逐步向省级统建与服务区微网协同延伸。
             </p>
         </div>
         <div class="cover-note">
             <div class="cover-note-hd">
-                <span class="cover-note-title">📌 核心概念释义：什么是“公路养护统计年报”？（全行业总账 × 全国省市县统一可复制）</span>
+                <span class="cover-note-title">核心概念释义：什么是“公路养护统计年报”？（全行业总账 × 全国省市县统一标准）</span>
                 <span class="cover-note-badge">2008年立制（国统制〔2008〕71号）· 2010年全国统型 · 现行国统制〔2025〕25号延至2028年</span>
             </div>
             <div class="cover-note-text">
@@ -1816,44 +1824,44 @@
             </div>
             <div class="cover-note-highlights">
                 <div class="cover-note-lrs">
-                    <strong>🧭 LRS 桩号体系 × 轻量化因果基座：</strong>年报天然采用<strong>LRS（线性参照）与桩号体系</strong>，可与 <strong>GIS（即“一张图”）</strong>精准映射，又无需背负其笨重的空间矢量包袱——是做 <strong>AI 因果链</strong>非常理想的数据源，也是整合 <strong>CPMS（路面）、CBMS（桥梁）、交通量</strong>的统一底座和<strong>业务逻辑基座</strong>。
+                    <strong>LRS 桩号体系 × 轻量化因果基座：</strong>年报天然采用<strong>LRS（线性参照）与桩号体系</strong>，可与 <strong>GIS（即“一张图”）</strong>精准映射，又无需背负其笨重的空间矢量包袱——是支撑<strong>多源因果分析</strong>的理想数据源，也是整合 <strong>CPMS（路面）、CBMS（桥梁）、交通量</strong>的统一数据与<strong>业务逻辑基座</strong>。
                 </div>
                 <div class="cover-note-rep">
-                    <strong>🌐 省市县统一格式 × 全国规模复制：</strong>全国所有<strong>省、市、县三级</strong>均按“县填→市审→省核→部入库”执行同一国家法定主表格式与口径（国省干线+农路）。湖北完成全流程验证的<strong>17套国标本体与42表引擎</strong>具备跨省通用底座，元映射兼容版本列差异与省级扩展即可批量复制。
+                    <strong>省市县统一格式 × 全国规范推广：</strong>全国所有<strong>省、市、县三级</strong>均按“县填→市审→省核→部入库”执行同一国家法定主表格式与口径（国省干线+农路）。湖北完成全流程验证的<strong>17套国标本体与42表引擎</strong>具备跨省通用能力，兼容版本列差异与省级扩展即可迅速推广。
                 </div>
             </div>
         </div>
         <div class="cover-why-card">
             <div class="cover-why-hd">
-                <span class="cover-why-title">⚡ 为何由我们团队承建，而非传统年报软件维护商？</span>
+                <span class="cover-why-title">合作分工建议：为什么需引入专业智能体联合承建，而非仅沿用传统年报维护模式？</span>
             </div>
             <div class="cover-why-grid">
                 <div class="cover-why-old">
-                    <strong>✕ 传统年报软件维护商（止步“填报合规”）</strong>
-                    主要承担年报表单修订、公式校核与系统日常运维，上报合格即履约结束；既无业务深化动因，亦缺乏 LRS 因果推理、专业语料微调及“地灾—重卡—图商—微网”跨专业工程能力。
+                    <strong>✕ 传统年报系统运维模式（侧重填报汇总与表内校验）</strong>
+                    主要承担年报表单修订、公式校核与系统日常运维，上报合规后即完成当期任务；一般不承担跨系统 LRS 桩号对齐、深层地灾因果研判及“公路—重卡—导航—微网”跨部门联动研发。
                 </div>
                 <div class="cover-why-new">
-                    <strong>✓ 【一机】核心团队（0–1 聚焦地市腰部 × 总包协同变现）</strong>
-                    不替代既有填报系统，以轻量软件/独立一体机主攻<strong>地市公路中心与数转/应急总包切入</strong>（市级买单带县核验），兼顾高速示范与汛期 30 分钟清路，先赚确定性现金。
+                    <strong>✓ 【一机】联合承建与落地定位（优先支撑地市统建 × 多部门协同）</strong>
+                    不替代既有填报系统，依托专网一体机或政务云镜像重点支撑<b>地市公路中心统建共用</b>（兼顾县区上报核验与应急 L33 旁路联动），助力防灾减灾与汛期提前 30 分钟清路，顺畅衔接既有养护与数转预算。
                 </div>
             </div>
         </div>
         <div class="cover-stats">
             <div class="stat-box">
                 <div class="stat-val">17 类 42 表</div>
-                <div class="stat-lbl">客户既有年报即插即用<br>17 套国标本体语义对齐</div>
+                <div class="stat-lbl">既有上报年报即插即用<br>17 套国标本体语义对齐</div>
             </div>
             <div class="stat-box">
                 <div class="stat-val">双态部署</div>
-                <div class="stat-lbl">独立免运维 AI 一体机<br>政务云算力协同调用 DeepSeek</div>
+                <div class="stat-lbl">专网独立免运维一体机<br>或集约调用政务云 DeepSeek</div>
             </div>
             <div class="stat-box">
-                <div class="stat-val">全天候保障</div>
-                <div class="stat-lbl">常态隐患排查与养护决策<br>汛期提前 ≥30 分钟预警清路</div>
+                <div class="stat-val">平战一体</div>
+                <div class="stat-lbl">常态隐患排查与养护辅助<br>汛期提前 ≥30 分钟预警清路</div>
             </div>
             <div class="stat-box">
-                <div class="stat-val">0–1 聚焦地市</div>
-                <div class="stat-lbl">主攻地市数转与应急总包借船<br>市买单带县 · 兼顾高速试点</div>
+                <div class="stat-val">地市统建</div>
+                <div class="stat-lbl">优先嵌入数转分中心与防灾包<br>市建县用 · 兼顾高速路段试点</div>
             </div>
         </div>
     </section>
@@ -1873,15 +1881,15 @@
                     <div class="card-title"><span class="num-chip">1</span>15+ 年养护年报“重上报、轻应用”</div>
                     <ul class="clean">
                         <li>行业单位每年按<strong>全国统一格式（《公路养护统计调查制度》17 类 42 表）</strong>填报公路养护统计年报，耗费大量人力归集审核，却长期停留在年度归档，未能活化应用于日常养护决策与风险筛查。</li>
-                        <li><strong>为何是 AI 与多系统融合的理想基座：</strong>年报采用 <strong>LRS 线性参照与桩号体系</strong>，既能与 <strong>GIS（即“一张图”）</strong>精准映射，又没有其笨重的空间矢量包袱——天然适合做 <strong>AI 长链因果</strong>推理数据源，也是统筹整合 <strong>CPMS（路面）、CBMS（桥梁）、交通量</strong>等专网的数据与<strong>业务逻辑基座</strong>。</li>
+                        <li><strong>为何成为多系统融合的理想基座：</strong>年报采用 <strong>LRS 线性参照与桩号体系</strong>，既能与 <strong>GIS（即“一张图”）</strong>精准映射，又没有其笨重的空间矢量包袱——天然适合做<strong>多业务因果关联与风险研判</strong>数据源，也是统筹整合 <strong>CPMS（路面）、CBMS（桥梁）、交通量</strong>等专网的数据与<strong>业务逻辑基座</strong>。</li>
                         <li>基层管养机构缺乏将年报底座与专网系统贯通、运维本地大模型智能体的编制与技术条件。</li>
                     </ul>
                 </div>
                 <div class="card-soft">
-                    <div class="card-title"><span class="num-chip">2</span>养护决策与汛期灾变缺“长链业务因果链”</div>
+                    <div class="card-title"><span class="num-chip">2</span>养护决策与汛期防灾缺少“全链条研判依据”</div>
                     <ul class="clean">
                         <li>以梅大高速抢险复盘为例：灾前<strong>连续 14 天强降水（4 月雨量 628.2mm，常年 3.75 倍）</strong>，常规管养侧重地表巡查，未结合残坡积层与 1～3 年定检档案研判基底饱水软化风险。</li>
-                        <li>行业不缺通用大模型或单点智能体，真正缺失的是贯通“建—管—养”台账与现场动载的<strong>长链业务因果链</strong>——常规阈值难推<strong>“地下水位骤升 → 浮托软化 → 重车叠加 → 护脚墙滑动”</strong>演进机理，大中修排序与灾前 30 分钟预警均缺乏可追溯依据。</li>
+                        <li>行业不缺通用大模型或单点分析工具，真正缺少的是贯通“建—管—养”台账与现场动载的<strong>业务因果研判链路</strong>——单一传感器阈值难以识别<strong>“地下水位骤升 → 浮托软化 → 重车叠加 → 护脚墙滑动”</strong>演进机理，大中修排序与灾前 30 分钟预警均缺乏可追溯依据。</li>
                     </ul>
                 </div>
                 <div class="card-soft">
@@ -1893,7 +1901,7 @@
                 </div>
             </div>
             <div class="callout-bar">
-                <div><strong>【一机】核心定位：</strong>以<strong>全国通用养护统计年报（17 类 42 表 · LRS 桩号体系）</strong>为轻量化底座（可映射 <strong>GIS“一张图”</strong>而无笨重矢量包袱，驱动 <strong>AI 因果链</strong>并整合 <strong>CPMS / CBMS / 交通量</strong>业务逻辑），坚持<strong>“算力驻内网，原始数据不出域”</strong>，打造贯通<strong>内网台账 + 前端巡检 + 公众地图导航（≤10 秒事前触达）+ 服务区微网</strong>的合规智能体决策中枢。</div>
+                <div><strong>【一机】核心定位：</strong>以<strong>全国通用养护统计年报（17 类 42 表 · LRS 桩号体系）</strong>为轻量化底座（可映射 <strong>GIS“一张图”</strong>而无笨重矢量包袱，支撑<strong>多源因果研判</strong>并统筹 <strong>CPMS / CBMS / 交通量</strong>业务逻辑），坚持<strong>“算力驻内网，原始数据不出域”</strong>，打造贯通<strong>内网台账 + 前端巡检 + 公众地图导航（≤10 秒事前触达）+ 服务区微网</strong>的专网决策辅助中枢。</div>
                 <span style="white-space:nowrap; color:#6ee7b7; font-weight:700;">封道 0% · 免基建改造启动</span>
             </div>
         </div>
@@ -1906,7 +1914,7 @@
                 <span class="page-badge">P03</span>
                 <h2 class="slide-title">核心产品：【一机】· 公路养护统计年报智能体一体机与双交付形态</h2>
             </div>
-            <span class="slide-tag">38 万底座 · 45～90 万阶梯定价</span>
+            <span class="slide-tag">38 万软件底座 · 45～90 万分档配置</span>
         </div>
         <div class="slide-bd">
             <div class="tab-bar">
@@ -1925,10 +1933,10 @@
                         </ul>
                     </div>
                     <div class="card-soft">
-                        <div class="card-title">年报智能体双引擎（本地闭环 · 可追溯校验）</div>
+                        <div class="card-title">年报智能体双引擎（本地运行 · 全程可溯校验）</div>
                         <ul class="clean">
-                            <li><strong>14B 级公路养护推理大模型</strong>：经 10,000～30,000 条交通 SFT 语料微调，纯本地运行；依托 17 套国标本体与 17 类 42 表年报解析模板，<strong>1～2 秒输出年报分析、隐患排查与因果定性结论</strong>。</li>
-                            <li><strong>预留“交能协同”负荷预测小模型</strong>：CPU 毫秒级运行，提前 30 分钟预测服务区重卡充电负荷，待下一步接通微网时直接启用。</li>
+                            <li><strong>14B 轻量化公路养护专业模型</strong>：经 10,000～30,000 条公路行业专业语料微调，纯本地运行；依托 17 套国标本体与 17 类 42 表年报解析模板，<strong>1～2 秒输出年报核查、隐患研判与定性结论</strong>。</li>
+                            <li><strong>预留“交能协同”负荷预测模块</strong>：普通 CPU 毫秒级运行，提前 30 分钟预测服务区重卡充电负荷，待接通微网时直接启用。</li>
                         </ul>
                     </div>
                 </div>
@@ -1937,17 +1945,17 @@
             <div id="tabB" class="tab-panel">
                 <div class="grid-2">
                     <div class="card-blue">
-                        <div class="card-title">依托市级政务云 GPU / 无 GPU 服务器（软件毛利率 85%～90%）</div>
+                        <div class="card-title">依托市级政务云算力或无 GPU 服务器（集约复用既有算力）</div>
                         <ul class="clean">
-                            <li><strong>适用场景</strong>：市级政务云（如荆楚云）自带 GPU 算力池，或客户采购<strong>无 GPU 服务器（如 22 万华为泰山 2280）</strong>。</li>
-                            <li><strong>算力分工</strong>：【一机】在本地 CPU+大内存上运行多源数据汇聚、17 套国标本体、年报解析、图谱检索与智能体编排；大模型推理通过<strong>内网 API 直接调用市级云 GPU / 省数字底座部署的本地 DeepSeek 服务</strong>。</li>
+                            <li><strong>适用场景</strong>：市级政务云（如荆楚云）自带 GPU 算力池，或单位既有/拟配<strong>无 GPU 服务器（如 22 万华为泰山 2280）</strong>。</li>
+                            <li><strong>算力分工</strong>：【一机】在本地 CPU+大内存上运行多源数据汇聚、17 套国标本体、年报解析、图谱检索与智能体编排；推理环节通过<strong>内网 API 直接调用市级云 GPU / 省数字底座部署的本地 DeepSeek 服务</strong>。</li>
                         </ul>
                     </div>
                     <div class="card-emerald">
-                        <div class="card-title">轻资产交付优势（零硬件垫资）</div>
+                        <div class="card-title">集约部署优势（免重复采购算力硬件）</div>
                         <ul class="clean">
-                            <li><strong>免除 5～10 万硬件/GPU 采购</strong>：直接以纯软件私有化镜像交付，精准承接 <strong>35 万私有化平台</strong>或 <strong>22 万一体机软件预算</strong>。</li>
-                            <li><strong>100% 满足等保红线</strong>：全程在政务/交通内网 VPC 内完成 DeepSeek 调用，不接入公网 API，严守涉密路网档案安全边界。</li>
+                            <li><strong>压减 5～10 万算力显卡硬件支出</strong>：以纯软件私有化镜像形态直接交付，规范衔接既有 <strong>35 万私有化平台</strong>或 <strong>22 万多源融合一体机</strong>项目分项预算。</li>
+                            <li><strong>全面符合等保安全规范</strong>：全程在政务/交通专网 VPC 内完成 DeepSeek 调用，不接入公网 API，严守涉密路网档案安全边界。</li>
                         </ul>
                     </div>
                 </div>
@@ -1955,46 +1963,46 @@
 
             <div class="grid-2" style="margin-top:0;">
                 <div class="card-soft" style="padding:9px 14px;">
-                    <strong>【一机】预置底座：</strong>17 套交通国标本体 + <strong>全国通用公路养护统计年报解析模板</strong> + 1,500 份图谱 + 10,000 条 SFT 语料 + 标准化 OpenAPI。
+                    <strong>【一机】预置底座：</strong>17 套交通国标本体 + <strong>全国通用公路养护统计年报解析模板</strong> + 1,500 份业务图谱 + 10,000 条行业语料 + 标准化 OpenAPI。
                 </div>
                 <div class="card-soft" style="padding:9px 14px;">
-                    <strong>客户侧接入数据：</strong><strong>客户既有上报的多年度公路养护统计年报</strong>（全国通用标准格式，即插即用）+ 巡查工单/定检档案 + 前端巡检病害 JSON 数据流。
+                    <strong>单位既有数据接入：</strong><strong>既有上报的多年度公路养护统计年报</strong>（全国通用标准格式，即插即用）+ 巡查工单/定检档案 + 前端巡检病害 JSON 数据流。
                 </div>
             </div>
 
             <table class="bp-table">
                 <thead>
                     <tr>
-                        <th style="width:16%;">版本维度</th>
-                        <th style="width:28%;">基础版（0–1 示范落地版）</th>
-                        <th style="width:26%;">商业标准版一体机</th>
-                        <th style="width:30%;">高级版 / 全要素一体机（全省/集团升级）</th>
+                        <th style="width:16%;">配置维度</th>
+                        <th style="width:28%;">基础版（先行试点标准配置）</th>
+                        <th style="width:26%;">全功能一体机（地市/路段标配）</th>
+                        <th style="width:30%;">高级版 / 全要素版（省级/集团统筹）</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>价格与成本口径</strong></td>
-                        <td><strong>38 万</strong>软件底座固化至 <strong>5～10 万级 AI 硬件</strong>（或纯软件部署于市级云 GPU）</td>
-                        <td>软硬一体商业标准版：<br><strong>约 45～50 万/套</strong></td>
-                        <td><strong>75.52 万高级版</strong>（软件底座）/<br><strong>85～90 万全要素一体机</strong></td>
+                        <td><strong>经费参考区间</strong></td>
+                        <td><strong>38 万</strong>软件底座部署于 <strong>5～10 万级 AI 硬件</strong>（或纯软件部署于政务云 GPU）</td>
+                        <td>软硬一体标准配置：<br><strong>约 45～50 万/套</strong></td>
+                        <td><strong>75.52 万</strong>软件高级版 /<br><strong>85～90 万</strong>全要素一体机</td>
                     </tr>
                     <tr>
                         <td><strong>底座与系统对接</strong></td>
                         <td>17 套国标本体 + 全国通用年报解析模板（<strong>LRS 桩号与业务逻辑基座，可映射 GIS“一张图”且无笨重矢量包袱</strong>）+ 既有年报/定检接入 + OpenAPI</td>
-                        <td>基于基础版形成标准化软硬一体交付包，开放 <strong>CPMS / CBMS / 交调</strong>集成端口，输出图商预警 API 与微网接口</td>
-                        <td>进一步全线融合 <strong>CPMS（路面）+ CBMS（桥梁）+ 交调交通量 + 跨期 LRS 空间平差</strong>（跨系统桩号自动对齐与因果联算）</td>
+                        <td>在基础版上开放 <strong>CPMS（路面）/ CBMS（桥梁）/ 交调</strong>集成端口，输出图商预警 API 与微网调度接口</td>
+                        <td>进一步全线融合 <strong>CPMS + CBMS + 交调交通量 + 跨期 LRS 空间平差</strong>（跨系统桩号自动对齐与因果联算）</td>
                     </tr>
                     <tr>
-                        <td><strong>图谱与 SFT 语料</strong></td>
-                        <td><strong>1,500 份</strong>因果图谱 + <strong>10,000 条</strong> SFT 语料</td>
-                        <td><strong>1,500 份</strong>因果图谱 + <strong>10,000 条</strong> SFT 语料</td>
-                        <td><strong>5,000 份</strong>图谱 + <strong>30,000 条</strong> SFT + <strong>Copilot 助手</strong></td>
+                        <td><strong>知识库规模</strong></td>
+                        <td><strong>1,500 份</strong>业务图谱 + <strong>10,000 条</strong>行业专业语料</td>
+                        <td><strong>1,500 份</strong>业务图谱 + <strong>10,000 条</strong>行业专业语料</td>
+                        <td><strong>5,000 份</strong>图谱 + <strong>30,000 条</strong>专业语料 + 领导驾驶舱助手</td>
                     </tr>
                     <tr>
-                        <td><strong>现阶段对应客户</strong></td>
-                        <td><strong>0–1 主力：地市数转 / 应急防灾总包方 & 前端硬件商</strong>（22万+35万纯软切入市分中心，市买单带县用）</td>
-                        <td><strong>0–1 直签 / 试点：地市公路中心、交通应急保障或单家高速路段公司</strong>（45～50万一体机标配，兼接市应急 L33 旁路）</td>
-                        <td><strong>1–10 扩面：省公路中心 / 省交投集团</strong>（75.52～90万全要素，借省级赛马督办统领全省地市及多路段微网）</td>
+                        <td><strong>适用单位与经费渠道</strong></td>
+                        <td><strong>地市数转分中心 / 市应急防灾子项目</strong>（22万+35万软硬件分项，由市级统建、县级协同共享，不增基层负担）</td>
+                        <td><strong>地市公路中心、交通应急保障或高速路段运营公司</strong>（45～50万标配部署，兼顾市应急 L33 旁路报送）</td>
+                        <td><strong>省公路中心 / 省交投集团</strong>（75.52～90万全要素，统筹全省市县数据质量考核及多路段微网协同）</td>
                     </tr>
                 </tbody>
             </table>
@@ -2854,78 +2862,78 @@
         </div>
     </section>
 
-    <!-- P08 商业模式与预算来源 -->
+    <!-- P08 重点适用单位与经费保障 -->
     <section class="slide" id="p08">
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P08</span>
-                <h2 class="slide-title">商业模式与现阶段客户矩阵（0–1 聚焦地市总包与应急/高速 → 1–10 省厅交能扩面）</h2>
+                <h2 class="slide-title">重点适用单位、经费保障渠道与综合效益分析</h2>
             </div>
-            <span class="slide-tag">现阶段：1 主 2 辅 2 不打 · 确定性回款</span>
+            <span class="slide-tag">集约复用既有预算 · 不增加基层运维负担</span>
         </div>
         <div class="slide-bd">
             <div class="grid-3">
                 <div class="card-emerald">
-                    <div class="card-title"><span class="num-chip">1</span>0–1 现阶段明确卖给谁（1 主 2 辅）</div>
+                    <div class="card-title"><span class="num-chip">1</span>先行落地：重点适用单位与经费通道</div>
                     <ul class="clean">
-                        <li><strong>🥇 第一主力｜地市交通局 / 公路中心（B2B2G 借总包）</strong>：<br>上应付省考核、下审 6～12 县年报与水毁最痛，现成有<strong>地市数转 200 万分中心包（22 万多源融合 + 35 万私有化 = 57 万软件池）</strong>；借市级政务云 GPU（如荆楚云）纯软毛利 <strong>85%～90%</strong>，实现<strong>“市买单、带县用”</strong>。</li>
-                        <li><strong>🥈 第二通道①｜借市应急防灾大包（L33 旁路前置）</strong>：<br>外部应急局无公路年报与定检底图，【一机】仍驻<strong>交通内网</strong>算，只经 <strong>L33 旁路</strong>向市应急大厅报高危预警与 L32 物资（<strong>22～35 万</strong>子包）；交通侧则抓<strong>应急保障/安监处汛期免责</strong>切入养护/安全经费。</li>
-                        <li><strong>🥈 第二通道②｜高速路段运营公司（企业精品专线）</strong>：<br>与普通公路省市县脱钩单打，切大中修/安防/科研试点（<strong>45～50 万</strong>标配或 <strong>75.52～90 万</strong>全要素），主推梅大高填方防塌清路与重卡避险，同步预埋服务区微网入口。</li>
+                        <li><strong>地市交通运输局 / 市公路中心（主力推荐 · 市建县用）：</strong>上承省级考核、下审 6～12 县年报与水毁核报任务最重。可嵌入<strong>地市数转 200 万分中心项目（22 万多源融合 + 35 万私有化 = 57 万分项预算</strong>，调用荆楚云等政务云 GPU 算力）或养护经费，实现<strong>“市级统建审表、县区共享核报”</strong>。</li>
+                        <li><strong>地市应急防灾协同通道（内网计算 + L33 旁路报送）：</strong>应急管理专网缺少公路年报与老图纸台账，【一机】坚持<strong>驻交通内网计算、原始数据不出域</strong>，仅经 <strong>L33 旁路</strong>向应急大厅推送高危预警与 L32 物资状态（适配防汛预警 <strong>22～35 万</strong>前置节点子项）；交通内部服务<strong>应急保障与安全监督汛期防灾留痕</strong>。</li>
+                        <li><strong>高速路段运营公司（企业级高危防灾试点）：</strong>与普通公路行政序列分线实施，适配大中修顺带、安防治理或零碳试点经费（<strong>45～50 万</strong>标配 / <strong>75.52～90 万</strong>全要素），重点开展梅大式高填方事前清路示范并预留微网接口。</li>
                     </ul>
                 </div>
                 <div class="card-amber">
-                    <div class="card-title"><span class="num-chip">2</span>1–10 扩展期：省级制高点与交能微网</div>
+                    <div class="card-title"><span class="num-chip">2</span>中期推广：省级统建扩面与交能增效</div>
                     <ul class="clean">
-                        <li><strong>省级公路中心树旗帜 + 全国跨省复制</strong>：<br>省级专班周期长（半年以上），0–1 不赌唯一回款；用第一阶段地市样板反向中标/联建<strong>省公路中心全要素版（75.52～90 万）</strong>，借省级<strong>“赛马督办考核”</strong>辐射全省地市，并依托 17 类 42 表国标低成本外拓。</li>
-                        <li><strong>高速服务区微网降本增效（交能协同）</strong>：<br>依托已驻高速内网的【一机】横向衔接光储充微网（如 3.7MW+3MWh 站），削峰降需量电费 <strong>15%～20%</strong>、快充利用率增 <strong>10%～15%</strong>；单站年节电分成 <strong>30～50 万</strong>，30 对站年增收节支 <strong>1,000～1,500 万/年</strong>。</li>
+                        <li><strong>省级公路中心统建推广与全国应用：</strong>省级专项立项周期相对较长，待地市与路段样板形成实效后，可顺畅对接<strong>省公路中心（75.52～90 万全要素版）</strong>，支撑全省数据质量通报督办，并依托全国统一 17 类 42 表国标低成本向外省推广。</li>
+                        <li><strong>高速服务区微网节能降本（交能协同）：</strong>驻高速内网【一机】横向衔接服务区光储充微网（如 3.7MW+3MWh 示范站），通过车流预测削峰降低需量电费 <strong>15%～20%</strong>、灾前调度提升快充利用率 <strong>10%～15%</strong>；单站年节电与运营效益约 <strong>30～50 万</strong>，30 对站年综合降本增收 <strong>1,000～1,500 万/年</strong>。</li>
                     </ul>
                 </div>
                 <div class="card-dark">
-                    <div class="card-title">3 · 10–N 生态期：远期【一芯】+ 后市场</div>
+                    <div class="card-title">3 · 远期演进：边端控能与行业延伸价值</div>
                     <ul class="clean">
-                        <li><strong>远期【一芯】边端控能演进</strong>：<br>由【一机】下发脱敏预测指令，向下游衍生标准化<strong>【一芯】控能模组</strong>，本地消化高频 BMS 与电力波形，实现过温毫秒级联锁、断网自治与 V2G 双向认证可信计量。</li>
-                        <li><strong>后市场规模化延展（40 亿/年空间）</strong>：<br>· 新能源重卡绿电清分（0.03～0.05 元/度，全国 <strong>20 亿/年</strong>）<br>· 商用车险风险减量（200～400 元/车/年，赔付率降 ≥15%，全国 <strong>20 亿/年</strong>）。</li>
+                        <li><strong>【一芯】边端安全控能演进：</strong>由内网【一机】下发脱敏调度指令，向下延伸标准化<strong>【一芯】控能模组</strong>，就地处理高频 BMS 与电力波形，实现过温毫秒级联锁、断网自治与 V2G 双向可信计量。</li>
+                        <li><strong>行业安全与绿色延展效益（远期全国空间）：</strong><br>· 干线新能源重卡绿电溯源清分（约 0.03～0.05 元/度，远期规模约 <strong>20 亿/年</strong>）<br>· 营运货车安全风险减量（约 200～400 元/车/年，赔付率降 ≥15%，远期约 <strong>20 亿/年</strong>）。</li>
                     </ul>
                 </div>
             </div>
             <div class="callout-bar">
-                <div><strong>0–1“两不打”商业边界：</strong><strong>① 不直接重兵直销县级公路段</strong>（单县预算薄难批 45 万单机，统一“市买单带县用”）；<strong>② 不空手单敲无交通数据授权的外部应急大厅替换单</strong>（坚持驻交通内网+L33 旁路分包）；不垫资硬件与充储重资产，专注高毛利底座输出。</div>
+                <div><strong>集约与边界原则：</strong><strong>① 县级不单建算力主机</strong>（由地市统一部署并向县级开放端口，避免重复建设）；<strong>② 严守交通数据不出域</strong>（不向外部迁移原表与图纸，坚持本地计算 + L33 脱敏旁路）；<strong>③ 复用既有政务云与微网共建模式</strong>，不增加高额基建投入。</div>
             </div>
         </div>
     </section>
 
-    <!-- P09 孵化路线与合作招募 -->
+    <!-- P09 分阶段试点推进与多方协同 -->
     <section class="slide" id="p09">
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P09</span>
-                <h2 class="slide-title">0–1 拿单路径、省市县推进节奏与战略合作招募</h2>
+                <h2 class="slide-title">分阶段试点推进路线与多方协同保障机制</h2>
             </div>
-            <span class="slide-tag">轻资产项目公司 · 借船首单优先</span>
+            <span class="slide-tag">不替代既有系统 · 零封道快速实施</span>
         </div>
         <div class="slide-bd">
             <div class="grid-2">
                 <div class="card-soft">
-                    <div class="card-title">三阶段推进路线（省市县 × 应急 × 高速分层节奏）</div>
+                    <div class="card-title">三阶段推进路线（先市县协同、后全省推广）</div>
                     <ul class="clean">
-                        <li><strong>Step 1 · 0–1 抓腰部拿首单（最快现金回款）</strong>：① 随已入围集成商或车载前端硬件商切入 <strong>1 个地市交通数转分中心</strong>（承接 <strong>22 万融合软件 / 35 万私有化</strong>，同步开通下辖县级上报核验）或 <strong>1 个地市应急防灾涉路前置子包</strong>（驻交通内网、L33 旁路报应急厅）；② 有渠道同步落地 <strong>1 家高速路段公司</strong>（梅大式防灾+重卡清路试点）。</li>
-                        <li><strong>Step 2 · 1–10 登省级借“赛马”放量（规模复制）</strong>：携首单实测样板反向撬动<strong>省公路中心（75.52～90 万全要素）</strong>及<strong>省交投集团多路段</strong>；借助省级通报与数据质量赛马机制带动省内各地市批量采购，并按全国统一 17 类 42 表底座向兄弟省份推广商业标准版（<strong>45～50 万/套</strong>）。</li>
-                        <li><strong>Step 3 · 10–N 交能协同与【一芯】放大（生态期）</strong>：依托已驻场高速内网的【一机】，横向打通服务区光储充微网与边端【一芯】控能生态。</li>
+                        <li><strong>第一阶段（先行试点验证 · 1–3 个月）</strong>：① 优先选取 1 个具备数字化转型分中心或防汛预警升级需求的<strong>地市交通局 / 公路中心</strong>，复用既有政务云算力或联合巡检设备方部署标准底座（<strong>22 万融合 / 35 万私有化或 45～50 万一体机</strong>），同步开通下辖县区核验上报与市应急 L33 联动；② 结合既有条件同步选取 1 条<strong>高速高危边坡重点路段</strong>开展汛期提前 30 分钟避险清路验证。</li>
+                        <li><strong>第二阶段（省级规范推广 · 6–12 个月）</strong>：总结试点运行实效，向上对接<strong>省公路中心（75.52～90 万全要素版）</strong>及<strong>省交投集团多路段</strong>；借助省级数据质量督办机制推广地市标准配置，并依托国家统一 17 类 42 表格式向其他省份推广应用。</li>
+                        <li><strong>第三阶段（交能融合深化 · 长期演进）</strong>：围绕已部署【一机】的高速廊道，逐步衔接服务区光储充微网与边端【一芯】控能升级，形成“常态科学养护＋汛期安全清路＋能源降费增效”长期运行机制。</li>
                     </ul>
                 </div>
                 <div class="card-emerald">
-                    <div class="card-title">0–1 阶段优先绑定的四类关键合作方（借船加速）</div>
+                    <div class="card-title">试点实施四方协同分工机制（权责清晰、平稳接入）</div>
                     <ul class="clean">
-                        <li><strong>1. 地市数转总包方 / 市应急防灾集成商（最直接掏钱伙伴）</strong>：<br>手握地市 200 万交通分中心或应急防汛预警大包，缺交通年报底座与合法穿透交通内网机制，按 <strong>22 万+35 万</strong> 纯软子包联合交付验收，回款最快。</li>
-                        <li><strong>2. 车载 AI 巡检 / 路基感知硬件厂商</strong>：<br>聚焦前端摄像头或传感采集硬件交付，【一机】在内网承担“年报语义对齐+因果研判大脑”，打包成“端+脑”联合方案直切公路中心与路段公司。</li>
-                        <li><strong>3. 省公路中心 / 省交投骨干渠道伙伴</strong>：<br>具备省中心专班或高速大中修、安防与零碳试点准入资源，协同突破 <strong>75.52～90 万</strong> 省级标杆与高速服务区示范。</li>
-                        <li><strong>4. 早期种子孵化投资人 / 核心合伙人</strong>：<br>协同打磨首批示范项目验收、组建行业交付队伍并推进全国跨省批量复制。</li>
+                        <li><strong>1. 业主牵头单位（地市交通局 / 公路中心 / 高速路段公司）</strong>：<br>统筹提出年报稽核、安全督办与防汛保通业务目标，提供历年养护年报、定检档案及专网机房部署环境（全程严守原始数据不出内网）。</li>
+                        <li><strong>2. 地市数转及应急防灾总集成单位</strong>：<br>负责政务云算力接入、既有指挥大厅接口联调及项目总体实施，【一机】作为标准化年报与防灾研判单元无缝嵌入，不推翻已有平台建设成果。</li>
+                        <li><strong>3. 前端智能巡检与路基监测设备单位</strong>：<br>承担车载巡检影像采集、边坡及场坪实时监测数据上送，与内网【一机】形成“前端感知采集＋内网年报因果复核”一体化保障。</li>
+                        <li><strong>4. 【一机】技术底座支撑团队</strong>：<br>提供 17 套国标本体、42 表解析引擎、14B 行业轻量化本地模型与运行支撑，协助业主完成验证评估、一线培训及常态化台账维护。</li>
                     </ul>
                 </div>
             </div>
             <div class="callout-bar">
-                <div><strong>0–1 现阶段一句话决策：</strong>用<strong>地市数转总包 / 应急防灾总包（22 万+35 万高毛利纯软）</strong>率先回款，以<strong>“市买单、带县用”</strong>覆盖基层、<strong>高速试点</strong>预埋微网入口，不重人力消耗在单县直销与长周期省厅孤战。</div>
-                <span style="white-space:nowrap; color:#6ee7b7; font-weight:700;">诚邀 0–1 联合拿单与孵化合作</span>
+                <div><strong>现阶段实施建议：</strong>优先依托地市交通数转分中心或防汛预警既有项目先行试点，以“市级统建、县级共享、应急旁路联动”集约方式最快见到安全与管理实效，再视成效稳步向省级统建与高速微网推广。</div>
+                <span style="white-space:nowrap; color:#6ee7b7; font-weight:700;">支持先行开展地市或示范路段对接评估</span>
             </div>
         </div>
     </section>
