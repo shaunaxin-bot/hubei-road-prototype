@@ -319,8 +319,20 @@
             border-radius: 3px;
             font-weight: 700;
         }
-        .kw-crimson {
+        .kw-crimson,
+        .p09-kpi-val.kw-crimson {
             color: #991b1b;
+            font-weight: 800;
+        }
+        .title-yiji {
+            display: inline-block;
+            background: #991b1b;
+            color: #ffffff;
+            border: 1px solid #b91c1c;
+            padding: 0 6px;
+            line-height: 1.15;
+            border-radius: 5px;
+            margin: 0 2px;
             font-weight: 800;
         }
         .cover-note {
@@ -456,9 +468,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 24px;
+            padding: 8.5px 24px;
             background: #f8fafc;
-            border-bottom: 1px solid var(--line);
+            border-bottom: 2px solid #0f2b5b;
             flex-shrink: 0;
         }
         .slide-hd-left {
@@ -501,6 +513,9 @@
         }
         #p02 .grid-3 { flex: 1; align-items: stretch; }
         #p02 .card-soft {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #0f2b5b;
             padding: 18px 18px;
             display: flex;
             flex-direction: column;
@@ -525,7 +540,7 @@
             white-space: nowrap;
             margin-bottom: 2px;
         }
-        .cyc-fast { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+        .cyc-fast { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
         .cyc-mid  { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
         .cyc-proj { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
         .cyc-long { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
@@ -577,7 +592,16 @@
             margin-bottom: 2px;
         }
         #p09 .grid-2 { flex: 1; min-height: 0; align-items: stretch; gap: 12px; }
-        #p09 .card-soft, #p09 .card-emerald { padding: 11px 14px; display: flex; flex-direction: column; justify-content: flex-start; }
+        #p09 .card-soft {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #0f2b5b;
+            padding: 11px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        #p09 .card-emerald { padding: 11px 14px; display: flex; flex-direction: column; justify-content: flex-start; }
         #p09 ul.clean { gap: 5px; margin-top: 2px; }
         #p09 ul.clean li { font-size: 11.6px; line-height: 1.44; }
         #p04 .grid-2 { flex: 1; min-height: 0; align-items: stretch; }
@@ -737,7 +761,7 @@
         .flow-time {
             font-size: 11px;
             font-weight: 800;
-            color: #0f4c81;
+            color: #991b1b;
             margin-bottom: 3px;
         }
         .flow-title {
@@ -1265,8 +1289,9 @@
             text-align: center;
         }
         .p06-hub-pill {
-            background: #1e40af;
+            background: #991b1b;
             color: #ffffff;
+            border: 1px solid rgba(254, 202, 202, 0.45);
             font-size: 10.6px;
             font-weight: 800;
             padding: 3px 10px;
@@ -1527,9 +1552,10 @@
         .hq-role-legend .dot-b { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #3b82f6; margin-right: 4px; }
         .hq-role-legend .dot-g { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #0f2b5b; margin-right: 4px; }
         .hq-notice-bar {
-            background: #eff6ff;
-            border: 1px solid #dbeafe;
-            color: #1d4ed8;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #0f2b5b;
+            color: #334155;
             border-radius: 7px;
             padding: 5px 10px;
             font-size: 11px;
@@ -1540,7 +1566,7 @@
             gap: 6px;
             flex-shrink: 0;
         }
-        .hq-notice-bar a { color: #1d4ed8; font-weight: 800; text-decoration: underline; }
+        .hq-notice-bar a { color: #0f2b5b; font-weight: 800; text-decoration: underline; }
         .hq-tab-pane { display: none; }
         .hq-tab-pane.active { display: flex; flex-direction: column; flex: 1; min-height: 0; }
         .hq-wb-09 {
@@ -2040,38 +2066,38 @@
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P02</span>
-                <h2 class="slide-title">行业痛点与【一机】不可替代的内网中枢定位</h2>
+                <h2 class="slide-title">行业痛点与<span class="title-yiji">【一机】</span>不可替代的内网中枢定位</h2>
             </div>
             <span class="slide-tag">刚性需求与竞争壁垒</span>
         </div>
         <div class="slide-bd">
             <div class="grid-3">
                 <div class="card-soft">
-                    <div class="card-title"><span class="num-chip">1</span>15+ 年养护年报“重上报、轻应用”</div>
+                    <div class="card-title"><span class="num-chip">1</span>15+ 年养护年报<span class="kw-crimson">“重上报、轻应用”</span></div>
                     <ul class="clean">
-                        <li>行业单位每年按<strong>全国统一格式（《公路养护统计调查制度》17 类 42 表）</strong>填报公路养护统计年报，耗费大量人力归集审核，却长期停留在年度归档，未能活化应用于日常养护决策与风险筛查。</li>
-                        <li><strong>为何成为多系统融合的理想基座：</strong>年报采用 <strong>LRS 线性参照与桩号体系</strong>，既能与 <strong>GIS（即“一张图”）</strong>精准映射，又没有其笨重的空间矢量包袱——天然适合做<strong>多业务因果关联与风险研判</strong>数据源，也是统筹整合 <strong>CPMS（路面）、CBMS（桥梁）、交通量</strong>等专网的数据与<strong>业务逻辑基座</strong>。</li>
+                        <li>行业单位每年按<strong>全国统一格式（《公路养护统计调查制度》<span class="kw-crimson">17 类 42 表</span>）</strong>填报公路养护统计年报，耗费大量人力归集审核，却长期停留在年度归档，未能活化应用于日常养护决策与风险筛查。</li>
+                        <li><strong>为何成为多系统融合的理想基座：</strong>年报采用 <strong>LRS 线性参照与桩号体系</strong>，既能与 <strong>GIS（即“一张图”）</strong>精准映射，又没有其笨重的空间矢量包袱——天然适合做<span class="kw-crimson">多业务因果关联与风险研判</span>数据源，也是统筹整合 <strong>CPMS（路面）、CBMS（桥梁）、交通量</strong>等专网的数据与<span class="kw-crimson">业务逻辑基座</span>。</li>
                         <li>基层管养机构缺乏将年报底座与专网系统贯通、运维本地大模型智能体的编制与技术条件。</li>
                     </ul>
                 </div>
                 <div class="card-soft">
-                    <div class="card-title"><span class="num-chip">2</span>养护决策与汛期防灾缺少“全链条研判依据”</div>
+                    <div class="card-title"><span class="num-chip">2</span>养护决策与汛期防灾缺少<span class="kw-crimson">“全链条研判依据”</span></div>
                     <ul class="clean">
-                        <li>以梅大高速抢险复盘为例：灾前<strong>连续 14 天强降水（4 月雨量 628.2mm，常年 3.75 倍）</strong>，常规管养侧重地表巡查，未结合残坡积层与 1～3 年定检档案研判基底饱水软化风险。</li>
-                        <li>行业不缺通用大模型或单点分析工具，真正缺少的是贯通“建—管—养”台账与现场动载的<strong>业务因果研判链路</strong>——单一传感器阈值难以识别<strong>“地下水位骤升 → 浮托软化 → 重车叠加 → 护脚墙滑动”</strong>演进机理，大中修排序与灾前 30 分钟预警均缺乏可追溯依据。</li>
+                        <li>以梅大高速抢险复盘为例：灾前<span class="kw-crimson">连续 14 天强降水（4 月雨量 628.2mm，常年 3.75 倍）</span>，常规管养侧重地表巡查，未结合残坡积层与 1～3 年定检档案研判基底饱水软化风险。</li>
+                        <li>行业不缺通用大模型或单点分析工具，真正缺少的是贯通“建—管—养”台账与现场动载的<strong>业务因果研判链路</strong>——单一传感器阈值难以识别<strong>“地下水位骤升 → 浮托软化 → 重车叠加 → 护脚墙滑动”</strong>演进机理，大中修排序与<span class="kw-crimson">灾前 30 分钟预警</span>均缺乏可追溯依据。</li>
                     </ul>
                 </div>
                 <div class="card-soft">
                     <div class="card-title"><span class="num-chip">3</span>重卡风控与前端方案缺“路”且无公共数据权限</div>
                     <ul class="clean">
-                        <li>现行重卡主动安全（<strong>司机—车—路</strong>三要素）及车载 SaaS 方案主要依赖<strong>驾驶员行为与车辆传感数据</strong>，<strong>缺乏路网本体关联，亦无交通主管部门地下隐患档案与道路公共数据授权</strong>。</li>
-                        <li>隐患台账留存于内部专网、传统交通阻断信息报送偏重灾后处置，导致暴雨夜间公众导航难以及时获取事前避险警示。</li>
+                        <li>现行重卡主动安全（<strong>司机—车—路</strong>三要素）及车载 SaaS 方案主要依赖<strong>驾驶员行为与车辆传感数据</strong>，<span class="kw-crimson">缺乏路网本体关联，亦无交通主管部门地下隐患档案与道路公共数据授权</span>。</li>
+                        <li>隐患台账留存于内部专网、传统交通阻断信息报送偏重灾后处置，导致暴雨夜间公众导航<span class="kw-crimson">难以及时获取事前避险警示</span>。</li>
                     </ul>
                 </div>
             </div>
             <div class="callout-bar">
-                <div><strong>【一机】核心定位：</strong>以<strong>全国通用养护统计年报（17 类 42 表 · LRS 桩号体系）</strong>为轻量化底座（可映射 <strong>GIS“一张图”</strong>而无笨重矢量包袱，支撑<strong>多源因果研判</strong>并统筹 <strong>CPMS / CBMS / 交通量</strong>业务逻辑），坚持<strong>“算力驻内网，原始数据不出域”</strong>，打造贯通<strong>内网台账 + 前端巡检 + 公众地图导航（≤10 秒事前触达）+ 服务区微网</strong>的专网决策辅助中枢。</div>
-                <span style="white-space:nowrap; color:#bfdbfe; font-weight:700;">封道 0% · 免基建改造启动</span>
+                <div><span class="hero-crimson-chip">【一机】核心定位</span> 以<strong>全国通用养护统计年报（17 类 42 表 · LRS 桩号体系）</strong>为轻量化底座（可映射 <strong>GIS“一张图”</strong>而无笨重矢量包袱，支撑<strong>多源因果研判</strong>并统筹 <strong>CPMS / CBMS / 交通量</strong>业务逻辑），坚持<span class="hero-crimson-chip">算力驻内网，原始数据不出域</span>，打造贯通<strong>内网台账 + 前端巡检 + 公众地图导航（<span class="hero-crimson-chip">≤10 秒事前触达</span>）+ 服务区微网</strong>的专网决策辅助中枢。</div>
+                <span class="hero-crimson-chip" style="white-space:nowrap;">封道 0% · 免基建改造启动</span>
             </div>
         </div>
     </section>
@@ -2081,9 +2107,9 @@
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P03</span>
-                <h2 class="slide-title">核心产品：【一机】· 公路养护统计年报智能体一体机与双交付形态</h2>
+                <h2 class="slide-title">核心产品：<span class="title-yiji">【一机】</span>· 公路养护统计年报智能体一体机与双交付形态</h2>
             </div>
-            <span class="slide-tag">38 万软件底座 · 45～90 万分档配置</span>
+            <span class="slide-tag"><span class="kw-crimson">38 万</span>软件底座 · <span class="kw-crimson">45～90 万</span>分档配置</span>
         </div>
         <div class="slide-bd">
             <div class="tab-bar">
@@ -2094,18 +2120,18 @@
             <div id="tabA" class="tab-panel active">
                 <div class="grid-2">
                     <div class="card-emerald">
-                        <div class="card-title">单机硬件与算力配置（5～10 万元级 · 标准化机架部署）</div>
+                        <div class="card-title">单机硬件与算力配置（<span class="kw-crimson">5～10 万元级</span> · 标准化机架部署）</div>
                         <ul class="clean">
-                            <li><strong>物理形态</strong>：1 台标准机柜式服务器主机，部署于地市公路中心/交通局/高速路段公司内网机房即可运行，<strong>无需配置专职 AI 运维编制</strong>，支持断网自治。</li>
+                            <li><strong>物理形态</strong>：1 台标准机柜式服务器主机，部署于地市公路中心/交通局/高速路段公司内网机房即可运行，<span class="kw-crimson">无需配置专职 AI 运维编制</span>，支持断网自治。</li>
                             <li><strong>算力配置</strong>：<strong>1～2 张 24G 显存推理卡</strong>（或 1 张华为昇腾国产卡）+ <strong>32 核 CPU</strong> + <strong>128G 内存</strong> + 双硬盘冗余。</li>
-                            <li><strong>安全边界</strong>：所有图纸、定检报告、年报、门架车牌均在本地闭环计算、原始数据不出域，经安全隔离网闸仅输出<strong>几十字节</strong>脱敏指令。</li>
+                            <li><strong>安全边界</strong>：所有图纸、定检报告、年报、门架车牌均在本地闭环计算、<span class="kw-crimson">原始数据不出域</span>，经安全隔离网闸仅输出<strong>几十字节</strong>脱敏指令。</li>
                         </ul>
                     </div>
                     <div class="card-soft">
                         <div class="card-title">年报智能体双引擎（本地运行 · 全程可溯校验）</div>
                         <ul class="clean">
-                            <li><strong>14B 轻量化公路养护专业模型</strong>：经 10,000～30,000 条公路行业专业语料微调，纯本地运行；依托 17 套国标本体与 17 类 42 表年报解析模板，<strong>1～2 秒输出年报核查、隐患研判与定性结论</strong>。</li>
-                            <li><strong>预留“交能协同”负荷预测模块</strong>：普通 CPU 毫秒级运行，提前 30 分钟预测服务区重卡充电负荷，待接通微网时直接启用。</li>
+                            <li><strong>14B 轻量化公路养护专业模型</strong>：经 10,000～30,000 条公路行业专业语料微调，纯本地运行；依托 17 套国标本体与 17 类 42 表年报解析模板，<span class="kw-crimson">1～2 秒输出年报核查、隐患研判与定性结论</span>。</li>
+                            <li><span class="kw-crimson">预留“交能协同”负荷预测模块</span>：普通 CPU 毫秒级运行，提前 30 分钟预测服务区重卡充电负荷，待接通微网时直接启用。</li>
                         </ul>
                     </div>
                 </div>
@@ -2117,14 +2143,14 @@
                         <div class="card-title">依托市级政务云算力或无 GPU 服务器（集约复用既有算力）</div>
                         <ul class="clean">
                             <li><strong>适用场景</strong>：市级政务云（如荆楚云）自带 GPU 算力池，或单位既有/拟配<strong>无 GPU 服务器（如 22 万华为泰山 2280）</strong>。</li>
-                            <li><strong>算力分工</strong>：【一机】在本地 CPU+大内存上运行多源数据汇聚、17 套国标本体、年报解析、图谱检索与智能体编排；推理环节通过<strong>内网 API 直接调用市级云 GPU / 省数字底座部署的本地 DeepSeek 服务</strong>。</li>
+                            <li><strong>算力分工</strong>：<span class="kw-crimson">【一机】</span>在本地 CPU+大内存上运行多源数据汇聚、17 套国标本体、年报解析、图谱检索与智能体编排；推理环节通过<strong>内网 API 直接调用市级云 GPU / 省数字底座部署的本地 DeepSeek 服务</strong>。</li>
                         </ul>
                     </div>
                     <div class="card-emerald">
                         <div class="card-title">集约部署优势（免重复采购算力硬件）</div>
                         <ul class="clean">
-                            <li><strong>压减 5～10 万算力显卡硬件支出</strong>：以纯软件私有化镜像形态直接交付，规范衔接既有 <strong>35 万私有化平台</strong>或 <strong>22 万多源融合一体机</strong>项目分项预算。</li>
-                            <li><strong>全面符合等保安全规范</strong>：全程在政务/交通专网 VPC 内完成 DeepSeek 调用，不接入公网 API，严守涉密路网档案安全边界。</li>
+                            <li><span class="kw-crimson">压减 5～10 万算力显卡硬件支出</span>：以纯软件私有化镜像形态直接交付，规范衔接既有 <strong>35 万私有化平台</strong>或 <strong>22 万多源融合一体机</strong>项目分项预算。</li>
+                            <li><strong>全面符合等保安全规范</strong>：全程在政务/交通专网 VPC 内完成 DeepSeek 调用，不接入公网 API，<span class="kw-crimson">严守涉密路网档案安全边界</span>。</li>
                         </ul>
                     </div>
                 </div>
@@ -2132,10 +2158,10 @@
 
             <div class="grid-2" style="margin-top:0;">
                 <div class="card-soft" style="padding:9px 14px;">
-                    <strong>【一机】预置底座：</strong>17 套交通国标本体 + <strong>全国通用公路养护统计年报解析模板</strong> + 1,500 份业务图谱 + 10,000 条行业语料 + 标准化 OpenAPI。
+                    <span class="kw-crimson">【一机】预置底座：</span>17 套交通国标本体 + <span class="kw-crimson">全国通用公路养护统计年报解析模板</span> + 1,500 份业务图谱 + 10,000 条行业语料 + 标准化 OpenAPI。
                 </div>
                 <div class="card-soft" style="padding:9px 14px;">
-                    <strong>单位既有数据接入：</strong><strong>既有上报的多年度公路养护统计年报</strong>（全国通用标准格式，即插即用）+ 巡查工单/定检档案 + 前端巡检病害 JSON 数据流。
+                    <strong>单位既有数据接入：</strong><span class="kw-crimson">既有上报的多年度公路养护统计年报</span>（全国通用标准格式，即插即用）+ 巡查工单/定检档案 + 前端巡检病害 JSON 数据流。
                 </div>
             </div>
 
@@ -2151,9 +2177,9 @@
                 <tbody>
                     <tr>
                         <td><strong>经费参考区间</strong></td>
-                        <td><strong>38 万</strong>软件底座部署于 <strong>5～10 万级 AI 硬件</strong>（或纯软件部署于政务云 GPU）</td>
-                        <td>软硬一体标准配置：<br><strong>约 45～50 万/套</strong></td>
-                        <td><strong>75.52 万</strong>软件高级版 /<br><strong>85～90 万</strong>全要素一体机</td>
+                        <td><span class="kw-crimson">38 万</span>软件底座部署于 <strong>5～10 万级 AI 硬件</strong>（或纯软件部署于政务云 GPU）</td>
+                        <td>软硬一体标准配置：<br><span class="kw-crimson">约 45～50 万/套</span></td>
+                        <td><span class="kw-crimson">75.52 万</span>软件高级版 /<br><span class="kw-crimson">85～90 万</span>全要素一体机</td>
                     </tr>
                     <tr>
                         <td><strong>底座与系统对接</strong></td>
@@ -2169,7 +2195,7 @@
                     </tr>
                     <tr>
                         <td><strong>适用单位与经费渠道</strong></td>
-                        <td><strong>地市数转分中心 / 市应急防灾子项目</strong>（22万+35万软硬件分项，由市级统建、县级协同共享，不增基层负担）</td>
+                        <td><strong>地市数转分中心 / 市应急防灾子项目</strong>（<span class="kw-crimson">22万+35万软硬件分项</span>，由市级统建、县级协同共享，不增基层负担）</td>
                         <td><strong>地市公路中心、交通应急保障或高速路段运营公司</strong>（45～50万标配部署，兼顾市应急 L33 旁路报送）</td>
                         <td><strong>省公路中心 / 省交投集团</strong>（75.52～90万全要素，统筹全省市县数据质量考核及多路段微网协同）</td>
                     </tr>
@@ -2183,7 +2209,7 @@
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P04</span>
-                <h2 class="slide-title">为什么【年报智能体】是上层智能体的唯一地基？（表骨架 × 知识库规则流程）</h2>
+                <h2 class="slide-title">为什么<span class="title-yiji">【年报智能体】</span>是上层智能体的唯一地基？（表骨架 × 知识库规则流程）</h2>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
                 <a href="./business_model_aip_demo.html" target="_blank" style="font-size:11px; font-weight:700; color:#0f4c81; background:#eff6ff; border:1px solid #bfdbfe; padding:3px 9px; border-radius:999px; text-decoration:none;">体验数据本体 AIP 交互原型 ↗</a>
@@ -2194,8 +2220,8 @@
             <!-- 顶部：地基支撑上层两大智能体 -->
             <div style="background:linear-gradient(135deg, #0b1f44 0%, #0f2b5b 62%, #173a72 100%); border:1px solid #1e40af; color:#e2e8f0; border-radius:8px; padding:9px 14px; margin-bottom:0; flex-shrink:0; display:grid; grid-template-columns:1.25fr auto 1fr; gap:10px; align-items:center;">
                 <div>
-                    <div style="font-size:12px; font-weight:800; color:#93c5fd; margin-bottom:3px;">地基层 · 年报智能体：不是简单 SQL 连表，而是“表骨架 × 知识规则流程”双驱动</div>
-                    <div style="font-size:11.2px; line-height:1.44;">年报（<code>L21–L32</code>）遵循 LRS 桩号体系并整合 CPMS/CBMS/交调；每次调度除<strong>【牵头👑×执行🤝】更新验证</strong>外，还强受后台<strong>《业务规则库》（三类桩号/口径）与《协同场景库》（如防汛分级与红线）</strong>约束。</div>
+                    <div style="font-size:12px; font-weight:800; color:#ffffff; margin-bottom:3px;">地基层 · <span class="hero-crimson-chip">年报智能体</span>：不是简单 SQL 连表，而是<span class="hero-crimson-chip">“表骨架 × 知识规则流程”</span>双驱动</div>
+                    <div style="font-size:11.2px; line-height:1.44;">年报（<code>L21–L32</code>）遵循 LRS 桩号体系并整合 CPMS/CBMS/交调；每次调度除<span class="hero-crimson-chip">【牵头👑×执行🤝】更新验证</span>外，还强受后台<strong>《业务规则库》（三类桩号/口径）与《协同场景库》（如防汛分级与红线）</strong>约束。</div>
                 </div>
                 <div style="font-size:18px; font-weight:900; color:#93c5fd; text-align:center;">➔</div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -2544,8 +2570,8 @@
                         </div>
                     </div>
                     <div style="margin-top:8px; font-size:11px; color:#0f2b5b; background:#eef3f9; border:1px solid #bfdbfe; border-radius:6px; padding:6px 10px; font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                        <span>✓ 核心结论：须先构建“表骨架 × 牵头核验 × 知识库规则流程”底座，上层智能体方可实现精准计量、可信签批与反幻觉协同。</span>
-                        <button type="button" onclick="setCurrentSlide(4)" style="background:#0f2b5b; color:#fff; border:none; border-radius:999px; padding:3px 10px; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap;">查看 P05 上层智能体前台实效 →</button>
+                        <span><span class="kw-crimson">✓ 核心结论：</span>须先构建“表骨架 × 牵头核验 × 知识库规则流程”底座，上层智能体方可实现精准计量、可信签批与<span class="kw-crimson">反幻觉协同</span>。</span>
+                        <button type="button" onclick="setCurrentSlide(4)" style="background:#991b1b; color:#fff; border:none; border-radius:999px; padding:3px 10px; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap;">查看 P05 上层智能体前台实效 →</button>
                     </div>
                 </div>
             </div>
@@ -2557,7 +2583,7 @@
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P05</span>
-                <h2 class="slide-title">上层智能体实战效果：高质量数据应用前台（08 公路智搜 × 09 公路决策）</h2>
+                <h2 class="slide-title">上层智能体实战效果：高质量数据应用前台（<span class="kw-crimson">08 公路智搜 × 09 公路决策</span>）</h2>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
                 <a href="./?mode=standalone&view=annual-report-v2" target="_blank" style="font-size:11px; font-weight:700; color:#0f4c81; background:#eef3f9; border:1px solid #bfdbfe; padding:3px 9px; border-radius:999px; text-decoration:none;">打开独立工作台原型 ↗</a>
@@ -2614,7 +2640,7 @@
             <!-- 蓝色说明条 -->
             <div class="hq-notice-bar">
                 <span style="font-size:13px;">ℹ️</span>
-                <span><strong>【说明】</strong>本页面问答和决策，均由 <a href="./?mode=standalone&view=deepqa" target="_blank">【数据统筹助手】（点击进入 ↗）</a> 自动生成，调用了上报交通部规划司的多年度养护统计年报 42 张表，涉及 17 个业务大类和公路事务中心所有业务部门。此处集中呈现非涉密数据方案。</span>
+                <span><span class="kw-crimson">【说明】</span>本页面问答和决策，均由 <a href="./?mode=standalone&view=deepqa" target="_blank">【数据统筹助手】（点击进入 ↗）</a> 自动生成，调用了上报交通部规划司的多年度养护统计年报 <span class="kw-crimson">42 张表</span>，涉及 17 个业务大类和公路事务中心所有业务部门。此处集中呈现<span class="kw-crimson">非涉密数据方案</span>。</span>
             </div>
 
             <!-- 节点 09：公路决策工作台 -->
@@ -2684,17 +2710,17 @@
         <div class="slide-bd">
             <div class="grid-2">
                 <div class="card-blue">
-                    <div class="card-title">常态运维期（对接日常养护资金 · 辅助科学养护与精准投入）</div>
+                    <div class="card-title">常态运维期（<span class="kw-crimson">对接日常养护资金</span> · 辅助科学养护与精准投入）</div>
                     <ul class="clean">
-                        <li><strong>17 类 42 表年报一键盘活</strong>：直接读取客户既有全国通用格式养护年报，自动生成年度/月度分析报告与全线 <strong>1%～3% 高风险桩号隐患清单</strong>。</li>
+                        <li><strong>17 类 42 表年报一键盘活</strong>：直接读取客户既有全国通用格式养护年报，自动生成年度/月度分析报告与全线 <span class="kw-crimson">1%～3% 高风险桩号隐患清单</span>。</li>
                         <li><strong>接管巡检与定检数据流</strong>：接收前端巡检推送的裂缝、坑槽、积水案件，耦合历史处治台账，辅助养护部门科学编制小修与大中修计划。</li>
                     </ul>
                 </div>
                 <div class="card-emerald">
-                    <div class="card-title">汛期应急期（对接汛期防灾资金 · 基于年报底座实现灾前避险与清路）</div>
+                    <div class="card-title">汛期应急期（<span class="kw-crimson">对接汛期防灾资金</span> · 基于年报底座实现灾前避险与清路）</div>
                     <ul class="clean">
                         <li><strong>消除单点感知误报</strong>：将巡查发现的“局部积水”置于年报语义库、“建—管—养”档案、雨情与 49 吨重卡荷载中耦合定性，剔除常规干扰。</li>
-                        <li><strong>完善车端事前预警通道</strong>：连通内网隐患台账与公众地图发布通道，暴雨夜间 <strong>10 秒内</strong>通过白名单 API 直达在途重卡高德/百度导航端。</li>
+                        <li><strong>完善车端事前预警通道</strong>：连通内网隐患台账与公众地图发布通道，暴雨夜间 <span class="kw-crimson">10 秒内</span>通过白名单 API 直达在途重卡高德/百度导航端。</li>
                     </ul>
                 </div>
             </div>
@@ -2724,8 +2750,8 @@
 
             <div class="p06-arch-card">
                 <div class="p06-arch-hd">
-                    <span>图：从“事后报阻断”到“事前清路面”——【一机】盘活 15+ 年公路养护年报 AI 标准语义库</span>
-                    <span style="font-size: 10.5px; font-weight: 700; color: #0f2b5b; background: #eef3f9; border: 1px solid #bfdbfe; padding: 2px 9px; border-radius: 999px;">核心突破：补齐“事前 30 分钟”可信判断</span>
+                    <span>图：从“事后报阻断”到“事前清路面”——<span class="title-yiji">【一机】</span>盘活 15+ 年公路养护年报 AI 标准语义库</span>
+                    <span style="font-size: 10.5px; font-weight: 700; color: #0f2b5b; background: #eef3f9; border: 1px solid #bfdbfe; padding: 2px 9px; border-radius: 999px;">核心突破：<span class="kw-crimson">补齐“事前 30 分钟”可信判断</span></span>
                 </div>
 
                 <!-- 上带：传统·事后 -->
@@ -2763,7 +2789,7 @@
                 <div class="p06-band is-new">
                     <div class="p06-side-tag">
                         <span class="p06-pill-tag" style="background:#0f2b5b;">本方案 · 事前</span>
-                        <span style="font-size:10px; font-weight:800; color:#0f2b5b;">【一机】盘活</span>
+                        <span class="kw-crimson" style="font-size:10px;">【一机】盘活</span>
                     </div>
                     <div class="p06-inputs">
                         <div class="p06-in-card">
@@ -2779,18 +2805,18 @@
                     <div class="p06-conn" style="padding:0 2px;">
                         <svg viewBox="0 0 60 120" width="100%" height="100%" preserveAspectRatio="none" style="display:block; max-height:112px;">
                             <path d="M 4 22 L 30 22 L 30 50 L 54 50" fill="none" stroke="#0f2b5b" stroke-width="2"/>
-                            <path d="M 4 60 L 54 60" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="4,3"/>
+                            <path d="M 4 60 L 54 60" fill="none" stroke="#0f4c81" stroke-width="1.8" stroke-dasharray="4,3"/>
                             <path d="M 4 98 L 30 98 L 30 70 L 54 70" fill="none" stroke="#0f2b5b" stroke-width="2"/>
                             <polygon points="50,46 58,50 50,54" fill="#0f2b5b"/>
-                            <polygon points="50,56 58,60 50,64" fill="#4f46e5"/>
+                            <polygon points="50,56 58,60 50,64" fill="#0f4c81"/>
                             <polygon points="50,66 58,70 50,74" fill="#0f2b5b"/>
                         </svg>
                     </div>
                     <div class="p06-hub">
-                        <div style="font-size:13px; font-weight:800; color:#fde68a;">【一机】事前智能判断中枢</div>
-                        <div style="font-size:10.6px; color:#ffffff;">盘活年报完整底座 · 因果长链推理</div>
+                        <div style="font-size:13px; font-weight:800; color:#ffffff;"><span class="hero-crimson-chip">【一机】</span> 事前智能判断中枢</div>
+                        <div style="font-size:10.6px; color:#dbeafe;">盘活年报完整底座 · 因果长链推理</div>
                         <div class="p06-hub-pill">事前 30 分钟给出可信风险判断</div>
-                        <div style="font-size:10px; font-weight:600; color:#bae6fd;">可追溯依据 · 跨部门协同免责</div>
+                        <div style="font-size:10px; font-weight:600; color:#bfdbfe;">可追溯依据 · 跨部门协同免责</div>
                     </div>
                     <div class="p06-conn" style="color:#0f766e;">
                         <span style="font-size:10.5px; font-weight:800;">10 秒</span>
@@ -2801,7 +2827,7 @@
                         <div style="font-size:12px; font-weight:800; color:#0f766e;">既有阻断通道 · 升级为事前避险</div>
                         <div style="font-size:10.4px; color:#1e293b; line-height:1.4;">
                             <div>① 百度/高德等图商 AI 导航标红警示</div>
-                            <div>② 情报板 + 交管/应急协同（未来拓展至交能融合产业生态）</div>
+                            <div>② 情报板 + 交管/应急协同（未来拓展至<span class="kw-crimson">交能融合产业生态</span>）</div>
                         </div>
                         <div class="p06-out-btn">事前提前清路面 · 零伤亡</div>
                     </div>
@@ -2815,7 +2841,7 @@
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P07</span>
-                <h2 class="slide-title">实战推演：梅大路基灾变复盘 vs【一机】事前 30 分钟清路面</h2>
+                <h2 class="slide-title">实战推演：梅大路基灾变复盘 vs <span class="title-yiji">【一机】</span>事前 30 分钟清路面</h2>
             </div>
             <span class="slide-tag">从“事后报阻断”到“事前清路面”</span>
         </div>
@@ -3055,14 +3081,14 @@
                     <tr>
                         <td><strong>通道一｜地市交通数转分中心分项（先行主力）</strong></td>
                         <td>地市交通运输局 / 市公路中心（数据统筹、科信科牵头）</td>
-                        <td>从既有 <strong>200 万地市数转分中心包</strong>内拆列 <strong>22 万多源融合 + 35 万私有化 = 57 万软件子项</strong></td>
+                        <td>从既有 <strong>200 万地市数转分中心包</strong>内拆列 <span class="kw-crimson">22 万多源融合 + 35 万私有化 = 57 万软件子项</span></td>
                         <td><span class="cyc-pill cyc-fast">1～2 个月（最快 · 年底嵌入）</span><br>预算已在库，可在既有在建项目内网挂接增补或随分中心总集列支</td>
                         <td>不改既有架构，以纯软件镜像直连市级云 GPU，补齐“AI+年报防灾”验收实效</td>
                     </tr>
                     <tr>
                         <td><strong>通道二｜市级日常养护与汛期安全保障经费</strong></td>
                         <td>地市公路中心养护科 / 安全监督与应急保障科</td>
-                        <td>日常养护管理、灾毁排查或防汛安全保障经费（<strong>38 万基础底座 / 45～50 万标配</strong>）</td>
+                        <td>日常养护管理、灾毁排查或防汛安全保障经费（<span class="kw-crimson">38 万基础底座 / 45～50 万标配</span>）</td>
                         <td><span class="cyc-pill cyc-fast">1～3 个月（汛前快批）</span><br>走年度养护经费切块调剂或限额采购，每年 3–5 月汛前最迫切</td>
                         <td>市级统一部署、开放县区核验上报端口，县级不单独购机</td>
                     </tr>
@@ -3078,12 +3104,12 @@
                         <td>省交投集团 / 高速路段运营公司（养护部、安监部、机电部）</td>
                         <td>大中修顺带、安防隐患治理或零碳试点（<strong>45～50 万标配 / 75.52～90 万全要素</strong>）</td>
                         <td><span class="cyc-pill cyc-proj">3～6 个月（随工程立项）</span><br>随集团年度计划、科研试点或大中修工可批复同步列支</td>
-                        <td>聚焦高填方防塌清路示范，并预留交能融合产业生态接口</td>
+                        <td>聚焦高填方防塌清路示范，并<span class="kw-crimson">预留交能融合产业生态接口</span></td>
                     </tr>
                     <tr>
                         <td><strong>通道五｜省级公路统筹与省厅专项（中长期统建）</strong></td>
                         <td>省公路事业发展中心 / 省厅专班（转化 2026-57-3-2 课题）</td>
-                        <td>省级公路数据治理与路网监测应急专项（<strong>75.52 万</strong>高级版 / <strong>85～90 万</strong>全要素版）</td>
+                        <td>省级公路数据治理与路网监测应急专项（<span class="kw-crimson">75.52 万</span>高级版 / <span class="kw-crimson">85～90 万</span>全要素版）</td>
                         <td><span class="cyc-pill cyc-long">6～12 个月（跨年招标）</span><br>需经上年 Q4 申报→预算批复→财评→公开招标完整财政流程</td>
                         <td>以地市示范验收成效反向支撑省级统建，带动全省推广</td>
                     </tr>
@@ -3092,23 +3118,23 @@
 
             <div class="grid-2">
                 <div class="card-amber">
-                    <div class="card-title"><span class="num-chip">1</span>远期产业定位：未来该一体机将用于交能融合产业生态</div>
+                    <div class="card-title"><span class="num-chip">1</span>远期产业定位：<span class="kw-crimson">未来该一体机将用于交能融合产业生态</span></div>
                     <ul class="clean">
-                        <li><strong>服务区微网联动增效（1–10 扩展期）：</strong>驻高速内网【一机】横向衔接光储充微网（如 3.7MW+3MWh 站），车流预测削峰降需量电费 <strong>15%～20%</strong>、灾前调度提快充利用率 <strong>10%～15%</strong>；单站年增效 <strong>30～50 万</strong>，30 对站 <strong>1,000～1,500 万/年</strong>。</li>
-                        <li><strong>全面用于交能融合产业生态（10–N 终局目标）：</strong>未来本【一机】将作为路网核心数智中枢<strong>全面用于交能融合产业生态</strong>——向下联合【一芯】边端控能与 V2G 计量，打通重卡充换电、绿电溯源清分与营运保险降赔（≥15%）产业闭环。</li>
+                        <li><strong>服务区微网联动增效（1–10 扩展期）：</strong>驻高速内网【一机】横向衔接光储充微网（如 3.7MW+3MWh 站），车流预测削峰降需量电费 <strong>15%～20%</strong>、灾前调度提快充利用率 <strong>10%～15%</strong>；单站年增效 <span class="kw-crimson">30～50 万</span>，30 对站 <span class="kw-crimson">1,000～1,500 万/年</span>。</li>
+                        <li><strong>全面用于交能融合产业生态（10–N 终局目标）：</strong>未来本【一机】将作为路网核心数智中枢<span class="kw-crimson">全面用于交能融合产业生态</span>——向下联合【一芯】边端控能与 V2G 计量，打通重卡充换电、绿电溯源清分与营运保险降赔（≥15%）产业闭环。</li>
                     </ul>
                 </div>
                 <div class="card-soft">
                     <div class="card-title"><span class="num-chip">2</span>为什么建议“先走 1～3 个月快批通道”，再向上衔接省级专项？</div>
                     <ul class="clean">
-                        <li><strong>避开 6～12 个月新立项空窗：</strong>通过<strong>通道一（地市数转 57 万分项）</strong>与<strong>通道二（养护/防汛快批）</strong>，可在 1～3 个月内用既有在库预算启动建设，不空等跨年度财政公开招标。</li>
-                        <li><strong>县级减负与安全零突破：</strong>县区不单建算力设备（市级统建带县使用）；跨部门对接应急厅坚持交通内网本地计算 + <strong>L33 脱敏旁路</strong>，不外迁原始涉密年报与图纸。</li>
+                        <li><span class="kw-crimson">避开 6～12 个月新立项空窗：</span>通过<strong>通道一（地市数转 57 万分项）</strong>与<strong>通道二（养护/防汛快批）</strong>，可在 1～3 个月内用既有在库预算启动建设，不空等跨年度财政公开招标。</li>
+                        <li><strong>县级减负与安全零突破：</strong>县区不单建算力设备（市级统建带县使用）；跨部门对接应急厅坚持交通内网本地计算 + <span class="kw-crimson">L33 脱敏旁路</span>，不外迁原始涉密年报与图纸。</li>
                     </ul>
                 </div>
             </div>
 
             <div class="callout-bar">
-                <div><strong>经费合规与集约口径：</strong>① <strong>通道一、二、三</strong>优先复用市级政务云 GPU，大幅压减硬件经费占比；② <strong>通道四</strong>结合大中修与零碳共建，不增高额基建投入；③ 通过先行地市形成可审计实效报告后，顺畅承接<strong>通道五</strong>省级统建经费。</div>
+                <div><span class="hero-crimson-chip">经费合规与集约口径</span> ① <strong>通道一、二、三</strong>优先复用市级政务云 GPU，<span class="hero-crimson-chip">大幅压减硬件经费占比</span>；② <strong>通道四</strong>结合大中修与零碳共建，不增高额基建投入；③ 通过先行地市形成可审计实效报告后，顺畅承接<strong>通道五</strong>省级统建经费。</div>
             </div>
         </div>
     </section>
@@ -3120,17 +3146,17 @@
                 <span class="page-badge">P09</span>
                 <h2 class="slide-title">0–1 现阶段核心目标、分阶段推进路线与协同机制</h2>
             </div>
-            <span class="slide-tag">先行验证可审计实效 · 不替代既有系统</span>
+            <span class="slide-tag">先行验证可审计实效 · <span class="kw-crimson">不替代既有系统</span></span>
         </div>
         <div class="slide-bd">
             <div class="p09-goal-box">
                 <div class="p09-goal-hd">
-                    <span class="p09-goal-title">0–1 现阶段核心量化目标（2026 年 12 月底近期嵌入 → 2027 上半年正式验收）</span>
-                    <span class="p09-goal-badge">不改原架构 · 不增运维 · 助推在建市级项目迎检验收并前置验证省厅课题原型</span>
+                    <span class="p09-goal-title">0–1 现阶段核心量化目标（<span class="kw-crimson">2026 年 12 月底近期嵌入</span> → 2027 上半年正式验收）</span>
+                    <span class="p09-goal-badge"><span class="kw-crimson">不改原架构 · 不增运维</span> · 助推在建市级项目迎检验收并前置验证省厅课题原型</span>
                 </div>
                 <div class="p09-kpi-grid">
                     <div class="p09-kpi">
-                        <div class="p09-kpi-val">12 月底：嵌入 1 个在建市级项目</div>
+                        <div class="p09-kpi-val kw-crimson">12 月底：嵌入 1 个在建市级项目</div>
                         依托既有市级公路数转项目，以轻量软件镜像挂接上线，不调整总体架构、不新增硬件运维。
                     </div>
                     <div class="p09-kpi">
@@ -3138,39 +3164,39 @@
                         由嵌入式样板扩展至 1～2 个地市统建（市建县用＋L33 应急）及 1 条高速试点正式验收。
                     </div>
                     <div class="p09-kpi">
-                        <div class="p09-kpi-val">秒级年报 / 前 35 分防灾</div>
+                        <div class="p09-kpi-val kw-crimson">秒级年报 / 前 35 分防灾</div>
                         直连既有 17 类 42 表与市云算力，实现三口径零错算、工单无坐标对齐、10 秒 L33 推图商。
                     </div>
                     <div class="p09-kpi">
                         <div class="p09-kpi-val">课题前置实证 + 1 套标准包</div>
-                        年底前完成 2026-57-3-2 课题原型地市验证，沉淀标准模板支撑省中心 75.52 万+部署。
+                        年底前完成 <span class="kw-crimson">2026-57-3-2</span> 课题原型地市验证，沉淀标准模板支撑省中心 75.52 万+部署。
                     </div>
                 </div>
             </div>
 
             <div class="grid-2">
                 <div class="card-soft">
-                    <div class="card-title">三阶段推进路线（近期嵌入 → 规模推广 → 未来用于交能融合产业生态）</div>
+                    <div class="card-title">三阶段推进路线（近期嵌入 → 规模推广 → <span class="kw-crimson">未来用于交能融合产业生态</span>）</div>
                     <ul class="clean">
-                        <li><strong>近期嵌入｜2026 年 12 月底（补位在建市级数转项目，走通道一）：</strong><br>· 第 1～2 周：锁定 1 个既有在建市级公路数转项目，在不改变原总体架构前提下，以轻量私有化软件镜像接入内网，直连既有历年 17 类 42 表年报与市级政务云 GPU；<br>· 第 3～4 周：完成“年报秒级核查＋汛期防灾推演”实战演示与试运行，助推原项目形成“AI＋业务实效”验收亮点，并同步完成省厅课题原型地市前置验证。</li>
+                        <li><span class="kw-crimson">近期嵌入｜2026 年 12 月底</span><strong>（补位在建市级数转项目，走通道一）：</strong><br>· 第 1～2 周：锁定 1 个既有在建市级公路数转项目，在不改变原总体架构前提下，以轻量私有化软件镜像接入内网，直连既有历年 17 类 42 表年报与市级政务云 GPU；<br>· 第 3～4 周：完成“年报秒级核查＋汛期防灾推演”实战演示与试运行，助推原项目形成“AI＋业务实效”验收亮点，并同步完成省厅课题原型地市前置验证。</li>
                         <li><strong>0–1 定型与 1–10 扩面（2027 年起，衔接通道二～五）：</strong><br>依托年底样板在 2027 上半年完成 <strong>1～2 个地市（含市建县用＋L33 旁路）+ 1 条高速高危边坡段</strong>正式验收，随后向<strong>省公路中心（75.52～90 万全要素）</strong>及全国通用省份推广。</li>
-                        <li><strong>10–N 未来终局｜全面用于交能融合产业生态：</strong><br>围绕已部署的公路与高速节点，<strong>未来本一体机将全面用于交能融合产业生态</strong>——横向接通服务区光储充微网、【一芯】边端控能与新能源重卡绿电溯源清分，构建“护航养护＋防灾安全＋零碳交能运营”产业生态。</li>
+                        <li><strong>10–N 未来终局｜全面用于交能融合产业生态：</strong><br>围绕已部署的公路与高速节点，<span class="kw-crimson">未来本一体机将全面用于交能融合产业生态</span>——横向接通服务区光储充微网、【一芯】边端控能与新能源重卡绿电溯源清分，构建“护航养护＋防灾安全＋零碳交能运营”产业生态。</li>
                     </ul>
                 </div>
                 <div class="card-emerald">
                     <div class="card-title">0–1 现阶段落地保障：四方协同分工机制（权责清晰、平稳接入）</div>
                     <ul class="clean">
-                        <li><strong>1. 业主牵头单位（地市交通局 / 公路中心 / 高速路段公司）：</strong><br>明确年报稽核、安全督办与汛期保通目标，提供既有年报台账、定检档案及内网运行环境（全程严格执行原始数据不出内网机房）。</li>
-                        <li><strong>2. 地市数转及应急防灾总集成单位：</strong><br>承担政务云 GPU 对接、既有应急/路网平台接口联调与项目总包集成，【一机】作为标准化年报与防灾研判子系统无缝嵌入既有项目。</li>
-                        <li><strong>3. 前端智能巡检与路基监测设备单位：</strong><br>承担车载巡检影像采集、边坡及场坪实时监测数据上送，与内网【一机】形成“前端感知采集＋内网年报因果复核”一体化联动。</li>
-                        <li><strong>4. 【一机】技术底座与课题支撑团队：</strong><br>依托 <strong>2026-57-3-2</strong> 课题成果提供 17 套国标本体、42 表引擎与 14B 轻量化本地模型，完成联调交付、人员培训及验收材料归档。</li>
+                        <li><strong>1. 业主牵头单位（地市交通局 / 公路中心 / 高速路段公司）：</strong><br>明确年报稽核、安全督办与汛期保通目标，提供既有年报台账、定检档案及内网运行环境（全程严格执行<span class="kw-crimson">原始数据不出内网机房</span>）。</li>
+                        <li><strong>2. 地市数转及应急防灾总集成单位：</strong><br>承担政务云 GPU 对接、既有应急/路网平台接口联调与项目总包集成，<span class="kw-crimson">【一机】</span>作为标准化年报与防灾研判子系统无缝嵌入既有项目。</li>
+                        <li><strong>3. 前端智能巡检与路基监测设备单位：</strong><br>承担车载巡检影像采集、边坡及场坪实时监测数据上送，与内网<span class="kw-crimson">【一机】</span>形成“前端感知采集＋内网年报因果复核”一体化联动。</li>
+                        <li><strong>4. <span class="kw-crimson">【一机】</span>技术底座与课题支撑团队：</strong><br>依托 <span class="kw-crimson">2026-57-3-2</span> 课题成果提供 17 套国标本体、42 表引擎与 14B 轻量化本地模型，完成联调交付、人员培训及验收材料归档。</li>
                     </ul>
                 </div>
             </div>
 
             <div class="callout-bar">
-                <div><strong>近期落地与未来定位：</strong><strong>2026 年 12 月底前</strong>完成 1 个既有在建市级数转项目轻量嵌入迎检；<strong>未来本一体机将全面用于交能融合产业生态</strong>（贯通路网养护防灾、服务区微网、重卡充换电与绿电运营）。</div>
-                <span style="white-space:nowrap; color:#bfdbfe; font-weight:700;">近期嵌入助验收 · 远期用于交能融合产业生态</span>
+                <div><strong>近期落地与未来定位：</strong><span class="hero-crimson-chip">2026 年 12 月底前</span> 完成 1 个既有在建市级数转项目轻量嵌入迎检；<span class="hero-crimson-chip">未来本一体机将全面用于交能融合产业生态</span>（贯通路网养护防灾、服务区微网、重卡充换电与绿电运营）。</div>
+                <span class="hero-crimson-chip" style="white-space:nowrap;">近期嵌入助验收 · 远期用于交能融合产业生态</span>
             </div>
         </div>
     </section>
