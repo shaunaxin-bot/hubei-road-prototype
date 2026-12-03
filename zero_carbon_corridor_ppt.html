@@ -322,6 +322,7 @@
         .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 0; }
 
         .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+        .guide-grid { grid-template-columns: 0.94fr 1.26fr; gap: 16px; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
@@ -635,7 +636,7 @@
             max-width: 1180px; margin: 0 auto; background: #ffffff; border-radius: 10px;
             padding: 24px 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
         }
-        .thumb-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 16px; }
+        .thumb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
         .thumb-card {
             background: #f8fafc; border: 1px solid var(--border);
             border-radius: 6px; padding: 14px; cursor: pointer; transition: all 0.18s;
@@ -750,7 +751,7 @@
 
             /* 底部控制栏与总览弹窗 */
             .tag { white-space: nowrap; flex-shrink: 0; }
-            .card-head, [data-title*="08"] .card > div:first-child { flex-wrap: wrap; gap: 6px; }
+            .card-head, [data-title*="09"] .card > div:first-child { flex-wrap: wrap; gap: 6px; }
             .ctrl-bar {
                 height: 46px;
                 padding: 0 10px;
@@ -788,20 +789,20 @@
                 color: var(--primary);
                 margin-bottom: -6px;
             }
-            [data-title*="05"] .slide-body > .anim.d1,
-            [data-title*="07"] .slide-body > .anim.d1 {
+            [data-title*="06"] .slide-body > .anim.d1,
+            [data-title*="08"] .slide-body > .anim.d1 {
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
             }
-            [data-title*="05"] .slide-body > .anim.d1 svg,
-            [data-title*="07"] .slide-body > .anim.d1 svg {
+            [data-title*="06"] .slide-body > .anim.d1 svg,
+            [data-title*="08"] .slide-body > .anim.d1 svg {
                 min-width: 740px;
             }
-            [data-title*="08"] .card-soft {
+            [data-title*="09"] .card-soft {
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
             }
-            [data-title*="08"] .card-soft > div {
+            [data-title*="09"] .card-soft > div {
                 min-width: 620px;
             }
             .tbl-wrap {
@@ -814,7 +815,7 @@
             .p10-banner { padding: 14px 16px; }
             .p10-banner > div:first-child { font-size: 15.5px !important; }
             .p10-banner > div:last-child { font-size: 14px !important; }
-            [data-title*="10"] .tag { float: none !important; display: inline-block; margin-top: 4px; }
+            [data-title*="11"] .tag { float: none !important; display: inline-block; margin-top: 4px; }
         }
 
         /* 手机横屏（高度受限时压缩首屏间距，充分利用宽屏双栏） */
@@ -848,7 +849,7 @@
         @media print {
             @page { size: 1280px 720px; margin: 0; }
             html, body { width: 1280px; height: auto; overflow: visible; background: #ffffff; }
-            .ctrl-bar, .grid-modal, .progress-track { display: none !important; }
+            .ctrl-bar, .grid-modal, .progress-track, .no-print { display: none !important; }
             .stage-wrap { display: block; width: 1280px; height: auto; padding: 0; }
             .deck { width: 1280px; height: auto; transform: none !important; box-shadow: none; border: none; border-radius: 0; }
             .slide {
@@ -873,13 +874,17 @@
             <div class="cover-hero">
                 <div class="cover-top-row anim d1">
                     <span class="cover-badge">广东省交通集团 · 路网防灾与大槐零碳微网协同示范</span>
-                    <span class="cover-corridor-tag">G15 沈海高速 · 开阳重载段 × 大槐服务区实体示范</span>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <span class="cover-corridor-tag">G15 沈海高速 · 开阳重载段 × 大槐服务区实体示范</span>
+                        <button type="button" id="covGuideBtn" class="no-print" style="background:rgba(255,255,255,0.14); color:#fde68a; border:1px solid rgba(251,191,36,0.55); border-radius:20px; padding:3px 12px; font-size:12px; font-weight:700; cursor:pointer;">📖 下一页：30秒 / 3分钟客户导读 →</button>
+                    </div>
                 </div>
                 <div class="cover-hero-grid">
                     <div>
                         <h1 class="cover-title anim d2">重卡零碳走廊深层灾变感知与<br>交能微网协同防灾运营示范</h1>
                         <div class="cover-subline anim d3">
-                            先上<strong>【一机】</strong>筛高危、护微网（免装筋起步） · 极危点大中修补<strong>【一筋】</strong> · 塌前<strong>≤10 秒</strong>推保险与物流车端分流进大槐不断电
+                            <strong>一句话看懂：</strong>面向重卡零碳走廊，为<strong>高速路段机房</strong>配备地下隐患排查 AI 硬件，并向重货保险平台与重载物流企业提供塌前避险与进站不断电安全服务。<br>
+                            <span style="display:inline-block; margin-top:4px; font-size:13px; color:#bae6fd;">路径：先上<strong>【一机】</strong>筛高危、护微网（免装筋起步） · 极危点大中修补<strong>【一筋】</strong> · 塌前<strong>≤10 秒</strong>推车端分流进大槐不断电</span>
                         </div>
                     </div>
                     <div class="cover-visual-box anim d2">
@@ -990,11 +995,94 @@
             </div>
         </section>
 
-        <!-- P2 建设背景 -->
-        <section class="slide" data-title="02 · 建设背景：两大行业痛点">
+        <!-- P2 客户方案导读（1句话 + 30秒 + 3分钟） -->
+        <section class="slide" data-title="02 · 方案导读：30秒速览与3分钟全链逻辑" style="padding: 26px 48px 20px;">
+            <div class="slide-head" style="padding-bottom: 9px; margin-bottom: 12px;">
+                <div class="head-left">
+                    <span class="page-pill">02 / 11</span>
+                    <h2 class="slide-title">方案导读：1 句话、30 秒速览与 3 分钟全链逻辑</h2>
+                </div>
+                <span class="head-tag">客户开篇导读 · 纯安全防灾闭环</span>
+            </div>
+            <div class="slide-body" style="justify-content: flex-start; gap: 11px;">
+                <div class="anim d1" style="background: #f8fbff; border: 1px solid #bfdbfe; border-left: 4px solid #f59e0b; border-radius: 6px; padding: 9px 15px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <span class="tag" style="background: #fef3c7; color: #b45309; border: 1px solid #fde68a;">1 句话看懂</span>
+                    <span style="font-size: 14.5px; font-weight: 700; color: var(--navy); line-height: 1.45;">面向重卡零碳走廊，为高速路段机房配备地下隐患排查 AI 硬件，并向重货保险平台与重载物流企业提供塌前避险与进站不断电安全服务。</span>
+                </div>
+
+                <div class="grid-2 guide-grid anim d2" style="flex: 1; min-height: 0; align-items: stretch;">
+                    <div class="card" style="border-top: 4px solid var(--teal); padding: 15px 18px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div class="card-head" style="margin-bottom: 10px;">
+                                <span class="card-title">30 秒极速解释版</span>
+                                <span class="tag t-teal">电梯速讲 · 约 150 字</span>
+                            </div>
+                            <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 11px 13px; margin-bottom: 10px;">
+                                <div style="font-size: 12px; font-weight: 800; color: var(--red); margin-bottom: 4px;">■ 为什么做（两重安全断点）</div>
+                                <p style="font-size: 13.5px; line-height: 1.62; color: var(--text-dark);">梅大高速塌方暴露出两个痛点：<strong>高速路段机房</strong>存着 15 年以上养护档案却偏“事后上报”；<strong>重货保险平台与重载物流企业</strong>在“司机—车—路”三要素中只有车内视频，缺路侧和地下隐患权限。</p>
+                            </div>
+                            <div style="background: var(--teal-soft); border: 1px solid #99f6e4; border-radius: 6px; padding: 11px 13px;">
+                                <div style="font-size: 12px; font-weight: 800; color: var(--teal); margin-bottom: 4px;">■ 怎么做与什么效果</div>
+                                <p style="font-size: 13.5px; line-height: 1.62; color: var(--text-dark);">在<strong>高速路段机房</strong>放一台 <strong>【一机】AI 硬件</strong>（原始数据不出机房），先筛出 1%～3% 极危路段并借大中修免封道补上 <strong>【一筋】</strong>；塌前 <strong>≥30 分钟</strong>定性后，<strong>≤10 秒</strong>把脱敏围栏推给保险风控与物流车队语音叫停重卡，同时提前 <strong>20 分钟</strong>触发大槐微网应急保供池——实现<strong>施工 0% 封道、塌前清路面、重卡进站不断电</strong>。</p>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;">
+                            <div style="background: var(--primary-soft); border: 1px solid var(--primary-line); border-radius: 5px; padding: 6px 10px;">
+                                <div style="font-size: 15px; font-weight: 800; color: var(--primary);">封道 0%</div>
+                                <div style="font-size: 11.5px; color: var(--text-main);">先上【一机】· 高危补【一筋】</div>
+                            </div>
+                            <div style="background: var(--red-soft); border: 1px solid #fecaca; border-radius: 5px; padding: 6px 10px;">
+                                <div style="font-size: 15px; font-weight: 800; color: var(--red);">≥30 分 / ≤10 秒</div>
+                                <div style="font-size: 11.5px; color: var(--text-main);">塌前清路 · 围栏直推保险与物流</div>
+                            </div>
+                            <div style="background: var(--teal-soft); border: 1px solid #99f6e4; border-radius: 5px; padding: 6px 10px;">
+                                <div style="font-size: 15px; font-weight: 800; color: var(--teal);">进站不断电</div>
+                                <div style="font-size: 11.5px; color: var(--text-main);">前 20 分预留 3.7MW+3MWh 保供池</div>
+                            </div>
+                            <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 5px; padding: 6px 10px;">
+                                <div style="font-size: 15px; font-weight: 800; color: #b45309;">只算安全账</div>
+                                <div style="font-size: 11.5px; color: var(--text-main);">100 万协同预算 · 1 套省级标准</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-top: 4px solid var(--primary); padding: 15px 18px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="card-head" style="margin-bottom: 8px;">
+                            <span class="card-title">3 分钟详细汇报版（四段式全链逻辑）</span>
+                            <span class="tag t-blue">深度交流 · 约 760 字</span>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: space-between;">
+                            <div style="background: #fef2f2; border: 1px solid #fecaca; border-left: 3.5px solid var(--red); border-radius: 6px; padding: 8px 12px;">
+                                <div style="font-size: 13px; font-weight: 800; color: var(--red); margin-bottom: 3px;">① 为什么做：梅大 5·1 复盘暴露的四重断点（约 45 秒）</div>
+                                <p style="font-size: 12.6px; line-height: 1.5; color: var(--text-main);">4 月 30 日日常养护只看地表，未结合连续 14 天强降水（628.2mm）与高填方 1～3 年定检档案；单点阈值推不出“渗流→水压力积聚→基底软化+重车动载”因果链；年报锁在<strong>高速路段机房</strong>且阻断偏事后抢通；<strong>重货保险第三方平台及重载物流企业</strong>仅用司机+车视频，缺路侧数据与地下隐患权限。</p>
+                            </div>
+                            <div style="background: #f8fafc; border: 1px solid var(--border); border-left: 3.5px solid var(--primary); border-radius: 6px; padding: 8px 12px;">
+                                <div style="font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 3px;">② 用什么解决：先上【一机】体检，极危点才补【一筋】（约 50 秒）</div>
+                                <p style="font-size: 12.6px; line-height: 1.5; color: var(--text-main);"><strong>先上【一机】</strong>：5～10 万元级单机 AI 硬件进<strong>高速路段机房</strong>免专人运维，固化 17 套国标本体、15+ 年年报、1,500 份图谱与本地 14B 模型（1～2 秒出结论，原始数据不出域）。<strong>靶向补【一筋】</strong>（≥30 年寿命、≤1 με、无源）：只对筛出的 1%～3% 极危断面（100～300m）借大中修 0% 封道植入，并测大槐场坪沉降与电缆温升。</p>
+                            </div>
+                            <div style="background: #f8fbff; border: 1px solid #bfdbfe; border-left: 3.5px solid #2563eb; border-radius: 6px; padding: 8px 12px;">
+                                <div style="font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 3px;">③ 怎么救命与保供：四大跨端联动闭环（约 50 秒）</div>
+                                <p style="font-size: 12.6px; line-height: 1.5; color: var(--text-main);">【一机】耦合【一筋】在<strong>坍塌前 ≥30 分钟</strong>锁证定性，经机房网闸白名单 <strong>≤10 秒</strong>发两句脱敏指令：一推<strong>重货保险平台与重载物流车队</strong>（同步联动情报板/导航），语音直达驾驶舱与车队安全员引导绕行；二在<strong>灾前 20 分钟</strong>直连大槐 3.7MW+3MWh 微网做过温联锁并预留应急池，微网停运降 ≥90%，进站重卡不断电。</p>
+                            </div>
+                            <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-left: 3.5px solid var(--teal); border-radius: 6px; padding: 8px 12px;">
+                                <div style="font-size: 13px; font-weight: 800; color: var(--teal); margin-bottom: 3px;">④ 示范怎么落地：五方协同与纯安全验收标尺（约 35 秒）</div>
+                                <p style="font-size: 12.6px; line-height: 1.5; color: var(--text-main);"><strong>广东省交通集团</strong>牵头落地 G15 开阳重载段 × 大槐服务区，协同<strong>武汉理工光科、重点实验室、奇瑞绿能</strong>及<strong>保险风控/重载物流企业</strong>（100 万元科研/大中修/零碳协同预算，2027—2028 年 24 个月）。验收不设商业指标，只算安全账：封道 0%、塌前清路 0 伤亡、进站不断电、沉淀 1 套省级规范。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bottom-bar anim d3" style="padding: 8px 16px; font-size: 13.5px;">
+                    阅览导航：以下第 03～11 页依次呈现「梅大痛点 → 【一机】【一筋】载体 → 动态对比 → 协同分工 → 两年任务 → 三方安全账本与汇报请求」，按 G 键可随时跳页。
+                </div>
+            </div>
+        </section>
+
+        <!-- P3 建设背景 -->
+        <section class="slide" data-title="03 · 建设背景：两大行业痛点">
             <div class="slide-head">
                 <div class="head-left">
-                    <span class="page-pill">02 / 10</span>
+                    <span class="page-pill">03 / 11</span>
                     <h2 class="slide-title">建设背景：有年报底座、有阻断通道，但重“事后统计”缺“事前判断”</h2>
                 </div>
                 <span class="head-tag">为什么做这件事</span>
@@ -1044,11 +1132,11 @@
             </div>
         </section>
 
-        <!-- P3 核心载体 -->
-        <section class="slide" data-title="03 · 核心载体：先【一机】后【一筋】">
+        <!-- P4 核心载体 -->
+        <section class="slide" data-title="04 · 核心载体：先【一机】后【一筋】">
             <div class="slide-head">
                 <div class="head-left">
-                    <span class="page-pill">03 / 10</span>
+                    <span class="page-pill">04 / 11</span>
                     <h2 class="slide-title">技术依托：先【一机】（免装筋先跑）+ 按需补【一筋】与攻关逻辑</h2>
                 </div>
                 <span class="head-tag">先机后筋 · 轻重分离</span>
@@ -1098,11 +1186,11 @@
             </div>
         </section>
 
-        <!-- P4 梅大复盘强对比（紧凑动态推演版） -->
-        <section class="slide" data-title="04 · 梅大复盘：事前清路面动态对比">
+        <!-- P5 梅大复盘强对比（紧凑动态推演版） -->
+        <section class="slide" data-title="05 · 梅大复盘：事前清路面动态对比">
             <div class="slide-head" style="padding-bottom: 8px; margin-bottom: 10px;">
                 <div class="head-left">
-                    <span class="page-pill">04 / 10</span>
+                    <span class="page-pill">05 / 11</span>
                     <h2 class="slide-title" style="font-size: 21px;">梅大路基灾变复盘：传统“事后报阻断” vs 【一筋一机】事前 30 分钟清路面</h2>
                 </div>
                 <div class="p4-controls">
@@ -1258,11 +1346,11 @@
             </div>
         </section>
 
-        <!-- P5 渐进落地路径 + 年报底座激活图 -->
-        <section class="slide" data-title="05 · 落地路径：先上【一机】再触【一筋】">
+        <!-- P6 渐进落地路径 + 年报底座激活图 -->
+        <section class="slide" data-title="06 · 落地路径：先上【一机】再触【一筋】">
             <div class="slide-head" style="padding-bottom: 8px; margin-bottom: 10px;">
                 <div class="head-left">
-                    <span class="page-pill">05 / 10</span>
+                    <span class="page-pill">06 / 11</span>
                     <h2 class="slide-title">工程现实解答：盘活 15+ 年年报底座，先上【一机】体检再植【一筋】</h2>
                 </div>
                 <span class="head-tag">基础版即用 → 高级版并入 CBMS · CPMS · 交通量</span>
@@ -1352,11 +1440,11 @@
             </div>
         </section>
 
-        <!-- P6 交能安全防线（带双态交互切换） -->
-        <section class="slide" data-title="06 · 交能安全防线：双态交互演示">
+        <!-- P7 交能安全防线（带双态交互切换） -->
+        <section class="slide" data-title="07 · 交能安全防线：双态交互演示">
             <div class="slide-head">
                 <div class="head-left">
-                    <span class="page-pill">06 / 10</span>
+                    <span class="page-pill">07 / 11</span>
                     <h2 class="slide-title">交能安全协同：平时主动护航、灾时清路保供，筑起四大防线</h2>
                 </div>
                 <div class="mode-switch">
@@ -1411,11 +1499,11 @@
             </div>
         </section>
 
-        <!-- P7 联合体分工（素雅静态协同图 + 4列分工表） -->
-        <section class="slide" data-title="07 · 联合体分工与协同机制">
+        <!-- P8 联合体分工（素雅静态协同图 + 4列分工表） -->
+        <section class="slide" data-title="08 · 联合体分工与协同机制">
             <div class="slide-head" style="padding-bottom: 8px; margin-bottom: 10px;">
                 <div class="head-left">
-                    <span class="page-pill">07 / 10</span>
+                    <span class="page-pill">08 / 11</span>
                     <h2 class="slide-title">协同分工：交通业主主导，产学研能保五方责权清晰</h2>
                 </div>
                 <span class="head-tag">五方协同 · 权责边界</span>
@@ -1513,11 +1601,11 @@
             </div>
         </section>
 
-        <!-- P8 实施任务与甘特里程碑 -->
-        <section class="slide" data-title="08 · 实施任务与两年里程碑">
+        <!-- P9 实施任务与甘特里程碑 -->
+        <section class="slide" data-title="09 · 实施任务与两年里程碑">
             <div class="slide-head" style="padding-bottom: 8px; margin-bottom: 10px;">
                 <div class="head-left">
-                    <span class="page-pill">08 / 10</span>
+                    <span class="page-pill">09 / 11</span>
                     <h2 class="slide-title">实施任务与进度安排：四大任务并行推进（2027.01–2028.12）</h2>
                 </div>
                 <span class="head-tag">24 个月里程碑</span>
@@ -1588,11 +1676,11 @@
             </div>
         </section>
 
-        <!-- P9 多方主体考核与安全账本 -->
-        <section class="slide" data-title="09 · 关联主体考核与安全防灾账本">
+        <!-- P10 多方主体考核与安全账本 -->
+        <section class="slide" data-title="10 · 关联主体考核与安全防灾账本">
             <div class="slide-head" style="padding-bottom: 8px; margin-bottom: 10px;">
                 <div class="head-left">
-                    <span class="page-pill">09 / 10</span>
+                    <span class="page-pill">10 / 11</span>
                     <h2 class="slide-title">关联主体考核与安全防灾账本：交通口逐方落责，只算安全账</h2>
                 </div>
                 <span class="head-tag">谁来验收 · 安全实效</span>
@@ -1636,11 +1724,11 @@
             </div>
         </section>
 
-        <!-- P10 总结与三条汇报请求 -->
-        <section class="slide p10-slide" data-title="10 · 总结与三条汇报请求">
+        <!-- P11 总结与三条汇报请求 -->
+        <section class="slide p10-slide" data-title="11 · 总结与三条汇报请求">
             <div class="slide-head" style="padding-bottom: 8px; margin-bottom: 12px; border-bottom-color: #cbd5e1;">
                 <div class="head-left">
-                    <span class="page-pill">10 / 10</span>
+                    <span class="page-pill">11 / 11</span>
                     <h2 class="slide-title" style="font-size: 23px; color: var(--navy);">总结：以【一机】先体检与靶向【一筋】守牢路网与场站安全防线</h2>
                 </div>
                 <span class="head-tag">风控底线 · 汇报请求与下一步</span>
@@ -1729,7 +1817,7 @@
         <a class="cbtn" href="./zero_carbon_corridor.html" style="text-decoration: none; color: var(--primary); border-color: var(--primary-line); background: var(--primary-soft);">⇄ <span class="desk-only">完整方案文档</span><span class="mob-only">方案</span></a>
         <button class="cbtn" id="gridBtn">⊞ 总览<span class="mob-hide"> (G)</span></button>
         <button class="cbtn" id="prevBtn">←<span class="mob-hide"> 上一页</span></button>
-        <span class="page-ind" id="pageInd">01 / 10</span>
+        <span class="page-ind" id="pageInd">01 / 11</span>
         <button class="cbtn" id="nextBtn"><span class="mob-hide">下一页 </span>→</button>
     </div>
     <div class="ctrl-group">
@@ -1915,7 +2003,7 @@
         }, 2800);
     }
     function onSlideChangeP4(slideIdx) {
-        if (slideIdx === 3) {
+        if (slideIdx === 4) {
             renderP4(0);
             startP4();
         } else {
@@ -1963,6 +2051,7 @@
         modeDesc.innerHTML = '暴雨夜高危点位<strong>【一筋】</strong>实测微应变异常并回流<strong>【一机】</strong>完成因果定性，<strong>≤10 秒向重货保险风控平台、重载物流企业与路侧情报板/导航</strong>推送脱敏高危围栏清路；同时提前 20 分钟指令大槐微网切至<strong>应急保供模式</strong>预留应急功率池，保障重卡集中停靠不断电。';
     });
 
+    document.getElementById('covGuideBtn')?.addEventListener('click', () => go(1));
     document.getElementById('prevBtn').addEventListener('click', () => go(idx - 1));
     document.getElementById('nextBtn').addEventListener('click', () => go(idx + 1));
     document.getElementById('gridBtn').addEventListener('click', () => gridModal.classList.toggle('open'));
