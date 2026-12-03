@@ -846,19 +846,70 @@
         }
 
         /* 打印导出 PDF */
+        @page { size: 338.67mm 190.5mm; margin: 0; }
         @media print {
-            @page { size: 1280px 720px; margin: 0; }
-            html, body { width: 1280px; height: auto; overflow: visible; background: #ffffff; }
-            .ctrl-bar, .grid-modal, .progress-track, .no-print { display: none !important; }
-            .stage-wrap { display: block; width: 1280px; height: auto; padding: 0; }
-            .deck { width: 1280px; height: auto; transform: none !important; box-shadow: none; border: none; border-radius: 0; }
-            .slide {
-                display: flex !important; position: relative !important; opacity: 1 !important; transform: none !important;
-                page-break-after: always; break-after: page;
-                -webkit-print-color-adjust: exact; print-color-adjust: exact;
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
-            .p4-row { opacity: 1 !important; transform: none !important; }
-            .p4-play-btn { display: none !important; }
+            html, body {
+                width: 1280px !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+            }
+            .ctrl-bar, .grid-modal, .progress-track, .no-print, .p4-play-btn, .mob-scroll-tip {
+                display: none !important;
+            }
+            .stage-wrap {
+                display: block !important;
+                width: 1280px !important;
+                height: auto !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+            }
+            .deck {
+                display: block !important;
+                width: 1280px !important;
+                height: auto !important;
+                transform: none !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+            .slide {
+                display: flex !important;
+                position: relative !important;
+                inset: auto !important;
+                width: 1280px !important;
+                height: 720px !important;
+                min-height: 720px !important;
+                max-height: 720px !important;
+                margin: 0 !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                transform: none !important;
+                overflow: hidden !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+            .slide:last-child {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            .anim, .d1, .d2, .d3, .p4-row {
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
     </style>
 </head>
@@ -2044,10 +2095,19 @@
         if (!document.fullscreenElement) document.documentElement.requestFullscreen();
         else document.exitFullscreen();
     });
-    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    function triggerPrint() {
+        stopP4();
+        renderP4(4);
+        if (/MicroMessenger/i.test(navigator.userAgent)) {
+            alert('微信内置浏览器暂不支持直接导出 PDF，请点击右上角「···」选择「在浏览器中打开」（推荐 Chrome / Edge），再点击「导出 PDF」。');
+            return;
+        }
+        window.print();
+    }
+    document.getElementById('printBtn').addEventListener('click', triggerPrint);
     document.getElementById('printBtnMob')?.addEventListener('click', () => {
         gridModal.classList.remove('open');
-        setTimeout(() => window.print(), 120);
+        setTimeout(triggerPrint, 120);
     });
 
     /* 移动端左右滑动切页（自动避开横向滚动的架构图/表格/甘特图） */
