@@ -139,15 +139,23 @@
         body.present-mode .slide { display: none; }
         body.present-mode .slide.is-current { display: flex; }
 
-        /* P01 黑金绿能封面 */
+        /* P01 政企汇报封面（深海藏青主横幅 + 纯净白灰卡片） */
         .slide-cover {
-            background: radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
-                        radial-gradient(circle at 12% 90%, rgba(37, 99, 235, 0.16) 0%, transparent 40%),
-                        linear-gradient(135deg, #070b14 0%, var(--obsidian) 52%, #0f2922 100%);
+            background: #ffffff;
+            color: var(--ink);
+            padding: 0;
+            justify-content: flex-start;
+            gap: 0;
+        }
+        .cover-hero-band {
+            background: linear-gradient(135deg, #0b1f44 0%, #0f2b5b 62%, #173a72 100%);
             color: #ffffff;
-            padding: 10px 28px 10px;
-            justify-content: space-between;
-            gap: 4px;
+            padding: 16px 28px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex-shrink: 0;
+            border-bottom: 3px solid #1e40af;
         }
         .cover-meta {
             display: flex;
@@ -158,32 +166,31 @@
         .cover-hero {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
             margin: 0;
         }
         .cover-kicker {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            font-size: 12px;
+            font-size: 11.8px;
             font-weight: 600;
-            color: #6ee7b7;
-            letter-spacing: 0.6px;
+            color: #cbd5e1;
+            letter-spacing: 0.4px;
         }
         .cover-kicker::before {
             content: '';
-            width: 7px; height: 7px; border-radius: 50%;
-            background: var(--emerald-bright);
-            box-shadow: 0 0 8px var(--emerald-bright);
+            width: 6px; height: 6px; border-radius: 50%;
+            background: #93c5fd;
         }
         .cover-num {
             font-size: 12px;
             font-weight: 700;
-            color: #94a3b8;
+            color: #cbd5e1;
             letter-spacing: 0.8px;
         }
         .slide-cover h1 {
-            font-size: 24px;
+            font-size: 25px;
             font-weight: 800;
             line-height: 1.2;
             letter-spacing: -0.3px;
@@ -193,32 +200,42 @@
         .cover-slogan {
             display: inline-block;
             align-self: flex-start;
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(110, 231, 183, 0.35);
-            color: #6ee7b7;
+            background: rgba(255, 255, 255, 0.11);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #f1f5f9;
             padding: 3px 11px;
-            border-radius: 6px;
-            font-size: 12.6px;
+            border-radius: 5px;
+            font-size: 12.2px;
             font-weight: 700;
             margin-bottom: 0;
         }
         .cover-lead {
-            font-size: 11.4px;
-            color: #cbd5e1;
-            line-height: 1.42;
-            max-width: 1120px;
+            font-size: 11.8px;
+            color: #dbeafe;
+            line-height: 1.48;
+            max-width: 1140px;
             margin-bottom: 0;
         }
-        .cover-lead strong { color: #6ee7b7; font-weight: 600; }
-        .cover-research {
-            background: linear-gradient(90deg, rgba(30, 58, 138, 0.44) 0%, rgba(15, 23, 42, 0.88) 100%);
-            border: 1.5px solid rgba(96, 165, 250, 0.65);
-            border-left: 5px solid #3b82f6;
-            border-radius: 8px;
-            padding: 6px 11px;
+        .cover-lead strong { color: #ffffff; font-weight: 700; }
+        .cover-body {
+            flex: 1;
+            min-height: 0;
+            padding: 13px 28px 13px;
+            background: #ffffff;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            justify-content: space-between;
+            gap: 11px;
+        }
+        .cover-research {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #0f2b5b;
+            border-radius: 8px;
+            padding: 9px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
         }
         .cover-research-hd {
             display: flex;
@@ -228,53 +245,53 @@
             flex-wrap: wrap;
         }
         .cover-research-title {
-            font-size: 11.8px;
+            font-size: 12px;
             font-weight: 800;
-            color: #bfdbfe;
+            color: #0f2b5b;
         }
         .cover-research-badge {
             font-size: 9.8px;
             font-weight: 700;
-            color: #dbeafe;
-            background: rgba(37, 99, 235, 0.28);
-            border: 1px solid rgba(147, 197, 253, 0.45);
-            padding: 1px 8px;
+            color: #334155;
+            background: #eef3f9;
+            border: 1px solid #cbd5e1;
+            padding: 2px 8px;
             border-radius: 999px;
             white-space: nowrap;
         }
         .cover-research-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            gap: 10px;
         }
         .cover-research-item {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(147, 197, 253, 0.25);
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: 6px;
-            padding: 5px 10px;
-            font-size: 10.5px;
-            color: #e2e8f0;
-            line-height: 1.4;
+            padding: 7px 11px;
+            font-size: 11.2px;
+            color: #334155;
+            line-height: 1.46;
         }
         .cover-research-item > strong:first-child {
             display: block;
-            font-size: 11px;
-            color: #93c5fd;
-            margin-bottom: 2px;
+            font-size: 11.6px;
+            color: #0f2b5b;
+            margin-bottom: 3px;
         }
         .cover-research-item strong {
-            color: #ffffff;
+            color: #0f172a;
             font-weight: 700;
         }
         .cover-note {
-            background: rgba(15, 23, 42, 0.72);
-            border: 1px solid rgba(251, 191, 36, 0.38);
-            border-left: 4px solid #f59e0b;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #475569;
             border-radius: 8px;
-            padding: 6px 11px;
+            padding: 9px 14px;
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 7px;
         }
         .cover-note-hd {
             display: flex;
@@ -284,39 +301,39 @@
             flex-wrap: wrap;
         }
         .cover-note-title {
-            font-size: 12.2px;
+            font-size: 12.6px;
             font-weight: 800;
-            color: #fde68a;
+            color: #0f172a;
         }
         .cover-note-badge {
             font-size: 10.2px;
             font-weight: 700;
-            color: #fef3c7;
-            background: rgba(245, 158, 11, 0.22);
-            border: 1px solid rgba(251, 191, 36, 0.4);
-            padding: 1px 8px;
+            color: #475569;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 2px 9px;
             border-radius: 999px;
         }
         .cover-note-text {
-            font-size: 11.5px;
-            color: #e2e8f0;
-            line-height: 1.46;
+            font-size: 11.6px;
+            color: #334155;
+            line-height: 1.45;
         }
-        .cover-note-text strong { color: #fde68a; }
+        .cover-note-text strong { color: #0f2b5b; }
         .cover-note-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            margin-top: 1px;
+            gap: 8px;
+            margin-top: 0;
         }
         .cover-note-item {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(110, 231, 183, 0.22);
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: 6px;
-            padding: 6px 8px;
-            font-size: 10.4px;
-            color: #cbd5e1;
-            line-height: 1.38;
+            padding: 7px 9px;
+            font-size: 10.8px;
+            color: #475569;
+            line-height: 1.4;
             display: flex;
             flex-direction: column;
             gap: 2px;
@@ -326,135 +343,58 @@
             align-items: center;
             justify-content: space-between;
             gap: 4px;
-            color: #6ee7b7;
-            font-size: 11.2px;
+            color: #0f2b5b;
+            font-size: 11.4px;
             font-weight: 800;
             padding-bottom: 3px;
             margin-bottom: 1px;
-            border-bottom: 1px solid rgba(110, 231, 183, 0.18);
+            border-bottom: 1px solid #e2e8f0;
             white-space: nowrap;
         }
         .cover-note-dept code {
-            font-size: 9.4px;
+            font-size: 9.5px;
             font-weight: 700;
-            color: #fde68a;
-            background: rgba(251, 191, 36, 0.12);
-            border: 1px solid rgba(251, 191, 36, 0.28);
+            color: #334155;
+            background: #eef3f9;
+            border: 1px solid #cbd5e1;
             padding: 0 5px;
             border-radius: 4px;
         }
         .cover-note-biz {
-            font-size: 10.7px;
+            font-size: 11px;
             font-weight: 700;
-            color: #f8fafc;
+            color: #0f172a;
         }
         .cover-note-highlights {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            gap: 10px;
         }
-        .cover-note-lrs {
-            background: rgba(37, 99, 235, 0.14);
-            border: 1px solid rgba(147, 197, 253, 0.34);
+        .cover-note-lrs, .cover-note-rep {
+            background: #eef3f9;
+            border: 1px solid #cbd5e1;
             border-radius: 6px;
-            padding: 5px 8px;
-            font-size: 10.6px;
-            color: #dbeafe;
-            line-height: 1.42;
+            padding: 7px 10px;
+            font-size: 10.9px;
+            color: #1e293b;
+            line-height: 1.44;
         }
-        .cover-note-lrs strong { color: #93c5fd; font-weight: 700; }
-        .cover-note-rep {
-            background: rgba(16, 185, 129, 0.11);
-            border: 1px solid rgba(110, 231, 183, 0.28);
+        .cover-note-lrs strong, .cover-note-rep strong { color: #0f2b5b; font-weight: 700; }
+        .cover-outline {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
             border-radius: 6px;
-            padding: 5px 8px;
-            font-size: 10.6px;
-            color: #d1fae5;
-            line-height: 1.42;
-        }
-        .cover-note-rep strong { color: #6ee7b7; font-weight: 700; }
-        .cover-why-card {
-            background: linear-gradient(90deg, rgba(120, 53, 15, 0.45) 0%, rgba(15, 23, 42, 0.94) 50%, rgba(6, 78, 59, 0.48) 100%);
-            border: 1.5px solid #fbbf24;
-            border-left: 5px solid #f59e0b;
-            border-radius: 8px;
-            padding: 5px 11px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.15);
-        }
-        .cover-why-hd {
+            padding: 7px 14px;
+            font-size: 11.2px;
+            color: #334155;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-        }
-        .cover-why-title {
-            font-size: 12.6px;
-            font-weight: 800;
-            color: #fef08a;
-            letter-spacing: 0.2px;
-        }
-        .cover-why-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        .cover-why-old {
-            background: rgba(127, 29, 29, 0.34);
-            border: 1px solid rgba(252, 165, 165, 0.48);
-            border-radius: 6px;
-            padding: 5px 9px;
-            font-size: 10.6px;
-            color: #f1f5f9;
-            line-height: 1.4;
-        }
-        .cover-why-old > strong:first-child {
-            display: block;
-            color: #fca5a5;
-            font-size: 11px;
-            margin-bottom: 1px;
-        }
-        .cover-why-new {
-            background: rgba(6, 95, 70, 0.56);
-            border: 1px solid #34d399;
-            border-radius: 6px;
-            padding: 5px 9px;
-            font-size: 10.6px;
-            color: #ffffff;
-            line-height: 1.4;
-        }
-        .cover-why-new > strong:first-child {
-            display: block;
-            color: #6ee7b7;
-            font-size: 11px;
-            margin-bottom: 1px;
-        }
-        .cover-why-new b { color: #a7f3d0; font-weight: 700; }
-        .cover-stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
             gap: 10px;
+            white-space: nowrap;
+            overflow: hidden;
         }
-        .stat-box {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 9px;
-            padding: 5px 10px;
-        }
-        .stat-val {
-            font-size: 15.5px;
-            font-weight: 800;
-            color: #6ee7b7;
-            line-height: 1.2;
-            margin-bottom: 2px;
-        }
-        .stat-lbl {
-            font-size: 11.1px;
-            color: #cbd5e1;
-            line-height: 1.38;
-        }
+        .cover-outline strong { color: #0f2b5b; font-weight: 800; }
 
         /* 通用内页头部与主体 */
         .slide-hd {
@@ -1901,103 +1841,78 @@
 
     <!-- P01 封面与定位 -->
     <section class="slide slide-cover is-current" id="p01">
-        <div class="cover-meta">
-            <div class="cover-kicker">湖北省交通运输厅科技项目课题成果转化（任务书编号：2026-57-3-2）· 依托省公路水路数字化转型工程（约 26 亿元）</div>
-            <div class="cover-num">P01 / 09</div>
-        </div>
-        <div class="cover-hero">
-            <h1>【一机】· 公路养护统计年报智能体一体机</h1>
-            <div class="cover-slogan">省厅课题《面向公路数字化转型的数据分类分级及治理长效机制研究》实体转化成果 · 常态科学养护，汛期前 30 分钟清路</div>
-            <p class="cover-lead">
-                <strong>课题定位与适用单位：</strong>本一体机为省厅科研课题面向工程实践的政府侧数智工具转化成果（在省公路中心真实场景验证）；优先面向<strong>地市级交通局 / 市公路中心</strong>统建共用（嵌入地市数转 200 万分中心 22 万+35 万子项，市建县用），并行经 <strong>L33 旁路</strong>协同<strong>市应急防灾</strong>与<strong>高速路段试点</strong>。
-            </p>
-        </div>
-        <div class="cover-research">
-            <div class="cover-research-hd">
-                <span class="cover-research-title">课题执行期重要任务（2027–2028 年度计划及年度目标）：《面向公路数字化转型的数据分类分级及治理长效机制研究》</span>
-                <span class="cover-research-badge">2026-57-3-2 · 省公路中心主管 · 军民融合研究院 / 华曙数字 / 湖北铁道运输职业学院</span>
+        <div class="cover-hero-band">
+            <div class="cover-meta">
+                <div class="cover-kicker">湖北省交通运输厅科技项目课题成果转化（任务书编号：2026-57-3-2）· 依托省公路水路数字化转型工程（约 26 亿元）</div>
+                <div class="cover-num">P01 / 09</div>
             </div>
-            <div class="cover-research-grid">
-                <div class="cover-research-item">
-                    <strong>2027 年｜年度计划及年度目标（报告初稿 · 需求分析 · 原型验证）</strong>
-                    完成<strong>《面向公路数字化转型的数据分类分级及治理长效机制技术研究报告》（初稿）</strong>、<strong>数据集建设需求分析</strong>、<strong>数智工具原型搭建与小范围验证</strong>（即【一机】原型在省公路中心实测验证）。
-                </div>
-                <div class="cover-research-item">
-                    <strong>2028 年｜年度计划及年度目标（报告终稿 · 分类分级规范定型）</strong>
-                    完成<strong>《面向公路数字化转型的数据分类分级及治理长效机制技术研究报告》（终稿）</strong>以及<strong>《公路数据分类分级规范》（建议稿）</strong>，支撑约 26 亿元省公路水路数字化转型工程推广应用。
-                </div>
+            <div class="cover-hero">
+                <h1>【一机】· 公路养护统计年报智能体一体机</h1>
+                <div class="cover-slogan">省厅课题《面向公路数字化转型的数据分类分级及治理长效机制研究》实体成果 · 常态辅助科学养护，汛期前 30 分钟清路</div>
+                <p class="cover-lead">
+                    <strong>课题定位与适用单位：</strong>本一体机为省厅科研课题面向工程实践的政府侧数智工具转化成果（在省公路中心真实场景验证）；优先面向<strong>地市级交通局 / 市公路中心</strong>统建共用（嵌入地市数转 200 万分中心 22 万+35 万子项，市建县用），并行经 <strong>L33 旁路</strong>协同<strong>市应急防灾</strong>与<strong>高速路段试点</strong>。
+                </p>
             </div>
         </div>
-        <div class="cover-note">
-            <div class="cover-note-hd">
-                <span class="cover-note-title">年报底座释义：为什么以“公路养护统计年报”承载分类分级与治理？（全行业总账 × 全国统一）</span>
-                <span class="cover-note-badge">国统制〔2008〕71号立制 · 2010年全国统型 · 现行国统制〔2025〕25号延至2028年</span>
-            </div>
-            <div class="cover-note-text">
-                依据交通部与国家统计局《公路养护统计调查制度》（2006村道入统、2010“图数一体化”），年报<strong>天然划分全部处室增删改责任</strong>，是全行业总账底座：
-            </div>
-            <div class="cover-note-grid">
-                <div class="cover-note-item">
-                    <div class="cover-note-dept"><span>规划计划 · 农村公路</span><code>L21–23/L31c</code></div>
-                    <div class="cover-note-biz">路线与通达底座</div>
-                    <div>国省道及农路里程、桩号与通达</div>
+        <div class="cover-body">
+            <div class="cover-research">
+                <div class="cover-research-hd">
+                    <span class="cover-research-title">课题重要任务（2027–2028）：《面向公路数字化转型的数据分类分级及治理长效机制研究》</span>
+                    <span class="cover-research-badge">2026-57-3-2 · 军民融合研究院 / 华曙数字 / 湖北铁道运输职业学院</span>
                 </div>
-                <div class="cover-note-item">
-                    <div class="cover-note-dept"><span>工程技术 · 建设管理</span><code>L24–27/L30b</code></div>
-                    <div class="cover-note-biz">桥涵隧、地灾与大中修工程</div>
-                    <div>桥梁、涵洞、隧道、地灾与灾毁</div>
-                </div>
-                <div class="cover-note-item">
-                    <div class="cover-note-dept"><span>费收 · 养护管理</span><code>L26/L28–30a</code></div>
-                    <div class="cover-note-biz">运营设施、交调与路况养护</div>
-                    <div>收费站、服务区、交调及路况评定</div>
-                </div>
-                <div class="cover-note-item">
-                    <div class="cover-note-dept"><span>财务 · 数据统筹 · 运营应急</span><code>L30c–L33</code></div>
-                    <div class="cover-note-biz">资金资产、管养机构与应急</div>
-                    <div>养护资金、机构人员与应急物资</div>
+                <div class="cover-research-grid">
+                    <div class="cover-research-item">
+                        <strong>2027 年｜年度计划及年度目标（报告初稿 · 需求分析 · 原型验证）</strong>
+                        完成<strong>《面向公路数字化转型的数据分类分级及治理长效机制技术研究报告》（初稿）</strong>、<strong>数据集建设需求分析</strong>、<strong>数智工具原型搭建与小范围验证</strong>（即【一机】原型在省公路中心实测验证）。
+                    </div>
+                    <div class="cover-research-item">
+                        <strong>2028 年｜年度计划及年度目标（报告终稿 · 分类分级规范定型）</strong>
+                        完成<strong>《面向公路数字化转型的数据分类分级及治理长效机制技术研究报告》（终稿）</strong>以及<strong>《公路数据分类分级规范》（建议稿）</strong>，支撑约 26 亿元省公路水路数字化转型工程推广应用。
+                    </div>
                 </div>
             </div>
-            <div class="cover-note-highlights">
-                <div class="cover-note-lrs">
-                    <strong>LRS 桩号体系 × 轻量化因果基座：</strong>年报天然采用<strong>LRS（线性参照）与桩号体系</strong>，可与 <strong>GIS（即“一张图”）</strong>精准映射，又无需背负其笨重的空间矢量包袱——是支撑<strong>多源因果分析</strong>的理想数据源，也是整合 <strong>CPMS（路面）、CBMS（桥梁）、交通量</strong>的统一数据与<strong>业务逻辑基座</strong>。
+            <div class="cover-note">
+                <div class="cover-note-hd">
+                    <span class="cover-note-title">年报底座释义：为什么以“公路养护统计年报”承载分类分级与治理？（全行业总账 × 全国统一）</span>
+                    <span class="cover-note-badge">国统制〔2008〕71号立制 · 2010年全国统型 · 现行国统制〔2025〕25号延至2028年</span>
                 </div>
-                <div class="cover-note-rep">
-                    <strong>省市县统一格式 × 全国规范推广：</strong>全国所有<strong>省、市、县三级</strong>均按“县填→市审→省核→部入库”执行同一国家法定主表格式与口径（国省干线+农路）。湖北完成全流程验证的<strong>17套国标本体与42表引擎</strong>具备跨省通用能力，兼容版本列差异与省级扩展即可迅速推广。
+                <div class="cover-note-text">
+                    依据交通部与国家统计局《公路养护统计调查制度》（2006村道入统、2010“图数一体化”），年报<strong>天然划分全部处室增删改责任</strong>，是全行业总账底座：
+                </div>
+                <div class="cover-note-grid">
+                    <div class="cover-note-item">
+                        <div class="cover-note-dept"><span>规划计划 · 农村公路</span><code>L21–23/L31c</code></div>
+                        <div class="cover-note-biz">路线与通达底座</div>
+                        <div>国省道及农路里程、桩号与通达</div>
+                    </div>
+                    <div class="cover-note-item">
+                        <div class="cover-note-dept"><span>工程技术 · 建设管理</span><code>L24–27/L30b</code></div>
+                        <div class="cover-note-biz">桥涵隧、地灾与大中修工程</div>
+                        <div>桥梁、涵洞、隧道、地灾与灾毁</div>
+                    </div>
+                    <div class="cover-note-item">
+                        <div class="cover-note-dept"><span>费收 · 养护管理</span><code>L26/L28–30a</code></div>
+                        <div class="cover-note-biz">运营设施、交调与路况养护</div>
+                        <div>收费站、服务区、交调及路况评定</div>
+                    </div>
+                    <div class="cover-note-item">
+                        <div class="cover-note-dept"><span>财务 · 数据统筹 · 运营应急</span><code>L30c–L33</code></div>
+                        <div class="cover-note-biz">资金资产、管养机构与应急</div>
+                        <div>养护资金、机构人员与应急物资</div>
+                    </div>
+                </div>
+                <div class="cover-note-highlights">
+                    <div class="cover-note-lrs">
+                        <strong>LRS 桩号体系 × 轻量化因果基座：</strong>年报天然采用<strong>LRS（线性参照）与桩号体系</strong>，可与 <strong>GIS（即“一张图”）</strong>精准映射，又无需背负其笨重的空间矢量包袱——是支撑<strong>多源因果分析</strong>的理想数据源，也是整合 <strong>CPMS（路面）、CBMS（桥梁）、交通量</strong>的统一数据与<strong>业务逻辑基座</strong>。
+                    </div>
+                    <div class="cover-note-rep">
+                        <strong>省市县统一格式 × 全国规范推广：</strong>全国所有<strong>省、市、县三级</strong>均按“县填→市审→省核→部入库”执行同一国家法定主表格式与口径（国省干线+农路）。湖北完成全流程验证的<strong>17套国标本体与42表引擎</strong>具备跨省通用能力，兼容版本列差异与省级扩展即可迅速推广。
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="cover-why-card">
-            <div class="cover-why-hd">
-                <span class="cover-why-title">合作分工建议：为什么需引入专业智能体联合承建，而非仅沿用传统年报维护模式？</span>
-            </div>
-            <div class="cover-why-grid">
-                <div class="cover-why-old">
-                    <strong>✕ 传统年报系统运维模式（侧重填报汇总与表内校验）</strong>
-                    主要承担年报表单修订、公式校核与系统日常运维，上报合规后即完成当期任务；一般不承担跨系统 LRS 桩号对齐、深层地灾因果研判及“公路—重卡—导航—微网”跨部门联动研发。
-                </div>
-                <div class="cover-why-new">
-                    <strong>✓ 【一机】联合承建与落地定位（优先支撑地市统建 × 多部门协同）</strong>
-                    不替代既有填报系统，依托专网一体机或政务云镜像重点支撑<b>地市公路中心统建共用</b>（兼顾县区上报核验与应急 L33 旁路联动），助力防灾减灾与汛期提前 30 分钟清路，顺畅衔接既有养护与数转预算。
-                </div>
-            </div>
-        </div>
-        <div class="cover-stats">
-            <div class="stat-box">
-                <div class="stat-val">17 类 42 表</div>
-                <div class="stat-lbl">既有上报年报即插即用<br>17 套国标本体语义对齐</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-val">双态部署</div>
-                <div class="stat-lbl">专网独立免运维一体机<br>或集约调用政务云 DeepSeek</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-val">平战一体</div>
-                <div class="stat-lbl">常态隐患排查与养护辅助<br>汛期提前 ≥30 分钟预警清路</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-val">地市统建</div>
-                <div class="stat-lbl">优先嵌入数转分中心与防灾包<br>市建县用 · 兼顾高速路段试点</div>
+            <div class="cover-outline">
+                <span><strong>汇报脉络：</strong>P02 痛点与定位 · P03 产品双形态与配置 · P04–P05 底座规则与智搜实效 · P06–P07 双态闭环与梅大推演 · P08 经费通道与申请周期 · P09 0–1 试点目标</span>
+                <span style="color:#0f2b5b; font-weight:700;">不替代既有填报系统 · 原始数据不出域</span>
             </div>
         </div>
     </section>
