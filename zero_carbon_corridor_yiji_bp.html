@@ -747,15 +747,67 @@
         }
         body.present-mode .present-footer { display: flex; }
 
-        @media (max-width: 860px) {
+        @media screen and (max-width: 860px) {
             .cover-stats, .grid-2, .grid-3, .grid-4, .flow-row { grid-template-columns: 1fr; }
             .topbar-nav { display: none; }
         }
+        @page {
+            size: 350mm 188mm;
+            margin: 6mm;
+        }
         @media print {
-            body { padding: 0; background: #fff; }
-            .topbar, .present-footer { display: none !important; }
-            .slide { display: flex !important; height: auto !important; box-shadow: none; break-inside: avoid; margin-bottom: 14px; overflow: visible; }
-            .slide-bd { overflow: visible; }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                width: 100% !important;
+            }
+            .topbar, .present-footer, #p04TableCtrls, .sim-play-btn { display: none !important; }
+            .deck {
+                display: block !important;
+                width: 100% !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                gap: 0 !important;
+            }
+            .slide,
+            body.present-mode .slide {
+                display: flex !important;
+                width: 100% !important;
+                height: 174mm !important;
+                max-height: 174mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 8px !important;
+                overflow: hidden !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+            .slide:last-child,
+            body.present-mode .slide:last-child {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            .slide-bd, .cover-body, .dept-scroll-wrap, .hq-scroll {
+                overflow: hidden !important;
+                scrollbar-width: none !important;
+            }
+            .dept-scroll-wrap::-webkit-scrollbar,
+            .hq-scroll::-webkit-scrollbar,
+            .slide-bd::-webkit-scrollbar,
+            ::-webkit-scrollbar {
+                display: none !important;
+                width: 0 !important;
+                height: 0 !important;
+            }
         }
 
         /* 梅大案例紧凑动态演练模块 */
@@ -854,7 +906,7 @@
             padding: 2.5px 9px; font-size: 10.2px; line-height: 1.3; color: var(--text-main);
             border-top: 1px solid #f1f5f9; background: rgba(255,255,255,0.7); flex-shrink: 0;
         }
-        @media (max-width: 860px) {
+        @media screen and (max-width: 860px) {
             .sim-rail, .sim-grid, .sim-bp, .e2e-row { grid-template-columns: 1fr; height: auto; }
             .e2e-arr { display: none; }
             .onto-3col { grid-template-columns: 1fr !important; }
@@ -1212,7 +1264,7 @@
             padding: 3.5px 10px;
             border-radius: 4px;
         }
-        @media (max-width: 920px) {
+        @media screen and (max-width: 920px) {
             .p06-band { grid-template-columns: 1fr; gap: 6px; }
         }
         /* 部门分组可滑动手风琴容器 */
@@ -1834,7 +1886,7 @@
             transition: all 0.14s ease;
         }
         .hq-qa-hotchip:hover, .hq-qa-hotchip.active { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; font-weight: 700; }
-        @media (max-width: 920px) {
+        @media screen and (max-width: 920px) {
             .slide { height: auto !important; }
             .slide-bd { overflow-y: visible; }
             .hq-wb-09 { grid-template-columns: 1fr; height: auto; }
