@@ -662,10 +662,41 @@
             .ck-badge { font-size: 9.5px; padding: 1px 5px; }
             .ck-num { font-size: 17px; }
         }
+        .pitch-modal {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px);
+            z-index: 90; display: none; padding: 30px 18px; overflow-y: auto;
+        }
+        .pitch-modal.open { display: flex; align-items: flex-start; justify-content: center; }
+        .pitch-box {
+            width: 100%; max-width: 780px; margin: auto; background: #ffffff; border-radius: 10px;
+            padding: 20px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.28); border-top: 4px solid #f59e0b;
+        }
+        .pitch-tabs {
+            display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 12px;
+            border-bottom: 1px solid var(--border); padding-bottom: 10px;
+        }
+        .pitch-tab {
+            border: 1px solid #cbd5e1; background: #f8fafc; color: var(--text-main);
+            font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 6px; cursor: pointer;
+        }
+        .pitch-tab.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+        .pitch-pane { display: none; }
+        .pitch-pane.active { display: block; }
+        .pitch-box p { font-size: 14px; line-height: 1.72; color: var(--text-main); margin-bottom: 10px; }
+        .pitch-sec {
+            background: #f8fafc; border: 1px solid var(--border); border-left: 3.5px solid var(--primary);
+            border-radius: 6px; padding: 10px 14px; margin-bottom: 10px;
+        }
+        .pitch-sec strong.ptitle { display: block; font-size: 13.5px; color: var(--primary-dark); margin-bottom: 4px; }
+        .pitch-btn-mini {
+            border: 1px solid #cbd5e1; background: #ffffff; color: var(--text-dark);
+            font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 5px; cursor: pointer;
+        }
+        .pitch-btn-mini.pri { background: var(--primary); color: #ffffff; border-color: var(--primary); }
         @media print {
             body { background: #fff; padding: 0; }
             .page { box-shadow: none; border-radius: 0; }
-            .sim-play-btn, .no-print { display: none !important; }
+            .sim-play-btn, .pitch-modal, .no-print { display: none !important; }
             .hero, .hero-hook, .hero-visual-box, .cover-kpi-card, .ck-badge, .sec-num, .status, .tag, .risk-badge, .col-old, .col-new {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
@@ -680,8 +711,9 @@
     <div class="hero">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <div class="hero-badge" style="margin-bottom: 0;">广东省交通集团 · 路网防灾与大槐零碳微网协同示范方案</div>
-            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
                 <span style="font-size: 12px; color: #bae6fd; font-weight: 600;">G15 沈海高速 · 开阳重载段 × 大槐服务区实体示范</span>
+                <button type="button" id="webPitchBtn" class="no-print" style="display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.55); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; cursor: pointer;">🎙 1句话 / 30秒 / 3分钟导读</button>
                 <a href="./zero_carbon_corridor_ppt.html" class="no-print" style="display: inline-flex; align-items: center; gap: 5px; background: #ffffff; color: #0a355c; font-size: 12px; font-weight: 700; padding: 4px 13px; border-radius: 20px; text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); transition: transform 0.15s ease;">⇄ 切换至 11 页汇报 PPT 演示 ↗</a>
             </div>
         </div>
@@ -689,7 +721,8 @@
             <div>
                 <h1>重卡零碳走廊深层灾变感知与<br>交能微网协同防灾运营示范</h1>
                 <div class="hero-subline">
-                    先上<strong>【一机】</strong>筛高危、护微网（免装筋起步） · 极危点大中修补<strong>【一筋】</strong> · 塌前<strong>≤10 秒</strong>推保险与物流车端分流进大槐不断电
+                    <strong>一句话看懂：</strong>面向重卡零碳走廊，为<strong>高速路段机房</strong>配备地下隐患排查 AI 硬件，并向重货保险平台与重载物流企业提供塌前避险与进站不断电安全服务。<br>
+                    <span style="display:inline-block; margin-top:4px; font-size:12.5px; color:#bae6fd;">先上<strong>【一机】</strong>筛高危、护微网（免装筋起步） · 极危点大中修补<strong>【一筋】</strong> · 塌前<strong>≤10 秒</strong>推保险与物流车端分流进大槐不断电</span>
                 </div>
             </div>
             <div class="hero-visual-box">
@@ -1508,6 +1541,102 @@
     }
     window.addEventListener('beforeprint', () => { stopSim(); renderSim(4); });
     renderSim(4);
+})();
+</script>
+<div class="pitch-modal" id="webPitchModal">
+    <div class="pitch-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div>
+                <h3 style="font-size: 17px; color: var(--primary-dark);">🎙 客户方案速读与汇报提词（1句话 · 30秒 · 3分钟）</h3>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">统一口径：高速路段机房 · 纯安全防灾账 · 覆盖重货保险平台与重载物流企业</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button class="pitch-btn-mini pri" id="webPitchCopy" type="button">📋 复制当前讲稿</button>
+                <button class="pitch-btn-mini" id="webPitchClose" type="button">✕ 关闭</button>
+            </div>
+        </div>
+        <div class="pitch-tabs" id="webPitchTabs">
+            <button type="button" class="pitch-tab active" data-ptab="0">1 句话定位（约30字）</button>
+            <button type="button" class="pitch-tab" data-ptab="1">30 秒解释版（约150字）</button>
+            <button type="button" class="pitch-tab" data-ptab="2">3 分钟详细版（约760字）</button>
+        </div>
+        <div class="pitch-pane active" data-ppane="0">
+            <div style="background: #f8fbff; border: 1px solid #bfdbfe; border-left: 4px solid #f59e0b; border-radius: 6px; padding: 14px 16px; margin-bottom: 10px;">
+                <div style="font-size: 12px; font-weight: 800; color: #b45309; margin-bottom: 6px;">口语破冰版（适合微信消息 / 见面开口）</div>
+                <p style="font-size: 16px; font-weight: 700; color: var(--primary-dark); margin: 0;">面向重卡零碳走廊，为高速路段机房配备地下隐患排查 AI 硬件，并向重货保险平台与重载物流企业提供塌前避险与进站不断电安全服务。</p>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 6px; padding: 14px 16px;">
+                <div style="font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 6px;">汇报标准版（适合书面摘要）</div>
+                <p style="font-size: 15px; font-weight: 700; color: var(--text-main); margin: 0;">面向重卡零碳走廊，提供“高速路段机房 AI 地下隐患排查 + 塌前车端避险与微网保供”全链安全防灾方案。</p>
+            </div>
+        </div>
+        <div class="pitch-pane" data-ppane="1">
+            <div class="pitch-sec" style="border-left-color: #b91c1c; background: #fef2f2;">
+                <strong class="ptitle" style="color: #b91c1c;">为什么做（痛点）</strong>
+                <p style="margin:0;">梅大高速塌方暴露出两个痛点：<b>高速路段机房</b>存着 15 年以上养护档案却偏“事后上报”；<b>重货保险平台与重载物流企业</b>在“司机—车—路”三要素中只有车内视频，缺路侧和地下隐患权限。</p>
+            </div>
+            <div class="pitch-sec" style="border-left-color: #0f766e; background: #f0fdfa;">
+                <strong class="ptitle" style="color: #0f766e;">做什么与安全实效</strong>
+                <p style="margin:0;">我们做的是<b>全链安全防灾示范</b>：在<b>高速路段机房</b>部署一台 <b>【一机】AI 硬件</b>（<b>原始数据不出高速路段机房</b>），先筛出 1%～3% 极危路段并借大中修免封道补上 <b>【一筋】</b>；塌前 <b>≥30 分钟</b>定性后，<b>≤10 秒</b>把脱敏围栏推给保险平台与重载物流车队语音叫停在途重卡，同时提前 <b>20 分钟</b>触发大槐服务区微网应急保供池——实现<b>施工 0% 封道、塌前清路面、重卡进站不断电</b>。</p>
+            </div>
+        </div>
+        <div class="pitch-pane" data-ppane="2">
+            <div class="pitch-sec" style="border-left-color: #b91c1c;">
+                <strong class="ptitle">1. 为什么做：梅大 5·1 复盘暴露的四重断点（约 45 秒）</strong>
+                <p style="margin:0;">去年 5·1 梅大高速高填方路堤垮塌、23 车坠落，复盘下来不是完全没数据，而是四件事没打通：第一，4 月 30 日日常养护只看地表，没把连续 14 天强降水（628.2mm）与历史高填方、1～3 年定检档案挂钩；第二，单点阈值推不出“渗流→水压力积聚→基底软化叠加重车动载→护脚墙失稳”因果链；第三，年报锁在<b>高速路段机房</b>且既有阻断偏事后抢通，凌晨路侧与外端无事前警示；第四，<b>重货保险第三方主动安全平台及重载物流企业</b>虽盯防“司机—车—路”，实际仅有司机与车视频，缺路侧与交通部门地下隐患权限，临塌前彻底盲驾。</p>
+            </div>
+            <div class="pitch-sec">
+                <strong class="ptitle">2. 用什么解决：【一机】先体检，高危才靶向补【一筋】（约 50 秒）</strong>
+                <p style="margin:0;"><b>先上【一机】</b>：一台 5～10 万元级单机 AI 硬件放进<b>高速路段机房</b>、免专人运维，固化 17 套交通国标本体、15+ 年养护年报、1,500 份因果图谱和本地 14B 推理大模型，1～2 秒出结论，原始图纸、年报与流水不出域。<b>靶向补【一筋】</b>（寿命 ≥30 年、≤1 με、地下无源）：只对筛出的 1%～3% 极危断面（100～300m）借大中修实现 <b>0% 施工封道</b>植入，并在大槐超充场坪与电缆沟敷设 100～200m 双参量筋防沉降与过温停运。</p>
+            </div>
+            <div class="pitch-sec" style="border-left-color: #2563eb;">
+                <strong class="ptitle">3. 怎么救命与保供：四大联动闭环（约 50 秒）</strong>
+                <p style="margin:0;">一旦【一机】耦合【一筋】微应变触发定性，可在<b>坍塌前 ≥30 分钟</b>锁存物证，经机房网闸白名单在 <b>≤10 秒</b>内仅对外发两句脱敏指令：一句推给<b>重货保险平台与重载货运物流企业</b>（同步联动情报板/导航），语音直达在途重卡驾驶舱与物流车队安全员提示绕行；另一句在<b>灾前 20 分钟</b>直连大槐服务区 3.7MW+3MWh 微网做过温毫秒级联锁并预留应急池，微网停运降 ≥90%，保障避险重卡不断电停靠。</p>
+            </div>
+            <div class="pitch-sec" style="border-left-color: #0f766e;">
+                <strong class="ptitle">4. 示范怎么落地：只算安全防灾账（约 35 秒）</strong>
+                <p style="margin:0;">由<b>广东省交通集团</b>牵头落地 G15 沈海高速开阳重载段与大槐服务区，协同<b>武汉理工光科、土木交通重点实验室、奇瑞绿能</b>以及<b>重货保险平台与重载物流企业</b>推进，统筹 <b>100 万元</b>集团科研/大中修/零碳协同预算（2027—2028 年 24 个月）。验收不设商业指标，只认三条安全账：封道 0%、塌前 ≥30 分钟清路（0 坠落 0 伤亡）、重卡进站不断电，并沉淀 1 套省级规范。</p>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    const m = document.getElementById('webPitchModal');
+    document.getElementById('webPitchBtn')?.addEventListener('click', () => m.classList.add('open'));
+    document.getElementById('webPitchClose')?.addEventListener('click', () => m.classList.remove('open'));
+    m?.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') m?.classList.remove('open'); });
+    document.querySelectorAll('#webPitchTabs .pitch-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const t = btn.getAttribute('data-ptab');
+            document.querySelectorAll('#webPitchTabs .pitch-tab').forEach(b => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('#webPitchModal .pitch-pane').forEach(p => p.classList.toggle('active', p.getAttribute('data-ppane') === t));
+        });
+    });
+    document.getElementById('webPitchCopy')?.addEventListener('click', () => {
+        const pane = document.querySelector('#webPitchModal .pitch-pane.active');
+        if (!pane) return;
+        const txt = pane.innerText.replace(/\n{3,}/g, '\n\n').trim();
+        const done = () => {
+            const b = document.getElementById('webPitchCopy');
+            const orig = b.textContent; b.textContent = '✓ 已复制讲稿';
+            setTimeout(() => { b.textContent = orig; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = txt; document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch (_) {}
+                document.body.removeChild(ta); done();
+            });
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = txt; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta); done();
+        }
+    });
 })();
 </script>
 </body>

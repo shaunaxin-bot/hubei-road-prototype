@@ -632,6 +632,36 @@
             z-index: 50; display: none; padding: 36px 48px; overflow-y: auto;
         }
         .grid-modal.open { display: block; }
+        .pitch-modal {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px);
+            z-index: 65; display: none; padding: 30px 18px; overflow-y: auto;
+        }
+        .pitch-modal.open { display: flex; align-items: flex-start; justify-content: center; }
+        .pitch-box {
+            width: 100%; max-width: 780px; margin: auto; background: #ffffff; border-radius: 10px;
+            padding: 20px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.28); border-top: 4px solid #f59e0b;
+        }
+        .pitch-tabs {
+            display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 12px;
+            border-bottom: 1px solid var(--border); padding-bottom: 10px;
+        }
+        .pitch-tab {
+            border: 1px solid #cbd5e1; background: #f8fafc; color: var(--text-main);
+            font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 6px; cursor: pointer;
+            transition: all 0.15s;
+        }
+        .pitch-tab.active {
+            background: var(--primary); color: #ffffff; border-color: var(--primary);
+            box-shadow: 0 2px 6px rgba(15, 76, 129, 0.2);
+        }
+        .pitch-pane { display: none; }
+        .pitch-pane.active { display: block; }
+        .pitch-box p { font-size: 14px; line-height: 1.72; color: var(--text-main); margin-bottom: 10px; }
+        .pitch-sec {
+            background: #f8fafc; border: 1px solid var(--border); border-left: 3.5px solid var(--primary);
+            border-radius: 6px; padding: 10px 14px; margin-bottom: 10px;
+        }
+        .pitch-sec strong.ptitle { display: block; font-size: 13.5px; color: var(--navy); margin-bottom: 4px; }
         .grid-box {
             max-width: 1180px; margin: 0 auto; background: #ffffff; border-radius: 10px;
             padding: 24px 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
@@ -760,11 +790,11 @@
             .ctrl-bar > .ctrl-group:first-child {
                 width: 100%;
                 justify-content: space-between;
-                gap: 6px;
+                gap: 4px;
             }
             .ctrl-bar > .ctrl-group:last-child { display: none; }
-            .cbtn { padding: 6px 10px; font-size: 12.5px; white-space: nowrap; }
-            .page-ind { min-width: 48px; font-size: 13px; }
+            .cbtn { padding: 5px 7px; font-size: 11.5px; white-space: nowrap; }
+            .page-ind { min-width: 44px; font-size: 12px; }
             .grid-modal { padding: 14px 10px; }
             .grid-box { width: 100%; max-width: 100%; padding: 14px; }
             .grid-box > div:first-child { flex-wrap: wrap; gap: 8px; }
@@ -849,7 +879,7 @@
         @media print {
             @page { size: 1280px 720px; margin: 0; }
             html, body { width: 1280px; height: auto; overflow: visible; background: #ffffff; }
-            .ctrl-bar, .grid-modal, .progress-track, .no-print { display: none !important; }
+            .ctrl-bar, .grid-modal, .pitch-modal, .progress-track, .no-print { display: none !important; }
             .stage-wrap { display: block; width: 1280px; height: auto; padding: 0; }
             .deck { width: 1280px; height: auto; transform: none !important; box-shadow: none; border: none; border-radius: 0; }
             .slide {
@@ -874,9 +904,10 @@
             <div class="cover-hero">
                 <div class="cover-top-row anim d1">
                     <span class="cover-badge">广东省交通集团 · 路网防灾与大槐零碳微网协同示范</span>
-                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                         <span class="cover-corridor-tag">G15 沈海高速 · 开阳重载段 × 大槐服务区实体示范</span>
-                        <button type="button" id="covGuideBtn" class="no-print" style="background:rgba(255,255,255,0.14); color:#fde68a; border:1px solid rgba(251,191,36,0.55); border-radius:20px; padding:3px 12px; font-size:12px; font-weight:700; cursor:pointer;">📖 下一页：30秒 / 3分钟客户导读 →</button>
+                        <button type="button" id="covPitchBtn" class="no-print" style="background:#ffffff; color:#0a355c; border:none; border-radius:20px; padding:3px 11px; font-size:11.5px; font-weight:700; cursor:pointer;">🎙 速读/提词弹窗</button>
+                        <button type="button" id="covGuideBtn" class="no-print" style="background:rgba(255,255,255,0.14); color:#fde68a; border:1px solid rgba(251,191,36,0.55); border-radius:20px; padding:3px 11px; font-size:11.5px; font-weight:700; cursor:pointer;">📖 P02 导读页 →</button>
                     </div>
                 </div>
                 <div class="cover-hero-grid">
@@ -1811,17 +1842,77 @@
     </div>
 </div>
 
+<!-- 方案速读与口播提词弹窗（1句话 / 30秒 / 3分钟） -->
+<div class="pitch-modal" id="pitchModal">
+    <div class="pitch-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div>
+                <h3 style="font-size: 17px; color: var(--navy);">🎙 客户方案速读与汇报提词（1句话 · 30秒 · 3分钟）</h3>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">统一口径：高速路段机房 · 纯安全防灾账 · 覆盖重货保险平台与重载物流企业</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button class="cbtn pri" id="pitchCopyBtn" type="button">📋 复制当前讲稿</button>
+                <button class="cbtn" id="closePitchBtn" type="button">✕ 关闭<span class="mob-hide"> (ESC)</span></button>
+            </div>
+        </div>
+        <div class="pitch-tabs" id="pitchTabs">
+            <button type="button" class="pitch-tab active" data-ptab="0">1 句话定位（约30字）</button>
+            <button type="button" class="pitch-tab" data-ptab="1">30 秒解释版（约150字）</button>
+            <button type="button" class="pitch-tab" data-ptab="2">3 分钟详细版（约760字）</button>
+        </div>
+        <div class="pitch-pane active" data-ppane="0">
+            <div style="background: #f8fbff; border: 1px solid #bfdbfe; border-left: 4px solid #f59e0b; border-radius: 6px; padding: 14px 16px; margin-bottom: 10px;">
+                <div style="font-size: 12px; font-weight: 800; color: #b45309; margin-bottom: 6px;">口语破冰版（适合微信消息 / 见面开口）</div>
+                <p style="font-size: 16px; font-weight: 700; color: var(--navy); margin: 0;">面向重卡零碳走廊，为高速路段机房配备地下隐患排查 AI 硬件，并向重货保险平台与重载物流企业提供塌前避险与进站不断电安全服务。</p>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 6px; padding: 14px 16px;">
+                <div style="font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 6px;">汇报标准版（适合书面摘要）</div>
+                <p style="font-size: 15px; font-weight: 700; color: var(--text-dark); margin: 0;">面向重卡零碳走廊，提供“高速路段机房 AI 地下隐患排查 + 塌前车端避险与微网保供”全链安全防灾方案。</p>
+            </div>
+        </div>
+        <div class="pitch-pane" data-ppane="1">
+            <div class="pitch-sec" style="border-left-color: var(--red); background: #fef2f2;">
+                <strong class="ptitle" style="color: var(--red);">为什么做（痛点）</strong>
+                <p style="margin:0;">梅大高速塌方暴露出两个痛点：<b>高速路段机房</b>存着 15 年以上养护档案却偏“事后上报”；<b>重货保险平台与重载物流企业</b>在“司机—车—路”三要素中只有车内视频，缺路侧和地下隐患权限。</p>
+            </div>
+            <div class="pitch-sec" style="border-left-color: var(--teal); background: var(--teal-soft);">
+                <strong class="ptitle" style="color: var(--teal);">做什么与安全实效</strong>
+                <p style="margin:0;">我们做的是<b>全链安全防灾示范</b>：在<b>高速路段机房</b>部署一台 <b>【一机】AI 硬件</b>（<b>原始数据不出高速路段机房</b>），先筛出 1%～3% 极危路段并借大中修免封道补上 <b>【一筋】</b>；塌前 <b>≥30 分钟</b>定性后，<b>≤10 秒</b>把脱敏围栏推给保险平台与重载物流车队语音叫停在途重卡，同时提前 <b>20 分钟</b>触发大槐服务区微网应急保供池——实现<b>施工 0% 封道、塌前清路面、重卡进站不断电</b>。</p>
+            </div>
+        </div>
+        <div class="pitch-pane" data-ppane="2">
+            <div class="pitch-sec" style="border-left-color: var(--red);">
+                <strong class="ptitle">1. 为什么做：梅大 5·1 复盘暴露的四重断点（约 45 秒）</strong>
+                <p style="margin:0;">去年 5·1 梅大高速高填方路堤垮塌、23 车坠落，复盘下来不是完全没数据，而是四件事没打通：第一，4 月 30 日日常养护只看地表，没把连续 14 天强降水（628.2mm）与历史高填方、1～3 年定检档案挂钩；第二，单点阈值推不出“渗流→水压力积聚→基底软化叠加重车动载→护脚墙失稳”因果链；第三，年报锁在<b>高速路段机房</b>且既有阻断偏事后抢通，凌晨路侧与外端无事前警示；第四，<b>重货保险第三方主动安全平台及重载物流企业</b>虽盯防“司机—车—路”，实际仅有司机与车视频，缺路侧与交通部门地下隐患权限，临塌前彻底盲驾。</p>
+            </div>
+            <div class="pitch-sec">
+                <strong class="ptitle">2. 用什么解决：【一机】先体检，高危才靶向补【一筋】（约 50 秒）</strong>
+                <p style="margin:0;"><b>先上【一机】</b>：一台 5～10 万元级单机 AI 硬件放进<b>高速路段机房</b>、免专人运维，固化 17 套交通国标本体、15+ 年养护年报、1,500 份因果图谱和本地 14B 推理大模型，1～2 秒出结论，原始图纸、年报与流水不出域。<b>靶向补【一筋】</b>（寿命 ≥30 年、≤1 με、地下无源）：只对筛出的 1%～3% 极危断面（100～300m）借大中修实现 <b>0% 施工封道</b>植入，并在大槐超充场坪与电缆沟敷设 100～200m 双参量筋防沉降与过温停运。</p>
+            </div>
+            <div class="pitch-sec" style="border-left-color: #2563eb;">
+                <strong class="ptitle">3. 怎么救命与保供：四大联动闭环（约 50 秒）</strong>
+                <p style="margin:0;">一旦【一机】耦合【一筋】微应变触发定性，可在<b>坍塌前 ≥30 分钟</b>锁存物证，经机房网闸白名单在 <b>≤10 秒</b>内仅对外发两句脱敏指令：一句推给<b>重货保险平台与重载货运物流企业</b>（同步联动情报板/导航），语音直达在途重卡驾驶舱与物流车队安全员提示绕行；另一句在<b>灾前 20 分钟</b>直连大槐服务区 3.7MW+3MWh 微网做过温毫秒级联锁并预留应急池，微网停运降 ≥90%，保障避险重卡不断电停靠。</p>
+            </div>
+            <div class="pitch-sec" style="border-left-color: var(--teal);">
+                <strong class="ptitle">4. 示范怎么落地：只算安全防灾账（约 35 秒）</strong>
+                <p style="margin:0;">由<b>广东省交通集团</b>牵头落地 G15 沈海高速开阳重载段与大槐服务区，协同<b>武汉理工光科、土木交通重点实验室、奇瑞绿能</b>以及<b>重货保险平台与重载物流企业</b>推进，统筹 <b>100 万元</b>集团科研/大中修/零碳协同预算（2027—2028 年 24 个月）。验收不设商业指标，只认三条安全账：封道 0%、塌前 ≥30 分钟清路（0 坠落 0 伤亡）、重卡进站不断电，并沉淀 1 套省级规范。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- 底部控制栏 -->
 <div class="ctrl-bar">
     <div class="ctrl-group">
         <a class="cbtn" href="./zero_carbon_corridor.html" style="text-decoration: none; color: var(--primary); border-color: var(--primary-line); background: var(--primary-soft);">⇄ <span class="desk-only">完整方案文档</span><span class="mob-only">方案</span></a>
         <button class="cbtn" id="gridBtn">⊞ 总览<span class="mob-hide"> (G)</span></button>
+        <button class="cbtn" id="pitchBtn" style="border-color: #fde68a; background: #fffbeb; color: #b45309;">🎙 <span class="desk-only">导读讲稿 (S)</span><span class="mob-only">讲稿</span></button>
         <button class="cbtn" id="prevBtn">←<span class="mob-hide"> 上一页</span></button>
         <span class="page-ind" id="pageInd">01 / 11</span>
         <button class="cbtn" id="nextBtn"><span class="mob-hide">下一页 </span>→</button>
     </div>
     <div class="ctrl-group">
-        <span class="desk-hint" style="color: var(--text-muted); font-size: 12px;">快捷键：← / → / 空格翻页 · G 总览 · F 全屏</span>
+        <span class="desk-hint" style="color: var(--text-muted); font-size: 12px;">快捷键：← / → / 空格翻页 · S 导读提词 · G 总览 · F 全屏</span>
         <button class="cbtn" id="fsBtn">⛶ 全屏</button>
         <button class="cbtn pri" id="printBtn">⎙ 导出 PDF</button>
     </div>
@@ -1834,6 +1925,7 @@
     const pageInd = document.getElementById('pageInd');
     const progFill = document.getElementById('progFill');
     const gridModal = document.getElementById('gridModal');
+    const pitchModal = document.getElementById('pitchModal');
     const thumbGrid = document.getElementById('thumbGrid');
     let idx = 0;
 
@@ -2052,6 +2144,41 @@
     });
 
     document.getElementById('covGuideBtn')?.addEventListener('click', () => go(1));
+    document.getElementById('covPitchBtn')?.addEventListener('click', () => { gridModal.classList.remove('open'); pitchModal.classList.add('open'); });
+    document.getElementById('pitchBtn')?.addEventListener('click', () => { gridModal.classList.remove('open'); pitchModal.classList.toggle('open'); });
+    document.getElementById('closePitchBtn')?.addEventListener('click', () => pitchModal.classList.remove('open'));
+    pitchModal?.addEventListener('click', (e) => { if (e.target === pitchModal) pitchModal.classList.remove('open'); });
+    document.querySelectorAll('#pitchTabs .pitch-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const t = btn.getAttribute('data-ptab');
+            document.querySelectorAll('#pitchTabs .pitch-tab').forEach(b => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('#pitchModal .pitch-pane').forEach(p => p.classList.toggle('active', p.getAttribute('data-ppane') === t));
+        });
+    });
+    document.getElementById('pitchCopyBtn')?.addEventListener('click', () => {
+        const activePane = document.querySelector('#pitchModal .pitch-pane.active');
+        if (!activePane) return;
+        const text = activePane.innerText.replace(/\n{3,}/g, '\n\n').trim();
+        const done = () => {
+            const b = document.getElementById('pitchCopyBtn');
+            const orig = b.textContent;
+            b.textContent = '✓ 已复制讲稿';
+            setTimeout(() => { b.textContent = orig; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = text; document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch (_) {}
+                document.body.removeChild(ta); done();
+            });
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta); done();
+        }
+    });
     document.getElementById('prevBtn').addEventListener('click', () => go(idx - 1));
     document.getElementById('nextBtn').addEventListener('click', () => go(idx + 1));
     document.getElementById('gridBtn').addEventListener('click', () => gridModal.classList.toggle('open'));
@@ -2079,7 +2206,7 @@
         return false;
     }
     deck.addEventListener('touchstart', (e) => {
-        if (!isMobileViewport() || gridModal.classList.contains('open') || e.touches.length !== 1) {
+        if (!isMobileViewport() || gridModal.classList.contains('open') || pitchModal.classList.contains('open') || e.touches.length !== 1) {
             touchActive = false;
             return;
         }
@@ -2103,8 +2230,9 @@
     }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { gridModal.classList.remove('open'); return; }
-        if (e.key.toLowerCase() === 'g') { gridModal.classList.toggle('open'); return; }
+        if (e.key === 'Escape') { gridModal.classList.remove('open'); pitchModal.classList.remove('open'); return; }
+        if (e.key.toLowerCase() === 's') { gridModal.classList.remove('open'); pitchModal.classList.toggle('open'); return; }
+        if (e.key.toLowerCase() === 'g') { pitchModal.classList.remove('open'); gridModal.classList.toggle('open'); return; }
         if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); go(idx + 1); }
         else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(idx - 1); }
         else if (e.key === 'Home') { e.preventDefault(); go(0); }
