@@ -1078,79 +1078,97 @@
         #p08 .card-title { font-size: 13px; margin-bottom: 4px; }
         #p08 ul.clean { gap: 4px; margin-top: 2px; }
         #p08 ul.clean li { font-size: 11px; line-height: 1.38; }
-        #p04 .slide-bd { gap: 8px; padding: 9px 24px 9px; justify-content: space-between; }
-        .p04-coop-box {
+        #p04 .slide-bd { gap: 7px; padding: 8px 24px 8px; justify-content: space-between; }
+        .p04-arch-wrap {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
-            border-radius: 9px;
-            padding: 8px 12px 7px;
+            border-radius: 8px;
+            padding: 7px 11px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
         }
-        .p04-coop-hd {
+        .p04-arch-hd {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 12px;
+            font-size: 11.8px;
             font-weight: 800;
             color: #0f2b5b;
         }
-        .p04-coop-steps {
+        .p04-cores-row {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            position: relative;
+            grid-template-columns: 1fr 164px 1fr;
+            gap: 8px;
+            align-items: stretch;
         }
-        .p04-step {
+        .p04-core-box {
             background: #ffffff;
             border: 1px solid #cbd5e1;
-            border-top: 3px solid #0f2b5b;
+            border-left: 4px solid #0f2b5b;
             border-radius: 7px;
-            padding: 7px 9px;
-            position: relative;
+            padding: 6px 10px;
             display: flex;
             flex-direction: column;
             gap: 3px;
         }
-        .p04-step.is-fiber { border-top-color: #1d4ed8; }
-        .p04-step:not(:last-child)::after {
-            content: "➜";
-            position: absolute;
-            right: -11px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 11px;
-            font-weight: 900;
-            color: #1d4ed8;
-            background: #f8fafc;
-            line-height: 1;
-            z-index: 2;
+        .p04-core-box.is-fiber { border-left-color: #1d4ed8; }
+        .p04-core-t {
+            font-size: 11.4px;
+            font-weight: 800;
+            color: #0f2b5b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .p04-step-tag {
+        .p04-core-t span {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #1d4ed8;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 0 5px;
+            border-radius: 4px;
+        }
+        .p04-core-li {
+            font-size: 10.2px;
+            color: #334155;
+            line-height: 1.35;
+        }
+        .p04-core-li strong { color: #0f172a; }
+        .p04-bridge {
+            background: #eef3f9;
+            border: 1px solid #bfdbfe;
+            border-radius: 7px;
+            padding: 5px 7px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            text-align: center;
+        }
+        .p04-bridge-tag {
             font-size: 9.8px;
             font-weight: 800;
-            color: #1d4ed8;
-            letter-spacing: 0.2px;
+            color: #0f2b5b;
+            background: #ffffff;
+            border: 1px solid #93c5fd;
+            border-radius: 999px;
+            padding: 1px 7px;
         }
-        .p04-step-title {
-            font-size: 11.8px;
-            font-weight: 800;
-            color: #0f172a;
+        .p04-bridge-arr {
+            font-size: 9.6px;
+            font-weight: 700;
+            color: #1e293b;
             line-height: 1.25;
         }
-        .p04-step-desc {
-            font-size: 10.3px;
-            color: #334155;
-            line-height: 1.38;
-        }
-        .p04-step-desc strong { color: #0f2b5b; }
-        .p04-coop-axis {
+        .p04-arch-foot {
             background: #eef3f9;
             border: 1px solid #bfdbfe;
             border-radius: 5px;
-            padding: 4px 10px;
+            padding: 3.5px 10px;
             font-size: 10.2px;
             font-weight: 700;
             color: #0f2b5b;
@@ -1158,72 +1176,126 @@
             justify-content: space-between;
             align-items: center;
         }
-        #p04 .grid-2 { flex: 1; min-height: 0; align-items: stretch; gap: 12px; }
+        #p04 .grid-2 { flex: 1; min-height: 0; align-items: stretch; gap: 11px; }
         #p04 .grid-2 > div {
             min-height: 0;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 6px;
-            padding: 9px 12px;
+            padding: 8px 11px;
             background: #ffffff;
             border: 1px solid #cbd5e1;
             border-left: 4px solid #0f2b5b;
             border-radius: 8px;
         }
-        #p04 .card-title { font-size: 12.6px; margin-bottom: 0; }
-        .p04-yiji-box {
+        #p04 .card-title { font-size: 12.2px; margin-bottom: 0; flex-shrink: 0; }
+        .p04-yiji-wrap {
+            flex: 1;
+            min-height: 0;
             background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 4px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 6px 8px;
             display: flex;
-            align-items: center;
+            align-items: stretch;
             justify-content: center;
-            flex-shrink: 0;
         }
-        .p04-proj-grid {
+        .p04-yiji-wrap svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .p04-test-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            gap: 6px;
             flex-shrink: 0;
         }
-        .p04-proj-card {
+        .p04-test-pill {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 4.5px 7px;
+        }
+        .p04-test-pill strong {
+            display: block;
+            font-size: 10.6px;
+            font-weight: 800;
+            color: #0f2b5b;
+            line-height: 1.25;
+        }
+        .p04-test-pill span {
+            display: block;
+            font-size: 9.4px;
+            color: #475569;
+            line-height: 1.3;
+            margin-top: 1px;
+        }
+        .p04-proj-list {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 5px;
+        }
+        .p04-proj-row {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: 108px 1fr;
+            align-items: stretch;
+            flex: 1;
+            min-height: 0;
         }
-        .p04-proj-card img {
-            width: 100%;
-            height: 66px;
+        .p04-proj-row img {
+            width: 108px;
+            height: 100%;
+            min-height: 62px;
+            max-height: 70px;
             object-fit: cover;
             display: block;
-            border-bottom: 1px solid #cbd5e1;
+            border-right: 1px solid #cbd5e1;
         }
-        .p04-proj-cap {
-            padding: 4px 6px;
-            font-size: 9.8px;
-            line-height: 1.28;
-            color: #334155;
-        }
-        .p04-proj-cap strong {
-            display: block;
-            font-size: 10.4px;
-            color: #0f2b5b;
-            margin-bottom: 1px;
-        }
-        .p04-bullets {
+        .p04-proj-meta {
+            padding: 5px 9px;
             display: flex;
             flex-direction: column;
-            gap: 3.5px;
-            font-size: 10.5px;
-            line-height: 1.38;
-            color: #334155;
+            justify-content: center;
+            gap: 2px;
         }
-        .p04-bullets strong { color: #0f2b5b; }
+        .p04-proj-hd {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 6px;
+        }
+        .p04-proj-hd strong { font-size: 11px; font-weight: 800; color: #0f2b5b; }
+        .p04-proj-hd span {
+            font-size: 9.2px;
+            font-weight: 700;
+            color: #1d4ed8;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 0 5px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        .p04-proj-desc { font-size: 9.8px; color: #334155; line-height: 1.32; }
+        .p04-hard-bar {
+            background: #eef3f9;
+            border: 1px solid #bfdbfe;
+            border-radius: 6px;
+            padding: 4.5px 9px;
+            font-size: 9.8px;
+            color: #1e293b;
+            line-height: 1.36;
+            flex-shrink: 0;
+        }
+        .p04-hard-bar strong { color: #0f2b5b; }
         #p05 .flow-row { margin-top: 0; }
         #p05 .flow-step { padding: 8px 10px; }
         #p06 .slide-bd { gap: 5px; padding: 7px 24px 9px; justify-content: space-between; }
@@ -2679,7 +2751,7 @@
                 <div class="cover-sec-grid-2">
                     <div class="cover-sec-item">
                         <strong>1. 主动安全壁垒｜不替几十亿原数转，软硬相互配合</strong>
-                        交大为达背靠北交大双教育部平台（国标 <strong>GB/T 43256-2023</strong> / <strong>100 余项</strong>专利）提供深层物理真值；与 <strong>17 类 42 表 LRS 底座</strong>防幻觉规则（11 处室实测）<strong>相互配合</strong>，38 万旁路激活存量，经 <strong>L33 旁路</strong>合规预警。
+                        交大为达背靠北交大双教育部平台（国标 <strong>GB/T 43256-2023</strong> / <strong>100 余项</strong>专利）提供深层物理真值；与 <strong>17 类 42 表 LRS 底座</strong>防幻觉规则（11 个业务部门实测）<strong>相互配合</strong>，38 万旁路激活存量，经 <strong>L33 旁路</strong>合规预警。
                     </div>
                     <div class="cover-sec-item">
                         <strong>2. 资金闭环壁垒｜等价“以电养灾” × 保险降赔</strong>
@@ -2828,7 +2900,7 @@
                                     </div>
                                 </div>
                                 <div class="p02-chip-row">
-                                    <span class="p02-mini-tag">11处室实测</span>
+                                    <span class="p02-mini-tag">业务部门实测</span>
                                     <span class="p02-mini-tag">微网负荷预测</span>
                                 </div>
                             </div>
@@ -3091,136 +3163,153 @@
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P04</span>
-                <h2 class="slide-title">核心技术架构与工程实证：专网 AI 引擎 × 阵列光纤（相互配合）</h2>
+                <h2 class="slide-title">核心技术架构与工程实证：防幻觉因果引擎 × 阵列光纤（相互配合）</h2>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
                 <a href="./business_model_aip_demo.html" target="_blank" style="font-size:11px; font-weight:700; color:#0f4c81; background:#eff6ff; border:1px solid #bfdbfe; padding:3px 9px; border-radius:999px; text-decoration:none;">体验数据本体 AIP 原型 ↗</a>
-                <span class="slide-tag">先筛后种 · 机纤协同 · 双因子确权</span>
+                <span class="slide-tag">底层技术耦合 · 超级工程实证</span>
             </div>
         </div>
         <div class="slide-bd">
-            <div class="p04-coop-box">
-                <div class="p04-coop-hd">
-                    <span>【一机】× 阵列光纤 四步协同工作流（零基建先筛 → 靶向补强 → 线索唤醒 → 双因子确权）</span>
-                    <span style="font-size:10.5px; color:#475569; font-weight:600;">17 类 42 表 LRS 底座 × GB/T 43256-2023 物理真值</span>
+            <div class="p04-arch-wrap">
+                <div class="p04-arch-hd">
+                    <span>双核底层技术耦合架构（LRS 本体因果规则 × 连续拉丝物理真值 · 双向交叉约束）</span>
+                    <span style="font-size:10.2px; color:#475569; font-weight:600;">相互配合 · 100% 物理溯源 · 零模型幻觉</span>
                 </div>
-                <div class="p04-coop-steps">
-                    <div class="p04-step">
-                        <div class="p04-step-tag">STEP 01 · 零硬件先启动</div>
-                        <div class="p04-step-title">【一机】先行初筛</div>
-                        <div class="p04-step-desc">无需先铺传感器，直接盘活 <strong>17 类 42 表 LRS</strong>（15+ 年资产台账，免重型 GIS 开销），从全网精准筛出 <strong>1%～3%</strong> 高危断面。</div>
+                <div class="p04-cores-row">
+                    <div class="p04-core-box">
+                        <div class="p04-core-t">技术核 1｜【一机】因果防幻觉底座 <span>语义基线</span></div>
+                        <div class="p04-core-li">• <strong>LRS 轻量表骨架：</strong>以国标 17 类 42 表（L21–L33）映射 GIS“一张图”，免重型空间矢量维护开销，统一统筹 CPMS / CBMS / 交调。</div>
+                        <div class="p04-core-li">• <strong>双库强约束推理：</strong>14B 模型严格受《业务规则库》（三类桩号隔离、三口径核算）与《协同场景库》约束，杜绝大模型编造。</div>
                     </div>
-                    <div class="p04-step is-fiber">
-                        <div class="p04-step-tag">STEP 02 · 只种极危点</div>
-                        <div class="p04-step-title">阵列光纤靶向植入</div>
-                        <div class="p04-step-desc">借大中修/专项仅对 <strong>1%～3%</strong> 极危断面植入，<strong>0% 封道</strong>、免全线盲铺；满足 <strong>GB/T 43256-2023</strong>（<strong>≤1 με</strong> / ≥30 年寿命 / 抗强电磁）。</div>
+                    <div class="p04-bridge">
+                        <span class="p04-bridge-tag">双向技术互锁</span>
+                        <div class="p04-bridge-arr">──▶ 输出语义基线与空间锚点 ─▶</div>
+                        <div class="p04-bridge-arr" style="color:#1d4ed8;">◀─ 喂入毫米级微应变真值 ◀─</div>
                     </div>
-                    <div class="p04-step">
-                        <div class="p04-step-tag">STEP 03 · 双向协同</div>
-                        <div class="p04-step-title">线索唤醒加密采样</div>
-                        <div class="p04-step-desc">常态低频背景监听省算力；暴雨预警或巡查上报“局部积水”时，<strong>【一机】反向调度</strong>阵列光纤切换高频加密采样。</div>
-                    </div>
-                    <div class="p04-step is-fiber">
-                        <div class="p04-step-tag">STEP 04 · 防幻觉直推</div>
-                        <div class="p04-step-title">双因子确权 × 安全出口</div>
-                        <div class="p04-step-desc"><strong>14B 因果模型</strong> + 国产<strong>光子加速卡</strong>（算力升 5–6 倍）耦合微应变真值核验；经 <strong>L33 旁路 ≤10 秒</strong>直推清路、微网预测与保险风控。</div>
+                    <div class="p04-core-box is-fiber">
+                        <div class="p04-core-t">技术核 2｜阵列光纤 + 光子芯片 <span>物理真值</span></div>
+                        <div class="p04-core-li">• <strong>连续拉丝在线成栅：</strong>突破特种光纤工艺，单纤万点集成与厘米级分辨率（<strong>≤1 με</strong> / ≥30 年寿命 / 抗强电磁干扰）。</div>
+                        <div class="p04-core-li">• <strong>国产光子加速卡：</strong>光引擎硬件并行解调与局部算力支撑（<strong>算力升 5–6 倍、功耗降 60%+</strong>），保障微弱形变不漏采。</div>
                     </div>
                 </div>
-                <div class="p04-coop-axis">
-                    <span>100% 路网台账先盘活</span>
-                    <span>──▶</span>
-                    <span>1%～3% 极危断面靶向植纤</span>
-                    <span>──▶</span>
-                    <span>台账线索 × 深层物理真值咬合</span>
-                    <span>──▶</span>
-                    <span>原数不出内网 · 脱敏结果直达车端/微网/保险</span>
+                <div class="p04-arch-foot">
+                    <span>交叉约束结果：AI 语义因果链 × 光纤物理微应变双因子确权</span>
+                    <span>既消单点传感器漂移误报，又消大模型无依据幻觉</span>
                 </div>
             </div>
 
             <div class="grid-2">
                 <div>
-                    <div class="card-title"><span class="num-chip">A</span>【一机】AI 研判一体机 × 实测验证</div>
-                    <div class="p04-yiji-box">
-                        <svg viewBox="0 0 430 92" width="100%" height="84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="处室一机 AI研判一体机结构示意">
-                            <!-- 外机箱框架 -->
-                            <rect x="4" y="6" width="292" height="80" rx="6" fill="#0f2b5b" stroke="#0b1f44" stroke-width="1.5"/>
-                            <!-- 顶部面板条 -->
-                            <rect x="10" y="11" width="280" height="16" rx="3" fill="#173a75"/>
-                            <text x="16" y="22.5" font-size="8.8" font-weight="800" fill="#ffffff" font-family="Microsoft YaHei, sans-serif">【一机】基础设施深层灾变 AI 研判一体机（2U/4U 专网）</text>
-                            <circle cx="260" cy="19" r="2.6" fill="#22c55e"/>
-                            <circle cx="270" cy="19" r="2.6" fill="#38bdf8"/>
-                            <circle cx="280" cy="19" r="2.6" fill="#f59e0b"/>
-                            <!-- 内部三大核心舱位 -->
-                            <rect x="10" y="31" width="90" height="49" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
-                            <text x="55" y="45" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f2b5b" font-family="Microsoft YaHei, sans-serif">14B 因果引擎</text>
-                            <text x="55" y="57" text-anchor="middle" font-size="7.2" fill="#475569" font-family="Microsoft YaHei, sans-serif">业务/协同双库约束</text>
-                            <text x="55" y="68" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1d4ed8" font-family="Microsoft YaHei, sans-serif">1～2秒定性零编造</text>
+                    <div class="card-title"><span class="num-chip">A</span>【一机】AI 研判一体机（整机架构与业务部门实测）</div>
+                    <div class="p04-yiji-wrap">
+                        <svg viewBox="0 0 460 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="【一机】专网 AI 研判一体机整机架构图">
+                            <!-- 机架左右耳攀与工业外框 -->
+                            <rect x="6" y="14" width="12" height="106" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+                            <circle cx="12" cy="26" r="2.2" fill="#475569"/>
+                            <circle cx="12" cy="108" r="2.2" fill="#475569"/>
+                            <rect x="442" y="14" width="12" height="106" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+                            <circle cx="448" cy="26" r="2.2" fill="#475569"/>
+                            <circle cx="448" cy="108" r="2.2" fill="#475569"/>
 
-                            <rect x="105" y="31" width="90" height="49" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
-                            <text x="150" y="45" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f2b5b" font-family="Microsoft YaHei, sans-serif">国产光子/GPU卡</text>
-                            <text x="150" y="57" text-anchor="middle" font-size="7.2" fill="#475569" font-family="Microsoft YaHei, sans-serif">光引擎加速推理</text>
-                            <text x="150" y="68" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1d4ed8" font-family="Microsoft YaHei, sans-serif">算力升5-6倍·功耗-60%</text>
+                            <rect x="18" y="6" width="424" height="120" rx="7" fill="#0f2b5b" stroke="#0b1f44" stroke-width="1.5"/>
+                            <!-- 顶部前面板状态栏 -->
+                            <rect x="26" y="12" width="408" height="22" rx="4" fill="#173a75"/>
+                            <text x="34" y="26.5" font-size="10.2" font-weight="800" fill="#ffffff" font-family="Microsoft YaHei, sans-serif">【一机】基础设施深层灾变 AI 研判一体机（2U/4U 专网型）</text>
+                            <circle cx="388" cy="23" r="3" fill="#22c55e"/>
+                            <text x="394" y="26" font-size="7.5" fill="#bbf7d0" font-family="Microsoft YaHei, sans-serif">PWR</text>
+                            <circle cx="416" cy="23" r="3" fill="#38bdf8"/>
+                            <text x="422" y="26" font-size="7.5" fill="#bae6fd" font-family="Microsoft YaHei, sans-serif">AI</text>
 
-                            <rect x="200" y="31" width="90" height="49" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
-                            <text x="245" y="45" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f2b5b" font-family="Microsoft YaHei, sans-serif">17类42表 LRS</text>
-                            <text x="245" y="57" text-anchor="middle" font-size="7.2" fill="#475569" font-family="Microsoft YaHei, sans-serif">本地资产台账底座</text>
-                            <text x="245" y="68" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0f2b5b" font-family="Microsoft YaHei, sans-serif">原始数据不出域</text>
+                            <!-- 三大功能模块舱 -->
+                            <rect x="26" y="40" width="130" height="78" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+                            <rect x="26" y="40" width="130" height="18" rx="4" fill="#eef3f9"/>
+                            <text x="91" y="52.5" text-anchor="middle" font-size="9" font-weight="800" fill="#0f2b5b" font-family="Microsoft YaHei, sans-serif">1. 本地语义与台账舱</text>
+                            <text x="91" y="70" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e293b" font-family="Microsoft YaHei, sans-serif">17 套国标本体 × 42 表 LRS</text>
+                            <text x="91" y="83" text-anchor="middle" font-size="7.6" fill="#475569" font-family="Microsoft YaHei, sans-serif">4×NVMe 阵列 · 台账驻留本地</text>
+                            <rect x="38" y="92" width="106" height="19" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+                            <text x="91" y="104.5" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8" font-family="Microsoft YaHei, sans-serif">15+年台账只读接入</text>
 
-                            <!-- 右侧安全接口连线 -->
-                            <line x1="296" y1="26" x2="316" y2="26" stroke="#0f2b5b" stroke-width="1.8"/>
-                            <rect x="316" y="10" width="110" height="32" rx="5" fill="#ffffff" stroke="#0f2b5b" stroke-width="1.2"/>
-                            <text x="371" y="24" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f2b5b" font-family="Microsoft YaHei, sans-serif">内网只读接入</text>
-                            <text x="371" y="35" text-anchor="middle" font-size="7.2" fill="#475569" font-family="Microsoft YaHei, sans-serif">不改原填报系统</text>
+                            <rect x="165" y="40" width="132" height="78" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+                            <rect x="165" y="40" width="132" height="18" rx="4" fill="#eef3f9"/>
+                            <text x="231" y="52.5" text-anchor="middle" font-size="9" font-weight="800" fill="#0f2b5b" font-family="Microsoft YaHei, sans-serif">2. 因果推理与光子舱</text>
+                            <text x="231" y="70" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e293b" font-family="Microsoft YaHei, sans-serif">14B 引擎 + 国产光子加速卡</text>
+                            <text x="231" y="83" text-anchor="middle" font-size="7.6" fill="#475569" font-family="Microsoft YaHei, sans-serif">算力升 5–6 倍 · 功耗降 60%+</text>
+                            <rect x="177" y="92" width="108" height="19" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+                            <text x="231" y="104.5" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8" font-family="Microsoft YaHei, sans-serif">1～2 秒定性 · 物理零编造</text>
 
-                            <line x1="296" y1="64" x2="316" y2="64" stroke="#1d4ed8" stroke-width="1.8"/>
-                            <rect x="316" y="48" width="110" height="34" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
-                            <text x="371" y="62" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8" font-family="Microsoft YaHei, sans-serif">L33 安全网闸旁路</text>
-                            <text x="371" y="74" text-anchor="middle" font-size="7.2" fill="#334155" font-family="Microsoft YaHei, sans-serif">≤10秒脱敏直达车端</text>
+                            <rect x="306" y="40" width="128" height="78" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+                            <rect x="306" y="40" width="128" height="18" rx="4" fill="#eef3f9"/>
+                            <text x="370" y="52.5" text-anchor="middle" font-size="9" font-weight="800" fill="#0f2b5b" font-family="Microsoft YaHei, sans-serif">3. L33 安全隔离网闸</text>
+                            <text x="370" y="70" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e293b" font-family="Microsoft YaHei, sans-serif">内网只读 · 脱敏白名单出</text>
+                            <text x="370" y="83" text-anchor="middle" font-size="7.6" fill="#475569" font-family="Microsoft YaHei, sans-serif">仅吐数十字节可信风控凭证</text>
+                            <rect x="318" y="92" width="104" height="19" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+                            <text x="370" y="104.5" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0f2b5b" font-family="Microsoft YaHei, sans-serif">原始数据绝对不出域</text>
+
+                            <!-- 底部系统接口总线 -->
+                            <rect x="18" y="131" width="424" height="22" rx="4" fill="#eef3f9" stroke="#cbd5e1"/>
+                            <text x="230" y="145" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f2b5b" font-family="Microsoft YaHei, sans-serif">交付形态：标准专网一体机就地部署 / 轻量化镜像直连专网云 GPU（38～90 万 · 不改原系统 1～3 月嵌入）</text>
                         </svg>
                     </div>
-                    <div class="p04-bullets">
-                        <div>• <strong>双交付形态：</strong>支持标准 2U/4U 专网一体机就地部署，或轻量化镜像接入专网云 GPU（38～90 万，1～3 个月嵌入落地）。</div>
-                        <div>• <strong>11 处室实测：</strong>受《业务规则库》与《协同场景库》约束，已在省公路中心 11 处室实测，每条研判 <strong>100% 物理溯源、零编造</strong>。</div>
-                        <div>• <strong>平台与同源迁移：</strong>已落地部规划院直报平台、铁科院智慧轨道，内置 L33c 等 7 专题同源迁移至<strong>地下管网 / 非煤矿山 / 水利枢纽</strong>。</div>
+                    <div class="p04-test-grid">
+                        <div class="p04-test-pill">
+                            <strong>11 个业务部门实测</strong>
+                            <span>双库强约束，每条研判 100% 物理溯源、零编造</span>
+                        </div>
+                        <div class="p04-test-pill">
+                            <strong>部院级平台交付验证</strong>
+                            <span>部规划院直报平台、铁科院智慧轨道系统实跑落地</span>
+                        </div>
+                        <div class="p04-test-pill">
+                            <strong>跨行业同源规则迁移</strong>
+                            <span>内置 L33c 等 7 专题复用于管网 / 矿山 / 水利枢纽</span>
+                        </div>
                     </div>
                 </div>
 
                 <div>
-                    <div class="card-title"><span class="num-chip">B</span>交大为达阵列光纤 × 国家超级工程与硬科技壁垒</div>
-                    <div class="p04-proj-grid">
-                        <div class="p04-proj-card">
-                            <img src="./assets/proj_1_huajiang.jpg" alt="花江峡谷大桥智慧缆索实景"/>
-                            <div class="p04-proj-cap">
-                                <strong>花江峡谷大桥</strong>
-                                世界第一高桥智慧缆索（主跨 1,420m / 高差 625m）
+                    <div class="card-title"><span class="num-chip">B</span>交大为达阵列光纤 × 国家超级工程与硬科技实证</div>
+                    <div class="p04-proj-list">
+                        <div class="p04-proj-row">
+                            <img src="./assets/proj_1_huajiang.jpg" alt="花江峡谷大桥全桥实景"/>
+                            <div class="p04-proj-meta">
+                                <div class="p04-proj-hd">
+                                    <strong>花江峡谷大桥 · 智慧缆索</strong>
+                                    <span>世界第一高桥实证</span>
+                                </div>
+                                <div class="p04-proj-desc">主跨 <strong>1,420m</strong>、桥面高差 <strong>625m</strong>；阵列光纤植入大桥主缆实现长寿命应力与温湿度同步解耦监测。</div>
                             </div>
                         </div>
-                        <div class="p04-proj-card">
-                            <img src="./assets/proj_2_zhangjinggao.jpg" alt="张靖皋长江大桥智慧猫道索实景"/>
-                            <div class="p04-proj-cap">
-                                <strong>张靖皋长江大桥</strong>
-                                世界第一跨度智慧猫道索实时监测
+                        <div class="p04-proj-row">
+                            <img src="./assets/proj_2_zhangjinggao.jpg" alt="张靖皋长江大桥双塔与猫道索实景"/>
+                            <div class="p04-proj-meta">
+                                <div class="p04-proj-hd">
+                                    <strong>张靖皋长江大桥 · 智慧猫道索</strong>
+                                    <span>世界第一跨度实证</span>
+                                </div>
+                                <div class="p04-proj-desc">服务跨江特大型悬索桥智慧缆索与猫道索隐蔽结构高密度感知，攻克跨江大跨径桥梁隐蔽受力盲区。</div>
                             </div>
                         </div>
-                        <div class="p04-proj-card">
-                            <img src="./assets/proj_3_tlp.jpg" alt="亚洲首座深水海油 TLP 平台实景"/>
-                            <div class="p04-proj-cap">
-                                <strong>深水海油 TLP 平台</strong>
-                                亚洲首座张力腿平台智慧系泊缆
+                        <div class="p04-proj-row">
+                            <img src="./assets/proj_3_tlp.jpg" alt="深水张力腿海油 TLP 平台实景"/>
+                            <div class="p04-proj-meta">
+                                <div class="p04-proj-hd">
+                                    <strong>深水海油 TLP 平台 · 智慧系泊缆</strong>
+                                    <span>深水高张力突破</span>
+                                </div>
+                                <div class="p04-proj-desc">护航亚洲首座深水张力腿（TLP）平台智慧系泊缆与隐蔽结构长效监测，实现国内深水高张力系泊监测突破。</div>
                             </div>
                         </div>
                     </div>
-                    <div class="p04-bullets">
-                        <div>• <strong>专利与国家标准：</strong>突破连续拉丝在线成栅与特种光纤工艺，单纤万点级集成与厘米级分辨率，手握 <strong>100 余项发明专利</strong>与国标 <strong>GB/T 43256-2023</strong>。</div>
-                        <div>• <strong>光电芯片硬算力：</strong>自研国产<strong>光子芯片与光引擎加速卡</strong>（算力升 5–6 倍、功耗降 60%+），获单项 <strong>1,500 万</strong>开发合同。</div>
-                        <div>• <strong>权威学会奖项：</strong>悬臂光波导亚纳米测量获<strong>中国计量测试学会二等奖</strong>；通感算一体毫米波架构获<strong>中国通信学会二等奖</strong>。</div>
+                    <div class="p04-hard-bar">
+                        <strong>硬科技壁垒：</strong><strong>100+ 发明专利</strong>与国标 <strong>GB/T 43256-2023</strong> ｜ 自研国产<strong>光子芯片/光引擎卡</strong>获单项 <strong>1,500 万</strong>开发合同 ｜ 获<strong>中国计量测试学会二等奖</strong>、<strong>中国通信学会二等奖</strong>。
                     </div>
                 </div>
             </div>
 
             <div class="callout-bar">
-                <div><span class="hero-crimson-chip">相互配合闭环</span> 存量一般路段由<strong>【一机】</strong>盘活资产台账先行研判；<strong>1%～3%</strong> 高危断面由<strong>阵列光纤</strong>提供深层物理真值，原始数据不出内网，经 <strong>L33 网闸</strong>输出主动安全与保险风控可信凭证。</div>
-                <span class="hero-crimson-chip" style="white-space:nowrap;">11 处室实测 × 三大超级工程实证</span>
+                <div><span class="hero-crimson-chip">页际边界说明</span> P04 聚焦<strong>【一机】因果引擎</strong>与<strong>阵列光纤</strong>的底层技术配合及超级工程实证；常态台账盘活、局部线索触发与 10 秒导航清路见 <strong>P05 业务闭环</strong>。</div>
+                <span class="hero-crimson-chip" style="white-space:nowrap;">11 个业务部门实测 × 三大超级工程实证</span>
             </div>
         </div>
     </section>
