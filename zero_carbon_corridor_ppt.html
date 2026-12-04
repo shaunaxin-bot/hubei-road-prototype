@@ -542,10 +542,16 @@
             display: flex; flex-direction: column;
         }
         .p10-req-inner {
-            border: 1px solid #93c5fd; padding: 15px 18px; flex: 1; background: #ffffff;
+            border: 1px solid #93c5fd; padding: 14px 17px; flex: 1; background: #ffffff;
             display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
             border-radius: 3px;
         }
+        .p10-req-list {
+            margin: 8px 0 0; padding: 8px 10px; list-style: none;
+            background: #f8fafc; border-radius: 4px; border: 1px solid #e2e8f0;
+            font-size: 13px; line-height: 1.52; color: var(--text-main);
+        }
+        .p10-req-list li + li { margin-top: 4px; }
         .p10-req-top { display: flex; justify-content: space-between; align-items: center; }
         .p10-num {
             background: var(--navy); color: #ffffff; font-size: 12px; font-weight: 800;
@@ -1768,7 +1774,7 @@
                 </div>
                 <span class="head-tag">风控边界 · 下一步请示事项</span>
             </div>
-            <div class="slide-body" style="justify-content: space-between; gap: 16px;">
+            <div class="slide-body" style="justify-content: center; gap: 16px;">
                 <!-- 顶部深蓝总结横幅 -->
                 <div class="p10-banner anim d1">
                     <div style="font-size: 18.5px; font-weight: 700; line-height: 1.52;">本示范项目聚焦公路深层灾变“事前研判、事前清路、灾时不断电”全链条安全闭环。</div>
@@ -1788,18 +1794,22 @@
                 </div>
 
                 <!-- 底部：汇报请示与下一步 -->
-                <div class="anim d2" style="flex: 1; display: flex; flex-direction: column;">
+                <div class="anim d2" style="display: flex; flex-direction: column;">
                     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom: 10px;">
                         <span style="font-size: 19px; font-weight: 800; color: var(--navy);">汇报请示与下一步工作</span>
                         <span style="font-size: 12.5px; font-weight: 600; color: var(--text-muted);">建议尽快启动的三项决策协调事项</span>
                     </div>
-                    <div class="grid-3" style="gap: 18px; flex: 1;">
+                    <div class="grid-3" style="gap: 18px;">
                         <div class="p10-req-card">
                             <div class="p10-req-inner">
                                 <div>
                                     <div class="p10-req-top"><span class="p10-num">01</span><span class="p10-aim">确定试点载体</span></div>
                                     <div class="p10-req-title">明确试点路段与对接人</div>
-                                    <p class="p10-req-desc" style="margin-top:6px;">明确<b>开阳高速大槐示范区</b>及广东通驿对接联系人，统筹大中修免封道植入机制。</p>
+                                    <p class="p10-req-desc" style="margin-top:5px;">明确<b>开阳高速大槐示范区</b>及广东通驿对接联系人，统筹大中修免封道植入机制。</p>
+                                    <ul class="p10-req-list">
+                                        <li>• 对接年度大中修，锁定 1%～3% 极危点植入窗口；</li>
+                                        <li>• 确认大槐 3.7MW+3MWh 场坪与电缆沟测点作业面。</li>
+                                    </ul>
                                 </div>
                                 <div class="p10-req-foot">对接单位：开阳路段 · 广东通驿</div>
                             </div>
@@ -1809,7 +1819,11 @@
                                 <div>
                                     <div class="p10-req-top"><span class="p10-num">02</span><span class="p10-aim">明确合规边界</span></div>
                                     <div class="p10-req-title">落实路段机房边界与授权</div>
-                                    <p class="p10-req-desc" style="margin-top:6px;">界定路段机房<b>安全边界</b>，组织开展与<b>重货保险平台、物流车队</b>、情报板及微网的联调测试。</p>
+                                    <p class="p10-req-desc" style="margin-top:5px;">界定路段机房<b>安全边界</b>，组织开展与<b>重货保险平台、物流车队</b>、情报板及微网的联调测试。</p>
+                                    <ul class="p10-req-list">
+                                        <li>• 完成 15+ 年年报本地固化与网闸白名单备案；</li>
+                                        <li>• 跑通 ≤10 秒脱敏围栏及灾前 20 分钟微网联动。</li>
+                                    </ul>
                                 </div>
                                 <div class="p10-req-foot">对接方向：信息安全备案 · 联调测试</div>
                             </div>
@@ -1819,7 +1833,11 @@
                                 <div>
                                     <div class="p10-req-top"><span class="p10-num">03</span><span class="p10-aim">落实协同预算</span></div>
                                     <div class="p10-req-title">审批集团科研与大中修预算</div>
-                                    <p class="p10-req-desc" style="margin-top:6px;">审批落实 <b>100 万元</b>集团科研、开阳大中修及大槐零碳试点统筹经费并启动实施。</p>
+                                    <p class="p10-req-desc" style="margin-top:5px;">审批落实 <b>100 万元</b>集团科研、开阳大中修及大槐零碳试点统筹经费并启动实施。</p>
+                                    <ul class="p10-req-list">
+                                        <li>• 第 6 月图谱入库，第 12 月完成【一机】驻站部署；</li>
+                                        <li>• 2028 年完成大槐样板验收并沉淀 1 套省级标准。</li>
+                                    </ul>
                                 </div>
                                 <div class="p10-req-foot">对接单位：集团科创 · 开阳路段 · 广东通驿</div>
                             </div>
