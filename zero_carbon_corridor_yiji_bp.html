@@ -1099,7 +1099,7 @@
         }
         .p04-cores-row {
             display: grid;
-            grid-template-columns: 1fr 164px 1fr;
+            grid-template-columns: 1fr 174px 1fr;
             gap: 8px;
             align-items: stretch;
         }
@@ -1159,10 +1159,20 @@
             padding: 1px 7px;
         }
         .p04-bridge-arr {
-            font-size: 9.6px;
+            width: 100%;
+            font-size: 9.5px;
             font-weight: 700;
-            color: #1e293b;
-            line-height: 1.25;
+            color: #0f2b5b;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 2.5px 6px;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+        .p04-bridge-arr.is-back {
+            color: #1d4ed8;
+            border-color: #bfdbfe;
         }
         .p04-arch-foot {
             background: #eef3f9;
@@ -3184,8 +3194,8 @@
                     </div>
                     <div class="p04-bridge">
                         <span class="p04-bridge-tag">研判 × 实测</span>
-                        <div class="p04-bridge-arr">──▶ 输出语义基线与空间锚点 ─▶</div>
-                        <div class="p04-bridge-arr" style="color:#1d4ed8;">◀─ 喂入毫米级微应变真值 ◀─</div>
+                        <div class="p04-bridge-arr">──▶ 语义基线与空间锚点 ──▶</div>
+                        <div class="p04-bridge-arr is-back">◀── 毫米级微应变真值 ◀──</div>
                     </div>
                     <div class="p04-core-box is-fiber">
                         <div class="p04-core-t">技术核 2｜【一筋】阵列光纤传感智慧筋 <span>物理真值</span></div>
