@@ -150,10 +150,10 @@
         .cover-hero-band {
             background: linear-gradient(135deg, #0b1f44 0%, #0f2b5b 62%, #173a72 100%);
             color: #ffffff;
-            padding: 13px 28px 12px;
+            padding: 10px 28px 9px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
             border-bottom: 3px solid #1e40af;
         }
@@ -209,14 +209,28 @@
             font-weight: 700;
             margin-bottom: 0;
         }
-        .cover-lead {
-            font-size: 11.8px;
-            color: #dbeafe;
-            line-height: 1.48;
-            max-width: 1140px;
-            margin-bottom: 0;
+        .cover-el1-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 1px;
         }
-        .cover-lead strong { color: #ffffff; font-weight: 700; }
+        .cover-el1-item {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(147, 197, 253, 0.3);
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 10.6px;
+            color: #dbeafe;
+            line-height: 1.38;
+        }
+        .cover-el1-item > strong:first-child {
+            display: block;
+            font-size: 11px;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+        .cover-el1-item strong { color: #ffffff; font-weight: 700; }
         .cover-body {
             flex: 1;
             min-height: 0;
@@ -1985,16 +1999,27 @@
             </div>
             <div class="cover-hero">
                 <h1><span class="cover-hero-yiji">【一机】</span>· 基础设施深层灾变AI研判一体机</h1>
-                <div class="cover-slogan">常态科学运维 ＋ 汛期灾前 30 分钟主动预警清路 · 双态协同双资金渠道</div>
-                <p class="cover-lead">
-                    <strong>双态价值与资金适配（对应 P06）：</strong>直击基础设施隐蔽病害“感不出、台账沉睡、难阻断”痛点——<strong>常态运维期</strong>盘活全口径设施资产台账，量化定位 1%～3% 高危隐患与大中修排序（<span class="hero-crimson-chip">对接日常养护资金</span>）；<strong>汛期应急期</strong>耦合多源实时线索，实现<span class="hero-crimson-chip">灾前 30 分钟预警清路</span>并贯通 L33 协同（<span class="hero-crimson-chip">对接防灾应急与安全生态资金</span>）。
-                </p>
+                <div class="cover-slogan"><span class="hero-crimson-chip">一、解决什么问题（客户 × 痛点 × 实效）</span> 常态科学运维盘活台账 ＋ 汛期灾前 30 分钟主动预警清路 · 双态协同</div>
+                <div class="cover-el1-grid">
+                    <div class="cover-el1-item">
+                        <strong>1. 目标客户与立项方</strong>
+                        公路/高速运营方、交通应急与监管部门，及矿山、管网、水利与重卡保险生态方。
+                    </div>
+                    <div class="cover-el1-item">
+                        <strong>2. 解决两大真痛点</strong>
+                        ① 15+ 年设施台账静态沉睡缺量化排序；② 隐蔽病害灾前“感不出、定性难、拦不住”。
+                    </div>
+                    <div class="cover-el1-item">
+                        <strong>3. 交付形态与量化实效</strong>
+                        驻专网一体机/镜像（<strong>38～90 万</strong>），筛清 <strong>1%～3% 高危隐患</strong>，实现<strong>灾前 30 分钟</strong>清路（≤10 秒达车端）。
+                    </div>
+                </div>
             </div>
         </div>
         <div class="cover-body">
             <div class="cover-research">
                 <div class="cover-research-hd">
-                    <span class="cover-research-title">一、为什么是我们？｜两大核心壁垒：技术壁垒 × 生态壁垒</span>
+                    <span class="cover-research-title">二、为什么是我们？｜两大核心壁垒：技术壁垒 × 生态壁垒</span>
                     <span class="cover-research-badge">交大为达硬科技联合支撑 · <span class="kw-crimson">原始数据不出域</span></span>
                 </div>
                 <div class="cover-research-sub">
@@ -2013,7 +2038,7 @@
             </div>
             <div class="cover-note">
                 <div class="cover-note-hd">
-                    <span class="cover-note-title">二、如何复制推广？｜国标同构跨省复制 × 轻量快批嵌入 × 多行业协同放大</span>
+                    <span class="cover-note-title">三、如何复制推广？｜国标同构跨省复制 × 轻量快批嵌入 × 多行业协同放大</span>
                     <span class="cover-note-badge">17 类 42 表全国通用 · 市建县用零重复建设 · 1～3个月快批嵌入</span>
                 </div>
                 <div class="cover-note-text">
