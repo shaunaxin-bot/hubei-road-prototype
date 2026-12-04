@@ -616,7 +616,7 @@
             flex: 1;
             min-height: 0;
             display: grid;
-            grid-template-columns: 0.90fr 24px 0.88fr 42px 1.32fr;
+            grid-template-columns: 0.96fr 24px 0.86fr 40px 1.28fr;
             align-items: stretch;
         }
         .p02-col {
@@ -627,8 +627,28 @@
         }
         .p02-col.is-compact-left {
             justify-content: center;
-            padding: 34px 0 30px;
+            padding: 12px 0;
         }
+        .p02-pain-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .p02-pain-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 3px solid #991b1b;
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 10px;
+            color: #334155;
+            line-height: 1.38;
+        }
+        .p02-pain-item b {
+            color: #991b1b;
+            font-weight: 800;
+        }
+        .p02-pain-item strong { color: #0f2b5b; }
         .p02-col-label {
             font-size: 10.2px;
             font-weight: 800;
@@ -2592,58 +2612,54 @@
             </div>
 
             <div class="p02-flow-grid">
-                <!-- 01 左侧（较窄紧凑）：传统基建安全底盘与细分行业份额 -->
+                <!-- 01 左侧（紧凑清楚）：三大痛点 + 四大行业底盘 -->
                 <div class="p02-col is-compact-left">
-                    <span class="p02-col-label">01 · 原有安全底盘（体量受限）</span>
-                    <div class="p02-card">
-                        <div class="p02-card-hd"><span>四大行业细分市场规模</span><span class="p02-card-tag">不含交能</span></div>
+                    <span class="p02-col-label">01 · 三大痛点与原有底盘</span>
+                    <div class="p02-card is-fixed" style="border-left: 3px solid #991b1b; background:#ffffff;">
+                        <div class="p02-card-hd"><span>行业三大核心痛点</span><span class="p02-card-tag" style="color:#991b1b; border-color:#fecaca; background:#fffafa;">传统方案失效点</span></div>
+                        <div class="p02-pain-list">
+                            <div class="p02-pain-item">
+                                <b>痛点 1｜台账沉睡、筛不动：</b>数转已建海量 <strong>17 类 42 表</strong>与非矢量定检，却仅作静态归档，缺高危排序。
+                            </div>
+                            <div class="p02-pain-item">
+                                <b>痛点 2｜深层灾变“拦不住”：</b>传统重地表巡查与事后报送，漏判“渗流→基底软化→49t 重卡→失稳”因果链。
+                            </div>
+                            <div class="p02-pain-item">
+                                <b>痛点 3｜保险隔绝 ＋ 缺造血：</b>外网险企进不去专网；业主仅靠单次安全预算，缺<strong>“以电养灾”</strong>持续收入。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p02-card is-fixed">
+                        <div class="p02-card-hd"><span>四大行业细分底盘（宏观 1,200 亿 / 重点 350 亿）</span><span class="p02-card-tag">不含交能</span></div>
                         <div class="p02-scene-grid">
                             <div class="p02-scene-item">
                                 <div class="p02-scene-top">
                                     <svg viewBox="0 0 32 24"><path d="M2 15 L30 15 M7 15 L7 22 M25 15 L25 22 M5 15 Q16 7 27 15" fill="none" stroke="#0f2b5b" stroke-width="1.8"/></svg>
                                     <b>交通路桥隧</b>
                                 </div>
-                                <div class="p02-scene-share">数转奖补<span>单省10亿</span><br>重点桥隧百亿级监测</div>
+                                <div class="p02-scene-share">数转奖补<span>单省10亿</span> · 桥隧百亿监测</div>
                             </div>
                             <div class="p02-scene-item">
                                 <div class="p02-scene-top">
                                     <svg viewBox="0 0 32 24"><circle cx="16" cy="12" r="8" fill="none" stroke="#0f2b5b" stroke-width="1.8"/><circle cx="13" cy="13" r="1.8" fill="#1e40af"/><circle cx="19" cy="13" r="1.8" fill="#1e40af"/></svg>
                                     <b>城市地下管网</b>
                                 </div>
-                                <div class="p02-scene-share">390万km<span>生命线</span><br>感知运维<span>数百亿级</span></div>
+                                <div class="p02-scene-share">390万km生命线 · 运维<span>数百亿级</span></div>
                             </div>
                             <div class="p02-scene-item">
                                 <div class="p02-scene-top">
                                     <svg viewBox="0 0 32 24"><path d="M4 21 L11 8 L21 8 L28 21 Z" fill="none" stroke="#0f2b5b" stroke-width="1.8"/><path d="M11 21 L11 14 L21 14 L21 21" fill="none" stroke="#1e40af" stroke-width="1.4"/></svg>
                                     <b>煤矿/非煤矿山</b>
                                 </div>
-                                <div class="p02-scene-share">智能化年<span>578 亿元</span><br>高危矿山安全刚需</div>
+                                <div class="p02-scene-share">智能化安全<span>578 亿/年</span>刚需</div>
                             </div>
                             <div class="p02-scene-item">
                                 <div class="p02-scene-top">
                                     <svg viewBox="0 0 32 24"><path d="M4 20 L11 6 L16 6 L23 20 Z" fill="none" stroke="#0f2b5b" stroke-width="1.8"/><path d="M20 13 Q25 11 30 13 M22 17 Q26 15 30 17" fill="none" stroke="#2563eb" stroke-width="1.4"/></svg>
                                     <b>水利枢纽大坝</b>
                                 </div>
-                                <div class="p02-scene-share">9.8万座水库大坝<br>监测<span>157 亿/年</span></div>
-                            </div>
-                        </div>
-                        <div class="p02-left-base">
-                            <b>结构安全底盘（大修＋安责险 · 不含交能）：</b><br>
-                            宏观 <strong>约 1,200 亿</strong> ／ 重点工程 <strong>约 350 亿</strong>；但缺主动研判与持续造血。
-                        </div>
-                    </div>
-
-                    <div class="p02-card is-fixed">
-                        <div class="p02-ins-split">
-                            <div class="p02-ins-box">
-                                <svg viewBox="0 0 28 22"><path d="M14 2 L23 6 L23 12 C23 16 19 19 14 21 C9 19 5 16 5 12 L5 6 Z" fill="#eef3f9" stroke="#0f2b5b" stroke-width="1.6"/></svg>
-                                <b>险企缺内网授权</b>
-                                <span>难切入 179亿安责/车险减损</span>
-                            </div>
-                            <div class="p02-ins-box">
-                                <svg viewBox="0 0 28 22"><circle cx="14" cy="11" r="8.5" fill="#eef3f9" stroke="#0f2b5b" stroke-width="1.5"/><path d="M15 6 L11 12 H14 L13 16 L17 10 H14 Z" fill="#0f2b5b"/></svg>
-                                <b>单次预算难持续</b>
-                                <span>缺“以电养灾”持续收入</span>
+                                <div class="p02-scene-share">9.8万座大坝 · 监测<span>157 亿/年</span></div>
                             </div>
                         </div>
                     </div>
@@ -2800,7 +2816,7 @@
                                 <rect x="6" y="122" width="166" height="58" rx="7" fill="#ffffff" stroke="#0f2b5b" stroke-width="1.4"/>
                                 <path d="M 22 131 L 17 138 H 21 L 20 143 L 25 135 H 21 Z" fill="#0f2b5b"/>
                                 <text x="95" y="139" text-anchor="middle" fill="#0f2b5b" font-size="10.2" font-weight="800">7,300+ 服务区“以电养灾”</text>
-                                <text x="89" y="154" text-anchor="middle" fill="#991b1b" font-size="9.8" font-weight="800">30–50 万/站 (30对站 1,000–1,500万)</text>
+                                <text x="89" y="154" text-anchor="middle" fill="#991b1b" font-size="9.0" font-weight="800">30–50 万/站 (30对站 1,000–1,500万)</text>
                                 <text x="89" y="169" text-anchor="middle" fill="#334155" font-size="8.4">帮微网降需量15–20% ＋ 导流增收10–15%</text>
 
                                 <!-- 右下：保险风控放大 -->
