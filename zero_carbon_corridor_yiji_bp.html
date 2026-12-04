@@ -150,7 +150,7 @@
         .cover-hero-band {
             background: linear-gradient(135deg, #0b1f44 0%, #0f2b5b 62%, #173a72 100%);
             color: #ffffff;
-            padding: 10px 28px 9px;
+            padding: 11px 28px 10px;
             display: flex;
             flex-direction: column;
             gap: 5px;
@@ -209,37 +209,117 @@
             font-weight: 700;
             margin-bottom: 0;
         }
-        .cover-el1-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-top: 1px;
-        }
-        .cover-el1-item {
-            background: rgba(255, 255, 255, 0.09);
-            border: 1px solid rgba(147, 197, 253, 0.3);
-            border-radius: 6px;
-            padding: 5px 10px;
-            font-size: 10.6px;
-            color: #dbeafe;
-            line-height: 1.38;
-        }
-        .cover-el1-item > strong:first-child {
-            display: block;
-            font-size: 11px;
-            color: #ffffff;
-            margin-bottom: 2px;
-        }
-        .cover-el1-item strong { color: #ffffff; font-weight: 700; }
         .cover-body {
             flex: 1;
             min-height: 0;
-            padding: 8px 28px 8px;
+            padding: 9px 28px 8px;
             background: #ffffff;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 6px;
+        }
+        .cover-sec {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #0f2b5b;
+            border-radius: 8px;
+            padding: 7px 14px;
+            display: flex;
+            flex-direction: column;
             gap: 5px;
+        }
+        .cover-sec.is-teal { border-left-color: #0f4c81; }
+        .cover-sec-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cover-sec-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .cover-sec-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            background: #0f2b5b;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .cover-sec-title {
+            font-size: 12.6px;
+            font-weight: 800;
+            color: #0f2b5b;
+        }
+        .cover-sec-sub {
+            font-size: 11.2px;
+            color: #334155;
+            line-height: 1.42;
+        }
+        .cover-sec-sub strong { color: #0f2b5b; font-weight: 700; }
+        .cover-sec-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .cover-sec-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .cover-sec-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 7px 11px;
+            font-size: 11px;
+            color: #334155;
+            line-height: 1.45;
+        }
+        .cover-sec-item.is-tint {
+            background: #eef3f9;
+            border-color: #cbd5e1;
+            color: #1e293b;
+        }
+        .cover-sec-item > strong:first-child {
+            display: block;
+            font-size: 11.4px;
+            color: #0f2b5b;
+            margin-bottom: 3px;
+        }
+        .cover-sec-item strong { color: #0f172a; font-weight: 700; }
+        .cover-ledger-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 10.6px;
+            color: #334155;
+        }
+        .cover-ledger-bar strong { color: #0f2b5b; }
+        .cover-ledger-bar code {
+            font-size: 9.8px;
+            font-weight: 700;
+            color: #0f2b5b;
+            background: #eef3f9;
+            border: 1px solid #cbd5e1;
+            padding: 0 5px;
+            border-radius: 4px;
+            margin-right: 3px;
         }
         .cover-research {
             background: #ffffff;
@@ -1999,82 +2079,87 @@
             </div>
             <div class="cover-hero">
                 <h1><span class="cover-hero-yiji">【一机】</span>· 基础设施深层灾变AI研判一体机</h1>
-                <div class="cover-slogan"><span class="hero-crimson-chip">一、解决什么问题（客户 × 痛点 × 实效）</span> 常态科学运维盘活台账 ＋ 汛期灾前 30 分钟主动预警清路 · 双态协同</div>
-                <div class="cover-el1-grid">
-                    <div class="cover-el1-item">
-                        <strong>1. 目标客户与立项方</strong>
-                        公路/高速运营方、交通应急与监管部门，及矿山、管网、水利与重卡保险生态方。
-                    </div>
-                    <div class="cover-el1-item">
-                        <strong>2. 解决两大真痛点</strong>
-                        ① 15+ 年设施台账静态沉睡缺量化排序；② 隐蔽病害灾前“感不出、定性难、拦不住”。
-                    </div>
-                    <div class="cover-el1-item">
-                        <strong>3. 交付形态与量化实效</strong>
-                        驻专网一体机/镜像（<strong>38～90 万</strong>），筛清 <strong>1%～3% 高危隐患</strong>，实现<strong>灾前 30 分钟</strong>清路（≤10 秒达车端）。
-                    </div>
-                </div>
+                <div class="cover-slogan">常态科学运维盘活全口径台账 ＋ 汛期灾前 30 分钟主动预警清路 · 双态协同双资金渠道</div>
             </div>
         </div>
         <div class="cover-body">
-            <div class="cover-research">
-                <div class="cover-research-hd">
-                    <span class="cover-research-title">二、为什么是我们？｜两大核心壁垒：技术壁垒 × 生态壁垒</span>
+            <!-- 一、解决什么问题 -->
+            <div class="cover-sec">
+                <div class="cover-sec-hd">
+                    <div class="cover-sec-title-wrap">
+                        <span class="cover-sec-num">一</span>
+                        <span class="cover-sec-title">解决什么问题？（目标客户 × 两大痛点 × 交付与实效）</span>
+                    </div>
+                    <span class="cover-research-badge">不替代原系统 · <span class="kw-crimson">38～90 万灵活接入</span></span>
+                </div>
+                <div class="cover-sec-grid-3">
+                    <div class="cover-sec-item">
+                        <strong>1. 目标客户与立项方</strong>
+                        公路/高速运营方、交通应急与监管部门，及矿山、管网、水利与重卡保险生态方。
+                    </div>
+                    <div class="cover-sec-item">
+                        <strong>2. 解决两大真痛点</strong>
+                        ① 15+ 年设施台账静态沉睡缺量化排序；② 隐蔽病害灾前“感不出、定性难、拦不住”。
+                    </div>
+                    <div class="cover-sec-item">
+                        <strong>3. 交付形态与量化实效</strong>
+                        驻专网一体机/镜像，筛清 <span class="kw-crimson">1%～3% 高危隐患</span>，实现<span class="kw-crimson">灾前 30 分钟清路</span>（≤10 秒达车端）。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 二、为什么是我们 -->
+            <div class="cover-sec is-teal">
+                <div class="cover-sec-hd">
+                    <div class="cover-sec-title-wrap">
+                        <span class="cover-sec-num">二</span>
+                        <span class="cover-sec-title">为什么是我们？（技术壁垒 × 生态壁垒）</span>
+                    </div>
                     <span class="cover-research-badge">交大为达硬科技联合支撑 · <span class="kw-crimson">原始数据不出域</span></span>
                 </div>
-                <div class="cover-research-sub">
-                    <strong>简要一句：</strong>由参与<strong>花江峡谷大桥、张靖皋长江大桥、亚洲首座深水海油 TLP 平台</strong>三大超级工程的<strong>交大为达</strong>团队与产业生态联合打造，同时构筑“深层硬感测 × 专网 AI”（技术）与“重卡交能 × 多领域基建”（生态）双壁垒。
+                <div class="cover-sec-sub">
+                    <strong>简要一句：</strong>由参与<strong>花江峡谷大桥、张靖皋长江大桥、亚洲首座深水海油 TLP 平台</strong>三大超级工程的<strong>交大为达</strong>团队与产业生态联合打造，构筑“深层感测 × 专网 AI”（技术）与“重卡交能 × 多领域”（生态）双壁垒。
                 </div>
-                <div class="cover-research-grid">
-                    <div class="cover-research-item">
+                <div class="cover-sec-grid-2">
+                    <div class="cover-sec-item">
                         <strong>1. 技术壁垒｜深层光纤硬感测 × 专网底座 AI 规则</strong>
                         交大为达背靠北交大双教育部平台（国标 <strong>GB/T 43256-2023</strong> / <strong>100 余项</strong>专利）及部规划院直报平台实战验证；耦合全国统一 <strong>17 类 42 表 LRS 底座</strong>与防幻觉规则（已实测 11 处室），弥补原静态填报运维方无法企及的光纤机理与因果推演能力，唯一经 <strong>L33 旁路</strong>合规输出预警。
                     </div>
-                    <div class="cover-research-item">
+                    <div class="cover-sec-item">
                         <strong>2. 生态壁垒｜重卡主动安全 × 交能融合 × 高危基建延伸</strong>
                         补齐“司机—车—路”长期缺失的地下隐患路网授权，双向贯通<strong>营运重卡保险降赔（≥15%）</strong>、服务区光储充微网（如 3.7MW+3MWh 站年增效 <strong>30～50 万</strong>）与 V2G 绿电清分闭环，并同源拓展至<strong>地下管网/管廊、煤矿/非煤矿山（L33c）、水利枢纽及园区安责险风险减量生态</strong>。
                     </div>
                 </div>
             </div>
-            <div class="cover-note">
-                <div class="cover-note-hd">
-                    <span class="cover-note-title">三、如何复制推广？｜国标同构跨省复制 × 轻量快批嵌入 × 多行业协同放大</span>
-                    <span class="cover-note-badge">17 类 42 表全国通用 · 市建县用零重复建设 · 1～3个月快批嵌入</span>
+
+            <!-- 三、如何复制推广 -->
+            <div class="cover-sec">
+                <div class="cover-sec-hd">
+                    <div class="cover-sec-title-wrap">
+                        <span class="cover-sec-num">三</span>
+                        <span class="cover-sec-title">如何复制推广？（国标同构跨省复制 × 轻量快批嵌入 × 多行业协同放大）</span>
+                    </div>
+                    <span class="cover-note-badge">17 类 42 表全国通用 · 市建县用零重复建设 · 1～3 个月快批嵌入</span>
                 </div>
-                <div class="cover-note-text">
-                    <strong>首发标准化基座：</strong>全国省市县定期归集的 <span class="kw-crimson">17 类 42 表（LRS 桩号体系）</span> 与 GIS“一张图”精准映射且免重型矢量维护开销，统一统筹 CPMS/CBMS/交调四类业务权责，构成<strong>跨省、跨行业快速复制</strong>的通用内核：
+                <div class="cover-ledger-bar">
+                    <strong>首发统一基座（LRS 映射 GIS 免矢量开销）：</strong>
+                    <span><code>L21–23/L31c</code> 规划路线与农村公路</span>
+                    <span><code>L24–27/L30b</code> 桥隧、地质灾害与工程</span>
+                    <span><code>L26/L28–30a</code> 交调设施与路况评定</span>
+                    <span><code>L30c–L33</code> 资金、机构与应急联动</span>
                 </div>
-                <div class="cover-note-grid">
-                    <div class="cover-note-item">
-                        <div class="cover-note-dept"><span>规划计划 · 农村公路</span><code>L21–23/L31c</code></div>
-                        <div class="cover-note-biz">路线与通达底座</div>
-                        <div>国省干线与农村公路里程桩号</div>
+                <div class="cover-sec-grid-3">
+                    <div class="cover-sec-item is-tint">
+                        <strong>① 纵向跨省复制（国标同构）</strong>
+                        全国省、市、县三级均按“县填→市审→省核→部入库”执行统一主表口径（延至 2028 年），湖北全流程验真的<strong>17套本体与42表引擎</strong>微调扩展列即可跨省标准推广。
                     </div>
-                    <div class="cover-note-item">
-                        <div class="cover-note-dept"><span>工程技术 · 建设管理</span><code>L24–27/L30b</code></div>
-                        <div class="cover-note-biz">桥梁涵隧、地质灾害与工程</div>
-                        <div>桥梁、涵洞、隧道、地质灾害与灾毁</div>
+                    <div class="cover-sec-item is-tint">
+                        <strong>② 轻量快批嵌入（市建县用）</strong>
+                        以<strong>纯软件镜像（形态 B）直连政务云 GPU</strong>，不替代原系统、不增县级硬件，走数转分项/防汛快批 <strong>1～3 个月</strong>落地样板再反向统筹全省。
                     </div>
-                    <div class="cover-note-item">
-                        <div class="cover-note-dept"><span>费收 · 养护管理</span><code>L26/L28–30a</code></div>
-                        <div class="cover-note-biz">运营设施、交调与路况养护</div>
-                        <div>收费站、服务区、交调及路况评定</div>
-                    </div>
-                    <div class="cover-note-item">
-                        <div class="cover-note-dept"><span>财务 · 数据统筹 · 运营应急</span><code>L30c–L33</code></div>
-                        <div class="cover-note-biz">资金资产、管养机构与应急</div>
-                        <div>养护资金、机构人员与应急物资</div>
-                    </div>
-                </div>
-                <div class="cover-note-highlights">
-                    <div class="cover-note-lrs">
-                        <strong>① 纵向跨省复制（国标同构）：</strong>全国省、市、县三级均按“县填→市审→省核→部入库”执行同一国标主表口径（延至 2028 年），湖北已全流程验真的<strong>17套本体与42表引擎</strong>微调扩展列即可跨省标准推广。
-                    </div>
-                    <div class="cover-note-rep">
-                        <strong>② 轻量快批嵌入（市建县用）：</strong>以<strong>纯软件镜像（形态 B）直连政务云 GPU</strong>，不替代原系统、不增县级硬件，走数转分项/防汛快批 <strong>1～3 个月</strong>快速落地样板，再以实效反向统筹全省。
-                    </div>
-                    <div class="cover-note-rep">
-                        <strong>③ 横向扩域放大（多业共赢）：</strong>同源内核复用于<strong>地下管网、煤矿/非煤矿山（L33c）、水利枢纽</strong>；叠加服务区微网（<strong>30～50 万/站·年</strong>）及重卡/安责险风险减量共赢驱动规模扩面。
+                    <div class="cover-sec-item is-tint">
+                        <strong>③ 横向扩域放大（多业共赢）</strong>
+                        同源内核复用于<strong>地下管网、煤矿/非煤矿山（L33c）、水利枢纽</strong>；叠加服务区微网（<strong>30～50 万/站·年</strong>）及重卡/安责险风险减量共赢驱动规模扩面。
                     </div>
                 </div>
             </div>
