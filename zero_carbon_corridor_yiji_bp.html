@@ -599,14 +599,10 @@
             padding: 10px 24px 10px;
             overflow-y: auto;
         }
-        #p02 .slide-bd { gap: 9px; padding: 9px 24px 10px; justify-content: space-between; }
+        #p02 .slide-bd { gap: 11px; padding: 12px 24px 12px; justify-content: space-between; background: #ffffff; }
         .p02-diag-wrap {
             flex: 1;
             min-height: 0;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 9px 13px;
             display: flex;
             flex-direction: column;
             gap: 8px;
@@ -615,114 +611,215 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            padding-bottom: 5px;
-            border-bottom: 1px solid #e2e8f0;
+            gap: 10px;
             flex-shrink: 0;
         }
-        .p02-diag-title { font-size: 12.6px; font-weight: 800; color: #0f2b5b; }
+        .p02-diag-title { font-size: 12.8px; font-weight: 800; color: #0f2b5b; letter-spacing: -0.1px; }
         .p02-diag-sub {
-            font-size: 10.6px; font-weight: 700; color: #334155;
-            background: #ffffff; border: 1px solid #cbd5e1; padding: 2px 9px; border-radius: 999px;
+            font-size: 10.6px; font-weight: 700; color: #0f2b5b;
+            background: #f1f5f9; border: 1px solid #cbd5e1; padding: 3px 11px; border-radius: 999px;
         }
         .p02-flow-grid {
             flex: 1;
             min-height: 0;
             display: grid;
-            grid-template-columns: 1.04fr 30px 1fr 30px 1.06fr;
+            grid-template-columns: 1.08fr 28px 1.04fr 28px 1.08fr;
             align-items: stretch;
         }
         .p02-col {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
             gap: 8px;
             min-height: 0;
         }
         .p02-col-label {
-            font-size: 10.4px;
+            font-size: 10.8px;
             font-weight: 800;
-            color: #475569;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            padding: 2px 8px;
-            background: #eef2f6;
-            border-radius: 4px;
+            color: #0f2b5b;
+            letter-spacing: 0.3px;
+            padding: 3px 10px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px;
             align-self: flex-start;
             flex-shrink: 0;
         }
+        .p02-col-label.is-center {
+            background: #0f2b5b;
+            color: #ffffff;
+            border-color: #0f2b5b;
+            align-self: center;
+        }
         .p02-node {
             flex: 1;
-            background: #ffffff;
+            background: #f8fafc;
             border: 1px solid #cbd5e1;
-            border-left: 3.5px solid #0f2b5b;
-            border-radius: 8px;
-            padding: 8px 11px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 4px;
-            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
-        }
-        .p02-node.is-out { border-left-color: #1e40af; }
-        .p02-node-hd { font-size: 12px; font-weight: 800; color: #0f2b5b; line-height: 1.3; }
-        .p02-node ul { list-style: none; display: flex; flex-direction: column; gap: 3.5px; }
-        .p02-node li { font-size: 11px; color: #334155; line-height: 1.42; }
-        .p02-node li strong { color: #0f172a; }
-        .p02-core {
-            flex: 1;
-            background: linear-gradient(155deg, #0b1f44 0%, #0f2b5b 65%, #163970 100%);
-            color: #ffffff;
-            border-radius: 9px;
-            padding: 10px 12px;
+            border-radius: 10px;
+            padding: 10px 13px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 6px;
-            box-shadow: 0 4px 12px rgba(15, 43, 91, 0.16);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
         }
-        .p02-core-hd { font-size: 13px; font-weight: 800; color: #ffffff; text-align: center; }
-        .p02-core-box {
-            background: rgba(255, 255, 255, 0.11);
-            border: 1px solid rgba(191, 219, 254, 0.28);
+        .p02-node-hd {
+            font-size: 12.2px;
+            font-weight: 800;
+            color: #0f2b5b;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .p02-node-tag {
+            font-size: 9.8px;
+            font-weight: 700;
+            color: #475569;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 1px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .p02-node ul { list-style: none; display: flex; flex-direction: column; gap: 5px; margin: 0; }
+        .p02-node li { font-size: 11.2px; color: #334155; line-height: 1.46; }
+        .p02-node li strong { color: #0f172a; }
+        .p02-sector-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-top: 2px;
+        }
+        .p02-sector-pill {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 3px 4px;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: #0f2b5b;
+        }
+        .p02-mini-kpis {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 2px;
+        }
+        .p02-mini-kpis.cols-2 { grid-template-columns: 1fr 1fr; }
+        .p02-mini-kpi {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
             border-radius: 6px;
-            padding: 6px 9px;
+            padding: 4px 7px;
             text-align: center;
         }
-        .p02-core-box strong { display: block; font-size: 11.4px; color: #ffffff; margin-bottom: 1.5px; }
-        .p02-core-box span { display: block; font-size: 10.2px; color: #dbeafe; line-height: 1.35; }
+        .p02-mini-kpi b { display: block; font-size: 12px; font-weight: 800; color: #0f2b5b; line-height: 1.2; }
+        .p02-mini-kpi span { display: block; font-size: 9.4px; color: #64748b; line-height: 1.2; margin-top: 1px; }
+        .p02-core {
+            flex: 1;
+            background: #f8fafc;
+            border: 1.5px solid #0f2b5b;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 14px rgba(15, 43, 91, 0.08);
+        }
+        .p02-core-hd {
+            background: linear-gradient(135deg, #0b1f44 0%, #0f2b5b 100%);
+            padding: 8px 11px;
+            font-size: 12.6px;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .p02-core-body {
+            flex: 1;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            gap: 4px;
+        }
+        .p02-core-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 2.5px solid #0f2b5b;
+            border-radius: 7px;
+            padding: 8px 10px;
+            text-align: center;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+        }
+        .p02-core-box strong { display: block; font-size: 11.5px; color: #0f2b5b; margin-bottom: 3px; }
+        .p02-core-box span { display: block; font-size: 10.4px; color: #334155; line-height: 1.42; }
+        .p02-coop-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        .p02-coop-stem {
+            width: 1.5px;
+            height: 7px;
+            background: #94a3b8;
+        }
         .p02-coop {
             text-align: center;
             font-size: 10.2px;
-            font-weight: 700;
-            color: #93c5fd;
-            letter-spacing: 0.4px;
+            font-weight: 800;
+            color: #0f2b5b;
+            background: #eef3f9;
+            border: 1px solid #bfdbfe;
+            border-radius: 999px;
+            padding: 2px 11px;
         }
         .p02-gate {
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px dashed rgba(191, 219, 254, 0.45);
-            border-radius: 6px;
-            padding: 5px 8px;
+            background: #eef3f9;
+            border: 1px dashed #64748b;
+            border-radius: 7px;
+            padding: 6px 9px;
             text-align: center;
             font-size: 10.4px;
-            font-weight: 700;
-            color: #f8fafc;
-            line-height: 1.35;
+            color: #1e293b;
+            line-height: 1.38;
         }
+        .p02-gate strong { color: #0f2b5b; }
         .p02-core-foot {
+            background: #f1f5f9;
+            border-top: 1px solid #e2e8f0;
+            padding: 5px 10px;
             text-align: center;
-            font-size: 10px;
-            color: #cbd5e1;
-            border-top: 1px solid rgba(255, 255, 255, 0.16);
-            padding-top: 4px;
+            font-size: 10.2px;
+            font-weight: 700;
+            color: #334155;
+            flex-shrink: 0;
         }
         .p02-arr-col {
             display: flex;
             align-items: center;
             justify-content: center;
-            padding-top: 20px;
+            padding-top: 26px;
         }
-        #p02 .mkt-card { padding: 8px 12px; line-height: 1.4; }
+        #p02 .mkt-strip { gap: 11px; }
+        #p02 .mkt-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #0f2b5b;
+            border-radius: 9px;
+            padding: 8px 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        #p02 .mkt-card.is-accent { background: #f8fafc; border-top-color: #334155; }
+        .mkt-eyebrow { font-size: 10.4px; font-weight: 700; color: #475569; }
+        .mkt-hero-val { font-size: 17px; font-weight: 800; color: #0f2b5b; line-height: 1.2; letter-spacing: -0.2px; }
+        .mkt-desc { font-size: 10.6px; color: #334155; line-height: 1.38; }
         .mkt-strip {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -2390,86 +2487,129 @@
         <div class="slide-bd">
             <div class="p02-diag-wrap">
                 <div class="p02-diag-hd">
-                    <div class="p02-diag-title">逻辑全景：面向基建业主与保险风控方，如何实现深层灾变主动安全并破解“以电养灾”难题</div>
-                    <span class="p02-diag-sub">需求痛点输入 → 【一机】专网安全转化 → 双闭环价值输出</span>
+                    <div class="p02-diag-title">核心逻辑全景：面向基建业主与保险风控方，实现深层灾变主动安全并破解“以电养灾”难题</div>
+                    <span class="p02-diag-sub">痛点输入 → 【一机】专网安全转化 → 双闭环价值输出</span>
                 </div>
                 <div class="p02-flow-grid">
-                    <!-- 左列：两大需求方与三大痛点 -->
+                    <!-- 左列：两大需求方与三大断点 -->
                     <div class="p02-col">
-                        <span class="p02-col-label">① 服务对象与三大核心断点</span>
+                        <span class="p02-col-label">01 · 服务对象与三大断点</span>
                         <div class="p02-node">
-                            <div class="p02-node-hd">基建业主侧｜交通 · 管网 · 矿山 · 水利</div>
+                            <div class="p02-node-hd">
+                                <span>基建业主侧</span>
+                                <span class="p02-node-tag">结构安全底盘</span>
+                            </div>
                             <ul>
-                                <li><strong>断点 1 · 15+ 年台账沉睡：</strong>全国统一 <strong>17 类 42 表（LRS）</strong>重归集轻研判，缺乏高危隐患科学排序。</li>
-                                <li><strong>断点 2 · 深层灾变盲区：</strong>常规巡查与单点阈值漏判“渗流渗透→基底软化→49t 动载→失稳”因果链。</li>
+                                <li><strong>断点 1 · 台账沉睡：</strong>15+ 年 <strong>17 类 42 表（LRS）</strong>重归集轻研判，缺乏高危排序。</li>
+                                <li><strong>断点 2 · 深层盲区：</strong>常规巡查漏判“渗流→基底软化→49t 动载→失稳”因果链。</li>
                             </ul>
+                            <div class="p02-sector-row">
+                                <div class="p02-sector-pill">路桥隧</div>
+                                <div class="p02-sector-pill">地下管网</div>
+                                <div class="p02-sector-pill">煤矿矿山</div>
+                                <div class="p02-sector-pill">水利枢纽</div>
+                            </div>
                         </div>
                         <div class="p02-node">
-                            <div class="p02-node-hd">保险风控与资金侧｜重卡险 · 安责险 · 长期运维</div>
+                            <div class="p02-node-hd">
+                                <span>保险风控与资金侧</span>
+                                <span class="p02-node-tag">风控 × 运维难题</span>
+                            </div>
                             <ul>
-                                <li><strong>断点 3 · 数据不出域 ＋ 缺造血机制：</strong>外网险企缺乏路网与地下隐患依据；业主单靠一次性防灾预算，安全运维难持续。</li>
+                                <li><strong>断点 3 · 数据不出域 ＋ 缺持续资金：</strong>外网险企进不去专网拿不到深层依据；业主仅靠单次预算，“以电养灾”闭环未打通。</li>
                             </ul>
+                            <div class="p02-mini-kpis cols-2">
+                                <div class="p02-mini-kpi"><b>外网险企侧</b><span>缺乏路网本体与深层隐患授权</span></div>
+                                <div class="p02-mini-kpi"><b>业主运维侧</b><span>缺“以电养灾”持续自造血收入</span></div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- 箭头 1：合并输入 -->
+                    <!-- 平滑贝塞尔连接线 1 -->
                     <div class="p02-arr-col">
-                        <svg viewBox="0 0 30 220" width="100%" height="210" preserveAspectRatio="none">
-                            <path d="M 2 55 L 15 55 L 15 104 L 26 104" fill="none" stroke="#0f2b5b" stroke-width="2"/>
-                            <path d="M 2 165 L 15 165 L 15 116 L 26 116" fill="none" stroke="#0f2b5b" stroke-width="2"/>
-                            <polygon points="22,100 29,104 22,108" fill="#0f2b5b"/>
-                            <polygon points="22,112 29,116 22,120" fill="#0f2b5b"/>
+                        <svg viewBox="0 0 28 240" width="100%" height="230" preserveAspectRatio="none">
+                            <circle cx="2" cy="58" r="2.2" fill="#64748b"/>
+                            <circle cx="2" cy="182" r="2.2" fill="#64748b"/>
+                            <path d="M 3 58 C 15 58 13 114 25 114" fill="none" stroke="#64748b" stroke-width="1.8"/>
+                            <path d="M 3 182 C 15 182 13 126 25 126" fill="none" stroke="#64748b" stroke-width="1.8"/>
+                            <polygon points="21,110 27,114 21,118" fill="#0f2b5b"/>
+                            <polygon points="21,122 27,126 21,130" fill="#0f2b5b"/>
                         </svg>
                     </div>
 
-                    <!-- 中列：【一机】专网核心转化 -->
+                    <!-- 中列：【一机】专网安全旁路转化 -->
                     <div class="p02-col">
-                        <span class="p02-col-label" style="background:#dbeafe; color:#0f2b5b;">② 【一机】专网安全旁路转化</span>
+                        <span class="p02-col-label is-center">02 · 【一机】专网安全旁路转化</span>
                         <div class="p02-core">
                             <div class="p02-core-hd"><span class="hero-crimson-chip">【一机】</span> 基础设施深层灾变AI研判一体机</div>
-                            <div class="p02-core-box">
-                                <strong>专网 AI 引擎（17 类 42 表 LRS 底座 × 14B 模型）</strong>
-                                <span>17 套国标本体防幻觉（11 处室实测），秒级台账核查与因果定性</span>
-                            </div>
-                            <div class="p02-coop">⇅ 相互配合 · 软硬协同 ⇅</div>
-                            <div class="p02-core-box">
-                                <strong>交大为达 · 阵列光纤与光电传感</strong>
-                                <span>重点高危断面微应变深层真值（国标 GB/T 43256-2023，100+ 专利）</span>
-                            </div>
-                            <div class="p02-gate">
-                                <strong>L33 安全隔离网闸旁路｜原始数据不出域</strong><br>
-                                仅输出几十字节脱敏避险指令、风险分级凭据与微网负荷预测
+                            <div class="p02-core-body">
+                                <div class="p02-core-box">
+                                    <strong>专网 AI 引擎（17 类 42 表 LRS × 14B 模型）</strong>
+                                    <span>17 套国标本体防幻觉推理（11 处室实测），1～2 秒输出台账核查与因果定性</span>
+                                </div>
+                                <div class="p02-coop-wrap">
+                                    <div class="p02-coop-stem"></div>
+                                    <div class="p02-coop">⇅ 相互配合 · 软硬协同 ⇅</div>
+                                    <div class="p02-coop-stem"></div>
+                                </div>
+                                <div class="p02-core-box">
+                                    <strong>交大为达 · 阵列光纤与光电传感</strong>
+                                    <span>高危断面微应变物理真值 · 国标 GB/T 43256-2023（100+ 发明专利）</span>
+                                </div>
+                                <div class="p02-coop-wrap">
+                                    <div class="p02-coop-stem"></div>
+                                </div>
+                                <div class="p02-gate">
+                                    <strong>L33 安全隔离网闸旁路｜原始数据不出域</strong><br>
+                                    仅输出几十字节脱敏避险指令、风险减量凭据与微网负荷预测
+                                </div>
                             </div>
                             <div class="p02-core-foot">封道 0% · 免基建改造启动 · 不替代既有系统</div>
                         </div>
                     </div>
 
-                    <!-- 箭头 2：分流输出 -->
+                    <!-- 平滑贝塞尔连接线 2 -->
                     <div class="p02-arr-col">
-                        <svg viewBox="0 0 30 220" width="100%" height="210" preserveAspectRatio="none">
-                            <path d="M 2 104 L 14 104 L 14 55 L 26 55" fill="none" stroke="#0f2b5b" stroke-width="2"/>
-                            <path d="M 2 116 L 14 116 L 14 165 L 26 165" fill="none" stroke="#0f2b5b" stroke-width="2"/>
-                            <polygon points="22,51 29,55 22,59" fill="#0f2b5b"/>
-                            <polygon points="22,161 29,165 22,169" fill="#0f2b5b"/>
+                        <svg viewBox="0 0 28 240" width="100%" height="230" preserveAspectRatio="none">
+                            <circle cx="2" cy="114" r="2.2" fill="#0f2b5b"/>
+                            <circle cx="2" cy="126" r="2.2" fill="#0f2b5b"/>
+                            <path d="M 3 114 C 14 114 13 58 25 58" fill="none" stroke="#64748b" stroke-width="1.8"/>
+                            <path d="M 3 126 C 14 126 13 182 25 182" fill="none" stroke="#64748b" stroke-width="1.8"/>
+                            <polygon points="21,54 27,58 21,62" fill="#0f2b5b"/>
+                            <polygon points="21,178 27,182 21,186" fill="#0f2b5b"/>
                         </svg>
                     </div>
 
                     <!-- 右列：两大价值闭环 -->
                     <div class="p02-col">
-                        <span class="p02-col-label">③ 两大价值闭环落地</span>
-                        <div class="p02-node is-out">
-                            <div class="p02-node-hd">闭环 A｜实现深层灾变主动安全</div>
+                        <span class="p02-col-label">03 · 两大价值闭环落地</span>
+                        <div class="p02-node">
+                            <div class="p02-node-hd">
+                                <span>闭环 A｜实现深层灾变主动安全</span>
+                                <span class="p02-node-tag">常态 ＋ 应急</span>
+                            </div>
                             <ul>
-                                <li><strong>常态精准排查：</strong>全量盘活 42 表台账，筛出 <strong>1%～3% 高危桩号</strong>（覆盖路桥隧、管网、矿山 L33c、水利）。</li>
-                                <li><strong>灾前清路零伤亡：</strong>灾前 <strong>≥30 分钟</strong>因果研判，<strong>≤10 秒</strong>触达高德/百度车端分流。</li>
+                                <li><strong>全量筛查 ＋ 事前清路：</strong>盘活 42 表台账精准排序，极端工况直达高德/百度车端分流。</li>
+                                <li><strong>全域兼容扩展：</strong>同源内核无缝复用交通、管网、矿山（L33c）与水利隐患防护。</li>
                             </ul>
+                            <div class="p02-mini-kpis">
+                                <div class="p02-mini-kpi"><b>1%～3%</b><span>高危桩号筛出</span></div>
+                                <div class="p02-mini-kpi"><b>≥30 分钟</b><span>灾前因果研判</span></div>
+                                <div class="p02-mini-kpi"><b>≤10 秒</b><span>网闸直达车端</span></div>
+                            </div>
                         </div>
-                        <div class="p02-node is-out">
-                            <div class="p02-node-hd">闭环 B｜破解“以电养灾”资金闭环难题</div>
+                        <div class="p02-node">
+                            <div class="p02-node-hd">
+                                <span>闭环 B｜破解“以电养灾”资金闭环</span>
+                                <span class="p02-node-tag">造血 ＋ 减赔</span>
+                            </div>
                             <ul>
-                                <li><strong>“以电养灾”造血：</strong>提前 30 分预测重卡充换电负荷，服务区微网单站年增 <strong>30～50 万</strong>反哺防灾运维。</li>
-                                <li><strong>保险风控降赔：</strong>输出可追溯减灾凭据，支撑重卡险与安责险<strong>降赔 ≥15%</strong> 持续分成。</li>
+                                <li><strong>微网造血 ＋ 保险降赔：</strong>提前 30 分预测重卡充换电负荷削峰增效反哺运维，输出减灾凭据支撑重卡/安责险分成。</li>
                             </ul>
+                            <div class="p02-mini-kpis cols-2">
+                                <div class="p02-mini-kpi"><b>30～50 万/站·年</b><span>服务区微网增效反哺</span></div>
+                                <div class="p02-mini-kpi"><b>降赔 ≥15%</b><span>重卡险与安责险分成</span></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2477,16 +2617,19 @@
 
             <div class="mkt-strip">
                 <div class="mkt-card">
-                    <div class="mkt-val">约 1,200 亿元｜总目标市场（结构安全底盘）</div>
-                    援引交大为达测算（<em>不含交能融合</em>）：覆盖全国高速、跨海大桥、铁路隧道、水利大坝及高危矿山井巷维护与安责险总量。
+                    <div class="mkt-eyebrow">总目标市场（结构安全底盘 · 不含交能融合）</div>
+                    <div class="mkt-hero-val">约 1,200 亿元</div>
+                    <div class="mkt-desc">援引交大为达测算：覆盖全国高速、跨海大桥、铁隧、水利大坝及高危矿山井巷维护与安责险总量。</div>
                 </div>
                 <div class="mkt-card">
-                    <div class="mkt-val">约 350 亿元｜可服务细分市场（重点工程）</div>
-                    聚焦骨干交通网、省级重点水利枢纽及高危地下开采与管网工程的深层感知、台账治理与灾变研判数据服务。
+                    <div class="mkt-eyebrow">可服务细分市场（重点工程）</div>
+                    <div class="mkt-hero-val">约 350 亿元</div>
+                    <div class="mkt-desc">聚焦骨干交通网、省级重点水利枢纽及高危地下开采与管网工程深层感知、台账治理与灾变研判服务。</div>
                 </div>
                 <div class="mkt-card is-accent">
-                    <div class="mkt-val">“以电养灾”与保险增量｜破解资金闭环的第二曲线</div>
-                    上述底盘外另行叠加：服务区微网单站年增效 <strong>30～50 万</strong>（30 对站年增 <strong>1,000～1,500 万</strong>）＋ 重卡与安责险降赔分成（<strong>≥15%</strong>）。
+                    <div class="mkt-eyebrow">“以电养灾”与保险增量（第二成长曲线）</div>
+                    <div class="mkt-hero-val">30–50 万/站 ＋ 降赔 ≥15%</div>
+                    <div class="mkt-desc">上述底盘外叠加：30 对服务区微网年增 <strong>1,000～1,500 万</strong>反哺防灾 ＋ 营运重卡与安责险风控降赔分成。</div>
                 </div>
             </div>
         </div>
