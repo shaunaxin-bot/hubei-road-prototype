@@ -599,21 +599,130 @@
             padding: 10px 24px 10px;
             overflow-y: auto;
         }
-        #p02 .slide-bd { gap: 10px; padding: 11px 24px 11px; justify-content: space-between; }
-        #p02 .grid-3 { flex: 0 0 auto; align-items: stretch; gap: 10px; }
-        #p02 .card-soft {
-            background: #ffffff;
+        #p02 .slide-bd { gap: 9px; padding: 9px 24px 10px; justify-content: space-between; }
+        .p02-diag-wrap {
+            flex: 1;
+            min-height: 0;
+            background: #f8fafc;
             border: 1px solid #cbd5e1;
-            border-left: 4px solid #0f2b5b;
-            padding: 12px 14px;
+            border-radius: 10px;
+            padding: 9px 13px;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            gap: 8px;
         }
-        #p02 ul.clean { gap: 6px; margin-top: 3px; }
-        #p02 ul.clean li { font-size: 11.5px; line-height: 1.46; }
-        #p02 .kpi-tile { padding: 8px 11px; gap: 2px; }
-        #p02 .mkt-card { padding: 9px 13px; line-height: 1.44; }
+        .p02-diag-hd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+        .p02-diag-title { font-size: 12.6px; font-weight: 800; color: #0f2b5b; }
+        .p02-diag-sub {
+            font-size: 10.6px; font-weight: 700; color: #334155;
+            background: #ffffff; border: 1px solid #cbd5e1; padding: 2px 9px; border-radius: 999px;
+        }
+        .p02-flow-grid {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1.04fr 30px 1fr 30px 1.06fr;
+            align-items: stretch;
+        }
+        .p02-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            min-height: 0;
+        }
+        .p02-col-label {
+            font-size: 10.4px;
+            font-weight: 800;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 2px 8px;
+            background: #eef2f6;
+            border-radius: 4px;
+            align-self: flex-start;
+            flex-shrink: 0;
+        }
+        .p02-node {
+            flex: 1;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 3.5px solid #0f2b5b;
+            border-radius: 8px;
+            padding: 8px 11px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+        }
+        .p02-node.is-out { border-left-color: #1e40af; }
+        .p02-node-hd { font-size: 12px; font-weight: 800; color: #0f2b5b; line-height: 1.3; }
+        .p02-node ul { list-style: none; display: flex; flex-direction: column; gap: 3.5px; }
+        .p02-node li { font-size: 11px; color: #334155; line-height: 1.42; }
+        .p02-node li strong { color: #0f172a; }
+        .p02-core {
+            flex: 1;
+            background: linear-gradient(155deg, #0b1f44 0%, #0f2b5b 65%, #163970 100%);
+            color: #ffffff;
+            border-radius: 9px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(15, 43, 91, 0.16);
+        }
+        .p02-core-hd { font-size: 13px; font-weight: 800; color: #ffffff; text-align: center; }
+        .p02-core-box {
+            background: rgba(255, 255, 255, 0.11);
+            border: 1px solid rgba(191, 219, 254, 0.28);
+            border-radius: 6px;
+            padding: 6px 9px;
+            text-align: center;
+        }
+        .p02-core-box strong { display: block; font-size: 11.4px; color: #ffffff; margin-bottom: 1.5px; }
+        .p02-core-box span { display: block; font-size: 10.2px; color: #dbeafe; line-height: 1.35; }
+        .p02-coop {
+            text-align: center;
+            font-size: 10.2px;
+            font-weight: 700;
+            color: #93c5fd;
+            letter-spacing: 0.4px;
+        }
+        .p02-gate {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px dashed rgba(191, 219, 254, 0.45);
+            border-radius: 6px;
+            padding: 5px 8px;
+            text-align: center;
+            font-size: 10.4px;
+            font-weight: 700;
+            color: #f8fafc;
+            line-height: 1.35;
+        }
+        .p02-core-foot {
+            text-align: center;
+            font-size: 10px;
+            color: #cbd5e1;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            padding-top: 4px;
+        }
+        .p02-arr-col {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 20px;
+        }
+        #p02 .mkt-card { padding: 8px 12px; line-height: 1.4; }
         .mkt-strip {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -2279,51 +2388,93 @@
             <span class="slide-tag">结构安全底盘 1,200 亿 ＋ “以电养灾”第二曲线</span>
         </div>
         <div class="slide-bd">
-            <div class="grid-3">
-                <div class="card-soft">
-                    <div class="card-title"><span class="num-chip">1</span>15+ 年基础设施资产台账<span class="kw-crimson">“重归集、轻研判”</span></div>
-                    <ul class="clean">
-                        <li>行业按<strong>全国统一国标（<span class="kw-crimson">17 类 42 表</span>基础设施资产台账）</strong>连续归集设施数据，却长期停留在档案归集层面，未转化为科学养护与隐患排查依据。</li>
-                        <li><strong>为何成为理想基座：</strong>采用 <strong>LRS 线性参照与桩号体系</strong>，可精准映射 <strong>GIS“一张图”</strong>而无重型矢量开销，天然统筹 <strong>CPMS / CBMS / 交调</strong>业务逻辑。</li>
-                    </ul>
+            <div class="p02-diag-wrap">
+                <div class="p02-diag-hd">
+                    <div class="p02-diag-title">逻辑全景：面向基建业主与保险风控方，如何实现深层灾变主动安全并破解“以电养灾”难题</div>
+                    <span class="p02-diag-sub">需求痛点输入 → 【一机】专网安全转化 → 双闭环价值输出</span>
                 </div>
-                <div class="card-soft">
-                    <div class="card-title"><span class="num-chip">2</span>结构安全监测与防灾缺少<span class="kw-crimson">“全链条研判依据”</span></div>
-                    <ul class="clean">
-                        <li>以梅大高速塌方复盘为例：灾前<span class="kw-crimson">连续 14 天强降水（628.2mm，常年 3.75 倍）</span>，常规巡查偏重地表，未结合残坡积层与 1～3 年定检档案研判基底软化。</li>
-                        <li>行业缺少的是<strong>深层阵列光纤感测机理＋“建管养”台账＋现场动载</strong>协同因果链——单点阈值难识别<strong>“地下水位骤升→基底浮托软化→重载叠加→失稳滑动”</strong>深层灾变机理。</li>
-                    </ul>
-                </div>
-                <div class="card-soft">
-                    <div class="card-title"><span class="num-chip">3</span>保险风控缺内网依据，安全运维缺<span class="kw-crimson">“以电养灾”闭环</span></div>
-                    <ul class="clean">
-                        <li>保险风控与重卡安全（司机—车—路）受限于专网边界，<span class="kw-crimson">缺乏路网本体与深层隐患公共授权</span>；基建业主单靠一次性防灾预算，长期运维难以为继。</li>
-                        <li><strong>生态壁垒：</strong>外部车企、保险进不去内网；驻专网<span class="kw-crimson">【一机】</span>在<span class="kw-crimson">原始数据不出域</span>下输出脱敏避险与降赔凭证（重卡/安责险降赔 <strong>≥15%</strong>），并联动服务区微网实现<strong>“以电养灾”</strong>。</li>
-                    </ul>
+                <div class="p02-flow-grid">
+                    <!-- 左列：两大需求方与三大痛点 -->
+                    <div class="p02-col">
+                        <span class="p02-col-label">① 服务对象与三大核心断点</span>
+                        <div class="p02-node">
+                            <div class="p02-node-hd">基建业主侧｜交通 · 管网 · 矿山 · 水利</div>
+                            <ul>
+                                <li><strong>断点 1 · 15+ 年台账沉睡：</strong>全国统一 <strong>17 类 42 表（LRS）</strong>重归集轻研判，缺乏高危隐患科学排序。</li>
+                                <li><strong>断点 2 · 深层灾变盲区：</strong>常规巡查与单点阈值漏判“渗流渗透→基底软化→49t 动载→失稳”因果链。</li>
+                            </ul>
+                        </div>
+                        <div class="p02-node">
+                            <div class="p02-node-hd">保险风控与资金侧｜重卡险 · 安责险 · 长期运维</div>
+                            <ul>
+                                <li><strong>断点 3 · 数据不出域 ＋ 缺造血机制：</strong>外网险企缺乏路网与地下隐患依据；业主单靠一次性防灾预算，安全运维难持续。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 箭头 1：合并输入 -->
+                    <div class="p02-arr-col">
+                        <svg viewBox="0 0 30 220" width="100%" height="210" preserveAspectRatio="none">
+                            <path d="M 2 55 L 15 55 L 15 104 L 26 104" fill="none" stroke="#0f2b5b" stroke-width="2"/>
+                            <path d="M 2 165 L 15 165 L 15 116 L 26 116" fill="none" stroke="#0f2b5b" stroke-width="2"/>
+                            <polygon points="22,100 29,104 22,108" fill="#0f2b5b"/>
+                            <polygon points="22,112 29,116 22,120" fill="#0f2b5b"/>
+                        </svg>
+                    </div>
+
+                    <!-- 中列：【一机】专网核心转化 -->
+                    <div class="p02-col">
+                        <span class="p02-col-label" style="background:#dbeafe; color:#0f2b5b;">② 【一机】专网安全旁路转化</span>
+                        <div class="p02-core">
+                            <div class="p02-core-hd"><span class="hero-crimson-chip">【一机】</span> 基础设施深层灾变AI研判一体机</div>
+                            <div class="p02-core-box">
+                                <strong>专网 AI 引擎（17 类 42 表 LRS 底座 × 14B 模型）</strong>
+                                <span>17 套国标本体防幻觉（11 处室实测），秒级台账核查与因果定性</span>
+                            </div>
+                            <div class="p02-coop">⇅ 相互配合 · 软硬协同 ⇅</div>
+                            <div class="p02-core-box">
+                                <strong>交大为达 · 阵列光纤与光电传感</strong>
+                                <span>重点高危断面微应变深层真值（国标 GB/T 43256-2023，100+ 专利）</span>
+                            </div>
+                            <div class="p02-gate">
+                                <strong>L33 安全隔离网闸旁路｜原始数据不出域</strong><br>
+                                仅输出几十字节脱敏避险指令、风险分级凭据与微网负荷预测
+                            </div>
+                            <div class="p02-core-foot">封道 0% · 免基建改造启动 · 不替代既有系统</div>
+                        </div>
+                    </div>
+
+                    <!-- 箭头 2：分流输出 -->
+                    <div class="p02-arr-col">
+                        <svg viewBox="0 0 30 220" width="100%" height="210" preserveAspectRatio="none">
+                            <path d="M 2 104 L 14 104 L 14 55 L 26 55" fill="none" stroke="#0f2b5b" stroke-width="2"/>
+                            <path d="M 2 116 L 14 116 L 14 165 L 26 165" fill="none" stroke="#0f2b5b" stroke-width="2"/>
+                            <polygon points="22,51 29,55 22,59" fill="#0f2b5b"/>
+                            <polygon points="22,161 29,165 22,169" fill="#0f2b5b"/>
+                        </svg>
+                    </div>
+
+                    <!-- 右列：两大价值闭环 -->
+                    <div class="p02-col">
+                        <span class="p02-col-label">③ 两大价值闭环落地</span>
+                        <div class="p02-node is-out">
+                            <div class="p02-node-hd">闭环 A｜实现深层灾变主动安全</div>
+                            <ul>
+                                <li><strong>常态精准排查：</strong>全量盘活 42 表台账，筛出 <strong>1%～3% 高危桩号</strong>（覆盖路桥隧、管网、矿山 L33c、水利）。</li>
+                                <li><strong>灾前清路零伤亡：</strong>灾前 <strong>≥30 分钟</strong>因果研判，<strong>≤10 秒</strong>触达高德/百度车端分流。</li>
+                            </ul>
+                        </div>
+                        <div class="p02-node is-out">
+                            <div class="p02-node-hd">闭环 B｜破解“以电养灾”资金闭环难题</div>
+                            <ul>
+                                <li><strong>“以电养灾”造血：</strong>提前 30 分预测重卡充换电负荷，服务区微网单站年增 <strong>30～50 万</strong>反哺防灾运维。</li>
+                                <li><strong>保险风控降赔：</strong>输出可追溯减灾凭据，支撑重卡险与安责险<strong>降赔 ≥15%</strong> 持续分成。</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="kpi-strip-4">
-                <div class="kpi-tile">
-                    <div class="kpi-num">交通 · 路桥隧</div>
-                    <div class="kpi-lbl">高填方暗涵 / 长大桥隧边坡</div>
-                    <div class="kpi-sub">17 类 42 表直接盘活 ＋ 重卡灾前 30 分钟清路</div>
-                </div>
-                <div class="kpi-tile is-teal">
-                    <div class="kpi-num">城市 · 地下管网</div>
-                    <div class="kpi-lbl">综合管廊 / 供水燃气热力网</div>
-                    <div class="kpi-sub">LRS 桩号对齐防盲挖渗漏 ＋ 安责险风险减量</div>
-                </div>
-                <div class="kpi-tile is-teal">
-                    <div class="kpi-num">能源 · 煤矿矿山</div>
-                    <div class="kpi-lbl">采空区 / 深部井巷 / 尾矿库</div>
-                    <div class="kpi-sub">阵列光纤深层微应变监测 ＋ L33c 应急闭环</div>
-                </div>
-                <div class="kpi-tile is-red">
-                    <div class="kpi-num">水利 · 枢纽大坝</div>
-                    <div class="kpi-lbl">堤坝渗流 / 库区滑坡风险</div>
-                    <div class="kpi-sub">水位骤升渗流耦合定性 ＋ 汛前主动避险分流</div>
-                </div>
-            </div>
+
             <div class="mkt-strip">
                 <div class="mkt-card">
                     <div class="mkt-val">约 1,200 亿元｜总目标市场（结构安全底盘）</div>
@@ -2337,10 +2488,6 @@
                     <div class="mkt-val">“以电养灾”与保险增量｜破解资金闭环的第二曲线</div>
                     上述底盘外另行叠加：服务区微网单站年增效 <strong>30～50 万</strong>（30 对站年增 <strong>1,000～1,500 万</strong>）＋ 重卡与安责险降赔分成（<strong>≥15%</strong>）。
                 </div>
-            </div>
-            <div class="callout-bar">
-                <div><span class="hero-crimson-chip">【一机】核心定位</span> 以<strong>17 类 42 表 LRS 资产台账</strong>为底座，协同<strong>阵列光纤</strong>与专网 AI，<span class="hero-crimson-chip">原始数据不出域</span>，贯通<strong>台账＋感测＋导航（<span class="hero-crimson-chip">≤10秒</span>）＋服务区微网</strong>。</div>
-                <span class="hero-crimson-chip" style="white-space:nowrap;">封道 0% · 免基建改造启动</span>
             </div>
         </div>
     </section>
