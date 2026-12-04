@@ -128,9 +128,9 @@
         .slide {
             background: #ffffff;
             border-radius: 12px;
-            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.075), 0 1px 3px rgba(15, 23, 42, 0.04);
             overflow: hidden;
-            border: 1px solid rgba(15, 23, 42, 0.07);
+            border: 1px solid rgba(203, 213, 225, 0.85);
             scroll-margin-top: 56px;
             display: flex;
             flex-direction: column;
@@ -148,14 +148,14 @@
             gap: 0;
         }
         .cover-hero-band {
-            background: linear-gradient(135deg, #0b1f44 0%, #0f2b5b 62%, #173a72 100%);
+            background: radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.24) 0%, transparent 48%), linear-gradient(135deg, #091836 0%, #0f2b5b 56%, #183d78 100%);
             color: #ffffff;
             padding: 11px 28px 10px;
             display: flex;
             flex-direction: column;
             gap: 5px;
             flex-shrink: 0;
-            border-bottom: 3px solid #1e40af;
+            border-bottom: 3px solid #2563eb;
         }
         .cover-meta {
             display: flex;
@@ -200,14 +200,16 @@
         .cover-slogan {
             display: inline-block;
             align-self: flex-start;
-            background: rgba(255, 255, 255, 0.11);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #f1f5f9;
-            padding: 3px 11px;
+            background: linear-gradient(90deg, rgba(153, 27, 27, 0.34) 0%, rgba(255, 255, 255, 0.12) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.30);
+            border-left: 4px solid #ef4444;
+            color: #f8fafc;
+            padding: 3px 12px;
             border-radius: 5px;
             font-size: 12.2px;
             font-weight: 700;
             margin-bottom: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
         }
         .cover-body {
             flex: 1;
@@ -228,8 +230,11 @@
             display: flex;
             flex-direction: column;
             gap: 5px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
         }
-        .cover-sec.is-teal { border-left-color: #0f4c81; }
+        .cover-sec.is-teal { border-left-color: #0f766e; }
+        .cover-sec.is-teal .cover-sec-num { background: #0f766e; }
+        .cover-sec.is-teal .cover-sec-title { color: #0f766e; }
         .cover-sec-hd {
             display: flex;
             align-items: center;
@@ -563,7 +568,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 8.5px 24px;
-            background: #f8fafc;
+            background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
             border-bottom: 2px solid #0f2b5b;
             flex-shrink: 0;
         }
@@ -573,13 +578,14 @@
             gap: 10px;
         }
         .page-badge {
-            background: #0f2b5b;
+            background: linear-gradient(135deg, #0f2b5b 0%, #1d4ed8 100%);
             color: #ffffff;
             font-size: 11px;
             font-weight: 800;
             padding: 3px 8px;
             border-radius: 5px;
             letter-spacing: 0.5px;
+            box-shadow: 0 2px 6px rgba(15, 43, 91, 0.22);
         }
         .slide-title {
             font-size: 15.5px;
@@ -590,8 +596,8 @@
             font-size: 11px;
             font-weight: 700;
             color: #0f2b5b;
-            background: #eef3f9;
-            border: 1px solid #cbd5e1;
+            background: linear-gradient(180deg, #f8fbff 0%, #eaf2fc 100%);
+            border: 1px solid #bfdbfe;
             padding: 3px 9px;
             border-radius: 999px;
         }
@@ -624,7 +630,7 @@
             flex-shrink: 0;
         }
         .mkt-card {
-            background: #f8fafc;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
             border: 1px solid #cbd5e1;
             border-top: 3px solid #0f2b5b;
             border-radius: 7px;
@@ -632,8 +638,9 @@
             font-size: 11px;
             color: #334155;
             line-height: 1.4;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
-        .mkt-card.is-accent { border-top-color: #991b1b; background: #fffafa; }
+        .mkt-card.is-accent { border-top-color: #991b1b; border-color: #fecaca; background: linear-gradient(180deg, #fffafa 0%, #fff1f2 100%); }
         .mkt-val { font-size: 13.5px; font-weight: 800; color: #0f2b5b; margin-bottom: 2px; }
         .mkt-card.is-accent .mkt-val { color: #991b1b; }
 
@@ -732,31 +739,35 @@
             padding: 13px 15px;
         }
         .card-soft {
-            background: #f8fafc;
+            background: #ffffff;
             border: 1px solid var(--line);
             border-radius: 9px;
             padding: 13px 15px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
         }
         .card-emerald {
-            background: #f4f8ff;
-            border: 1px solid #bfdbfe;
-            border-left: 4px solid #0f2b5b;
+            background: linear-gradient(180deg, #f6fcfa 0%, #effaf6 100%);
+            border: 1px solid #a7f3d0;
+            border-left: 4px solid #0f766e;
             border-radius: 9px;
             padding: 13px 15px;
+            box-shadow: 0 2px 8px rgba(15, 118, 110, 0.05);
         }
         .card-amber {
-            background: #f4f8ff;
-            border: 1px solid #bfdbfe;
-            border-left: 4px solid #0f2b5b;
+            background: linear-gradient(180deg, #fffdf7 0%, #fef8ec 100%);
+            border: 1px solid #fde68a;
+            border-left: 4px solid #b45309;
             border-radius: 9px;
             padding: 13px 15px;
+            box-shadow: 0 2px 8px rgba(180, 83, 9, 0.05);
         }
         .card-blue {
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
+            background: linear-gradient(180deg, #f8fbff 0%, #f1f6fe 100%);
+            border: 1px solid #bfdbfe;
             border-left: 4px solid #1e40af;
             border-radius: 9px;
             padding: 13px 15px;
+            box-shadow: 0 2px 8px rgba(30, 64, 175, 0.045);
         }
         .card-dark {
             background: linear-gradient(135deg, #0b1f44 0%, #0f2b5b 100%);
@@ -812,7 +823,7 @@
             margin-top: 0;
         }
         table.bp-table th {
-            background: #0f2b5b;
+            background: linear-gradient(180deg, #15356d 0%, #0f2b5b 100%);
             color: #ffffff;
             text-align: left;
             padding: 7px 10px;
@@ -861,12 +872,13 @@
             margin-top: 10px;
         }
         .flow-step {
-            background: #f8fafc;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
             border: 1px solid var(--line);
             border-top: 3px solid #0f2b5b;
             border-radius: 8px;
             padding: 10px 12px;
             position: relative;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
         .flow-time {
             font-size: 11px;
@@ -893,6 +905,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            box-shadow: 0 4px 12px rgba(15, 43, 91, 0.16);
         }
         .callout-bar strong { color: #93c5fd; }
 
@@ -2109,16 +2122,16 @@
                 </div>
                 <div class="cover-sec-grid-3">
                     <div class="cover-sec-item">
-                        <strong>1. 目标客户与立项方</strong>
-                        公路/高速运营方、交通应急与监管部门，及矿山、管网、水利与重卡保险生态方。
+                        <strong>1. 服务对象（双侧协同）</strong>
+                        面向<strong>交通、管网、矿山、水利</strong>等基建业主，以及<strong>重卡险、安责险</strong>保险风控方。
                     </div>
                     <div class="cover-sec-item">
-                        <strong>2. 解决两大真痛点</strong>
-                        ① 15+ 年基础设施资产台账沉睡缺量化排序；② 深层灾变灾前“感不出、定性难、拦不住”。
+                        <strong>2. 破解两大核心难题</strong>
+                        ① 深层灾变<strong>主动安全</strong>难（15+年台账沉睡、灾前难定性）；② 安全投入缺造血、<strong>“以电养灾”</strong>资金难闭环。
                     </div>
                     <div class="cover-sec-item">
                         <strong>3. 交付形态与量化实效</strong>
-                        驻专网一体机/镜像，筛清 <span class="kw-crimson">1%～3% 高危隐患</span>，实现<span class="kw-crimson">灾前 30 分钟清路</span>（≤10 秒达车端）。
+                        专网部署一体机/镜像，筛清 <span class="kw-crimson">1%～3% 高危隐患</span>，实现<span class="kw-crimson">灾前 30 分钟清路</span>（≤10秒达车端）与微网/保险长效反哺。
                     </div>
                 </div>
             </div>
@@ -2133,16 +2146,16 @@
                     <span class="cover-research-badge">交大为达硬科技联合支撑 · <span class="kw-crimson">原始数据不出域</span></span>
                 </div>
                 <div class="cover-sec-sub">
-                    <strong>简要一句：</strong>由参与<strong>花江峡谷大桥、张靖皋长江大桥、亚洲首座深水海油 TLP 平台</strong>三大超级工程的<strong>交大为达</strong>团队与产业生态联合打造，构筑“阵列光纤 × 专网 AI 相互配合”（技术）与“重卡交能 × 多领域”（生态）双壁垒。
+                    <strong>简要一句：</strong>以<strong>深层灾变主动安全</strong>为入口、以<strong>“以电养灾”</strong>破局资金闭环——由参与<strong>花江峡谷大桥、张靖皋长江大桥、亚洲首座深水海油 TLP 平台</strong>的<strong>交大为达</strong>团队联合打造。
                 </div>
                 <div class="cover-sec-grid-2">
                     <div class="cover-sec-item">
-                        <strong>1. 技术壁垒｜阵列光纤硬感测 × 专网 AI 底座相互配合</strong>
-                        交大为达背靠北交大双教育部平台（国标 <strong>GB/T 43256-2023</strong> / <strong>100 余项</strong>专利）及部规划院直报平台实证；与全国统一 <strong>17 类 42 表 LRS 底座</strong>防幻觉规则（11 处室实测）<strong>相互配合</strong>，弥补原填报运维方盲区，唯一经 <strong>L33 旁路</strong>合规预警。
+                        <strong>1. 主动安全壁垒｜阵列光纤 × 专网 AI 相互配合</strong>
+                        交大为达背靠北交大双教育部平台（国标 <strong>GB/T 43256-2023</strong> / <strong>100 余项</strong>专利）提供深层物理真值；与全国统一 <strong>17 类 42 表 LRS 底座</strong>防幻觉规则（11 处室实测）<strong>相互配合</strong>，原始数据不出域，经 <strong>L33 旁路</strong>合规预警。
                     </div>
                     <div class="cover-sec-item">
-                        <strong>2. 生态壁垒｜重卡主动安全 × 交能融合 × 高危基建延伸</strong>
-                        补齐“司机—车—路”长期缺失的地下隐患路网授权，双向贯通<strong>营运重卡保险降赔（≥15%）</strong>、服务区光储充微网（如 3.7MW+3MWh 站年增效 <strong>30～50 万</strong>）与 V2G 绿电清分闭环，并同源拓展至<strong>地下管网/管廊、煤矿/非煤矿山（L33c）、水利枢纽及园区安责险风险减量生态</strong>。
+                        <strong>2. 资金闭环壁垒｜保险风控降赔 × 服务区“以电养灾”</strong>
+                        以脱敏风险凭证打通<strong>营运重卡与安责险降赔（≥15%）</strong>，并联动服务区光储充微网（如 3.7MW+3MWh 站年增效 <strong>30～50 万</strong>）与绿电清分，用能源收益与保险分成反哺安全运维，延伸<strong>管网、矿山（L33c）、水利</strong>。
                     </div>
                 </div>
             </div>
@@ -2165,16 +2178,16 @@
                 </div>
                 <div class="cover-sec-grid-3">
                     <div class="cover-sec-item is-tint">
-                        <strong>① 纵向跨省复制（国标同构）</strong>
-                        全国省、市、县三级均按“县填→市审→省核→部入库”执行统一主表口径（延至 2028 年），湖北全流程验真的<strong>17套本体与42表引擎</strong>微调扩展列即可跨省标准推广。
+                        <strong>① 基建业主快批切入（在建项目）</strong>
+                        全国 17 类 42 表国标同构（延至 2028 年），以<strong>纯软件镜像直连专网云 GPU</strong>，不改原架构，借数字化或防灾专项 <strong>1～3 个月</strong>落地。
                     </div>
                     <div class="cover-sec-item is-tint">
-                        <strong>② 轻量快批嵌入（在建项目）</strong>
-                        以<strong>纯软件镜像（形态 B）直连专网云 GPU</strong>，不替代原系统、不增冗余硬件，借智能化或防灾专项 <strong>1～3 个月</strong>落地样板再跨区域推广。
+                        <strong>② 保险风控协同减灾（降赔分成）</strong>
+                        经 <strong>L33 安全旁路</strong>向财险/安责险机构输出可追溯风险分级，助力重卡及高危工程<strong>压降赔付 ≥15%</strong>，形成事故预防费合作。
                     </div>
                     <div class="cover-sec-item is-tint">
-                        <strong>③ 横向扩域放大（多业共赢）</strong>
-                        同源内核复用于<strong>地下管网、煤矿/非煤矿山（L33c）、水利枢纽</strong>；叠加服务区微网（<strong>30～50 万/站·年</strong>）及重卡/安责险风险减量共赢驱动规模扩面。
+                        <strong>③ “以电养灾”跨行业扩域（长效造血）</strong>
+                        叠加服务区微网（<strong>30～50 万/站·年</strong>）反哺运维，并同源复用于<strong>地下管网、煤矿/非煤矿山（L33c）、水利枢纽</strong>规模复制。
                     </div>
                 </div>
             </div>
@@ -2190,9 +2203,9 @@
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P02</span>
-                <h2 class="slide-title">行业痛点、市场空间与<span class="title-yiji">【一机】</span>专网旁路定位</h2>
+                <h2 class="slide-title">行业痛点与市场空间：为什么需要<span class="title-yiji">【一机】</span>打通“主动安全 × 以电养灾”？</h2>
             </div>
-            <span class="slide-tag">结构安全底盘 1,200 亿 ＋ 交能增量</span>
+            <span class="slide-tag">结构安全底盘 1,200 亿 ＋ “以电养灾”第二曲线</span>
         </div>
         <div class="slide-bd">
             <div class="grid-3">
@@ -2211,10 +2224,10 @@
                     </ul>
                 </div>
                 <div class="card-soft">
-                    <div class="card-title"><span class="num-chip">3</span>重卡风控与交能生态缺少路网底座与公共授权</div>
+                    <div class="card-title"><span class="num-chip">3</span>保险风控缺内网依据，安全运维缺<span class="kw-crimson">“以电养灾”闭环</span></div>
                     <ul class="clean">
-                        <li>现行重卡主动安全（<strong>司机—车—路</strong>三要素）依赖车与人传感，<span class="kw-crimson">缺乏路网本体关联与地下隐患公共数据授权</span>，夜间导航难获事前警示。</li>
-                        <li><strong>生态壁垒：</strong>外部车企、保险与 SaaS 受限于专网边界进不去内网；唯有驻专网的<span class="kw-crimson">【一机】</span>在<span class="kw-crimson">原始数据不出域</span>前提下输出脱敏避险指令，打通<strong>重卡风控、营运险降赔与矿山/水利/管网安责险风险减量</strong>。</li>
+                        <li>保险风控与重卡安全（司机—车—路）受限于专网边界，<span class="kw-crimson">缺乏路网本体与深层隐患公共授权</span>；基建业主单靠一次性防灾预算，长期运维难以为继。</li>
+                        <li><strong>破局之道：</strong>驻专网的<span class="kw-crimson">【一机】</span>在<span class="kw-crimson">原始数据不出域</span>前提下，对外输出脱敏避险与降赔凭证（重卡/安责险降赔 <strong>≥15%</strong>），并衔接服务区微网增效实现<strong>“以电养灾”</strong>。</li>
                     </ul>
                 </div>
             </div>
@@ -2228,8 +2241,8 @@
                     聚焦骨干交通网、省级重点水利枢纽及高危地下开采与管网工程的深层感知、台账治理与灾变研判数据服务。
                 </div>
                 <div class="mkt-card is-accent">
-                    <div class="mkt-val">交能与重卡增量｜【一机】额外打开第二曲线</div>
-                    上述底盘外另行叠加：服务区微网单站年增效 <strong>30～50 万</strong>（30 对站年增 <strong>1,000～1,500 万</strong>）＋ 营运重卡保险风控降赔（<strong>≥15%</strong>）。
+                    <div class="mkt-val">“以电养灾”与保险增量｜破解资金闭环的第二曲线</div>
+                    上述底盘外另行叠加：服务区微网单站年增效 <strong>30～50 万</strong>（30 对站年增 <strong>1,000～1,500 万</strong>）＋ 重卡与安责险降赔分成（<strong>≥15%</strong>）。
                 </div>
             </div>
             <div class="callout-bar">
@@ -2265,10 +2278,10 @@
                         </ul>
                     </div>
                     <div class="card-soft">
-                        <div class="card-title">【一机】双引擎（深层灾变研判 × 台账核查，全程可溯）</div>
+                        <div class="card-title">【一机】双引擎（深层灾变主动安全 × “以电养灾”负荷协同）</div>
                         <ul class="clean">
-                            <li><strong>14B 轻量化基础设施灾变专业模型</strong>：经 10,000～30,000 条交通基建与高危工程专业语料微调，纯本地运行；依托 17 套国标本体与 17 类 42 表台账解析模板，<span class="kw-crimson">1～2 秒输出台账核查、深层隐患研判与定性结论</span>。</li>
-                            <li><span class="kw-crimson">预留“交能协同”负荷预测模块</span>：普通 CPU 毫秒级运行，提前 30 分钟预测服务区重卡充电负荷，待接通微网时直接启用。</li>
+                            <li><strong>14B 轻量化基础设施灾变专业模型</strong>：经 10,000～30,000 条交通基建与高危工程语料微调，纯本地运行；依托 17 套国标本体与 17 类 42 表台账，<span class="kw-crimson">1～2 秒输出台账核查、深层灾变定性与保险风险分级</span>。</li>
+                            <li><span class="kw-crimson">内置“以电养灾”交能负荷预测模块</span>：普通 CPU 毫秒级运行，提前 30 分钟预测服务区重卡充换电负荷与避险车流，支撑微网削峰增效与绿电清分。</li>
                         </ul>
                     </div>
                 </div>
@@ -2381,7 +2394,7 @@
                 </div>
             </div>
             <div class="callout-bar">
-                <div><span class="hero-crimson-chip">相互配合闭环</span> 存量一般路段由<strong>【一机】</strong>盘活基础设施资产台账率先启动（零基建改造）；重点高危断面接入<strong>阵列光纤传感</strong>提供深层物理真值，两者相互配合实现全域深层灾变精准研判。</div>
+                <div><span class="hero-crimson-chip">相互配合闭环</span> 存量一般路段由<strong>【一机】</strong>盘活资产台账率先启动（零基建改造），高危断面协同<strong>阵列光纤</strong>提供深层真值；两者相互配合支撑<strong>深层灾变主动安全</strong>与<strong>保险风控可信凭证</strong>。</div>
                 <span class="hero-crimson-chip" style="white-space:nowrap;">11 处室实测 × 三大超级工程实证</span>
             </div>
         </div>
@@ -2516,7 +2529,7 @@
                         <div style="font-size:12px; font-weight:800; color:#0f766e;">既有阻断通道 · 升级为事前避险</div>
                         <div style="font-size:10.4px; color:#1e293b; line-height:1.4;">
                             <div>① 百度/高德等公众导航端主动高危警示</div>
-                            <div>② 情报板＋交管/应急（未来延伸<span class="kw-crimson">交能融合产业生态</span>）</div>
+                            <div>② 情报板＋交管/应急（联动<strong>保险降赔与“以电养灾”微网</strong>）</div>
                         </div>
                         <div class="p06-out-btn">灾前主动清路避险 · 人员零伤亡</div>
                     </div>
@@ -2532,7 +2545,7 @@
                 <span class="page-badge">P06</span>
                 <h2 class="slide-title">灾变机制推演验证：梅大高速塌方复盘 vs <span class="title-yiji">【一机】</span>灾前 30 分钟主动预警清路</h2>
             </div>
-            <span class="slide-tag">从“事后阻断报送”转向“灾前主动预警清路”</span>
+            <span class="slide-tag">从“事后报送赔付”转向“灾前主动安全 ＋ 避险导流”</span>
         </div>
         <div class="slide-bd">
             <p style="font-size:11px; margin-bottom:0; line-height:1.32; color:var(--slate); flex-shrink:0;">
@@ -2705,7 +2718,7 @@
                     <tr>
                         <td><strong>⑥ 常态与灾后闭环</strong><span class="sub">长效护航 · 台账升级 ↺</span></td>
                         <td class="col-old">仅按单向运维记录，灾后处置未形成结构化回写。</td>
-                        <td class="col-new">常态内网自动盘活台账排查；灾时处置自动回写总账 ↺（未来明确用于<strong>交能融合产业生态</strong>）。</td>
+                        <td class="col-new">常态内网自动盘活台账排查；灾时处置自动回写总账 ↺（支撑<strong>保险风控减量与“以电养灾”微网</strong>）。</td>
                         <td><span class="tag">【一机】</span>双态闭环</td>
                     </tr>
                 </tbody>
@@ -2751,9 +2764,9 @@
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <span class="page-badge">P07</span>
-                <h2 class="slide-title">商业模式、多元资金来源与生态盈利闭环</h2>
+                <h2 class="slide-title">商业模式：破解<span class="title-yiji">“以电养灾”</span>资金闭环难题与多元收入</h2>
             </div>
-            <span class="slide-tag">快批切入首单 × 软硬协同 × 交能与安责险长效分成</span>
+            <span class="slide-tag">业主轻切入 × 保险风控降赔 × 交能“以电养灾”长效造血</span>
         </div>
         <div class="slide-bd">
             <table class="bp-table">
@@ -2807,10 +2820,10 @@
 
             <div class="grid-2">
                 <div class="card-amber">
-                    <div class="card-title"><span class="num-chip">1</span>生态壁垒：<span class="kw-crimson">三重递进变现闭环（首单 → 协同 → 运营）</span></div>
+                    <div class="card-title"><span class="num-chip">1</span>破解“以电养灾”资金闭环：<span class="kw-crimson">能源增效 ＋ 保险降赔双重造血</span></div>
                     <ul class="clean">
-                        <li><strong>服务区微网联动增效：</strong>驻高速内网【一机】衔接光储充微网（如 3.7MW+3MWh 站），车流预测削峰降需量电费 <strong>15%～20%</strong>、灾前调度提快充利用率 <strong>10%～15%</strong>；单站年增效 <span class="kw-crimson">30～50 万</span>。</li>
-                        <li><strong>多行业持续收益闭环：</strong>以<strong>【一机】快批入局（38～90 万）</strong>锁定专网入口，高危断面按需协同<strong>阵列光纤传感</strong>，并联合【一芯】打通重卡充换电、绿电清分与<strong>营运货车（≥15%）及矿山/管网/水利安责险风险减量</strong>。</li>
+                        <li><strong>服务区微网“以电养灾”：</strong>驻高速内网【一机】衔接光储充微网（如 3.7MW+3MWh 站），车流预测削峰降需量电费 <strong>15%～20%</strong>、灾前调度提快充利用率 <strong>10%～15%</strong>；单站年增效 <span class="kw-crimson">30～50 万</span>直接反哺安全运维。</li>
+                        <li><strong>保险风控与多行业闭环：</strong>以<strong>【一机】快批入局（38～90 万）</strong>锁定专网入口，按需协同<strong>阵列光纤传感</strong>，联合【一芯】打通重卡充换电、绿电清分与<strong>营运货车（≥15%）及矿山/管网/水利安责险降赔分成</strong>。</li>
                     </ul>
                 </div>
                 <div class="card-soft">
@@ -2823,7 +2836,7 @@
             </div>
 
             <div class="callout-bar">
-                <div><span class="hero-crimson-chip">商业落地节奏</span> ① <strong>通道一、二、三</strong>轻量快批优先复用既有云算力，<span class="hero-crimson-chip">压减前期硬件门槛</span>；② <strong>通道四</strong>按需协同阵列光纤传感交付高危工程；③ 通过<strong>通道五</strong>交能微网与保险风控实现长期持续创收。</div>
+                <div><span class="hero-crimson-chip">商业闭环节奏</span> ① <strong>通道一、二、三</strong>助力基建业主与保险方低门槛快批启动；② <strong>通道四</strong>按需协同阵列光纤交付高危断面；③ <strong>通道五</strong>以服务区微网＋保险降赔实现<strong>“以电养灾”</strong>长效自造血。</div>
             </div>
         </div>
     </section>
@@ -2869,11 +2882,11 @@
 
             <div class="grid-2">
                 <div class="card-soft">
-                    <div class="card-title">推进路线（<span class="kw-crimson">在建项目嵌入</span> → 规模推广 → 多领域生态）</div>
+                    <div class="card-title">推进路线（<span class="kw-crimson">在建项目切入</span> → 保险风控联动 → “以电养灾”闭环）</div>
                     <ul class="clean">
-                        <li><span class="kw-crimson">近期嵌入｜2026 年 12 月底</span><strong>（协同在建项目，走通道一快批）：</strong><br>锁定<strong>在建项目</strong>，不改原架构、以轻量软件镜像直连基础设施资产台账与政务云 GPU，完成“台账秒级核查＋深层灾变推演”实战验收，形成可审计实效报告。</li>
-                        <li><strong>0–1 定型与 1–10 扩面（2027 年起，衔接通道二～五）：</strong><br>2027 上半年完成 <strong>跨区域交通/高危边坡标杆 ＋ 矿山/管网试点</strong>正式验收，向全国省级集团及多行业规模化推广。</li>
-                        <li><strong>10–N 终局｜交能融合与多领域推广：</strong><br>横向接通服务区微网、【一芯】边端控能与重卡绿电清分，并同源推广至<strong>地下管网/管廊、煤矿井巷、非煤矿山（L33c）与水利枢纽</strong>安全闭环。</li>
+                        <li><span class="kw-crimson">近期嵌入｜2026 年 12 月底</span><strong>（协同基建业主，走通道一快批）：</strong><br>锁定<strong>在建项目</strong>，不改原架构、以轻量软件镜像直连基础设施资产台账与政务云 GPU，完成“台账秒级核查＋深层灾变主动安全推演”实战验收。</li>
+                        <li><strong>0–1 定型与 1–10 扩面（2027 年起，打通通道二～四）：</strong><br>2027 上半年完成<strong>跨区域交通/高危边坡标杆 ＋ 矿山/管网/水利试点 ＋ 保险风控降赔</strong>联合验收，向全国省级集团规模推广。</li>
+                        <li><strong>10–N 终局｜“以电养灾”资金闭环与多领域生态：</strong><br>横向接通服务区光储充微网、【一芯】边端控能与绿电清分，以能源收益与保险风控分成反哺<strong>交通、管网、矿山（L33c）与水利</strong>主动安全长效运维。</li>
                     </ul>
                 </div>
                 <div class="card-emerald">
@@ -2882,14 +2895,14 @@
                         <li><strong>1. 业主牵头单位（交通局 / 公路中心 / 高速公司 / 矿山及管网运营方）：</strong><br>明确安全与防灾目标，提供既有基础设施资产台账、定检档案及内网运行环境（全程执行<span class="kw-crimson">原始数据不出域</span>）。</li>
                         <li><strong>2. 区域总集成单位：</strong><br>承担政务云 GPU 对接、既有应急/路网平台接口联调，将<span class="kw-crimson">【一机】</span>作为标准化深层灾变 AI 研判模块无缝嵌入<strong>在建项目</strong>。</li>
                         <li><strong>3. 交大为达与 AI 底座团队（相互配合）：</strong><br>提供<strong>阵列光纤传感系统</strong>、17 套国标本体、42 表引擎与 14B 本地模型联调交付，实现软硬协同深层精准研判。</li>
-                        <li><strong>4. 合作与投资诉求：</strong><br>诚邀地方交投/国资平台、重卡与能源运营方及财产险机构联合共建示范，推进<strong>在建项目</strong>推广、服务区微网运营与安责险风险减量分成。</li>
+                        <li><strong>4. 保险风控与交能运营诉求：</strong><br>诚邀地方交投/国资平台、重卡与服务区能源运营方及财产险/安责险机构联合共建示范，共同验证主动安全降赔（≥15%）与<strong>“以电养灾”</strong>资金闭环。</li>
                     </ul>
                 </div>
             </div>
 
             <div class="callout-bar">
-                <div><strong>近期落地与合作定位：</strong><span class="hero-crimson-chip">2026 年底前</span> 协同<strong>在建项目</strong>完成轻量嵌入与实战验证；<span class="hero-crimson-chip">全面构建交能融合与多领域生态</span>（贯通路网防灾、微网重卡运营，并延伸管网、矿山与水利安责险风控）。</div>
-                <span class="hero-crimson-chip" style="white-space:nowrap;">在建项目嵌入助验收 · 远期生态共赢</span>
+                <div><strong>近期落地与合作定位：</strong><span class="hero-crimson-chip">2026 年底前</span> 协同<strong>基建业主在建项目</strong>完成主动安全实战验证；<span class="hero-crimson-chip">全面打通“以电养灾”资金闭环</span>（贯通交通/管网/矿山/水利防灾、微网运营与保险风控减量）。</div>
+                <span class="hero-crimson-chip" style="white-space:nowrap;">主动安全入口 · 以电养灾闭环</span>
             </div>
         </div>
     </section>
