@@ -900,6 +900,115 @@
             align-items: stretch;
             justify-content: center;
         }
+        /* 主线B：两阶梯同源拓展清晰结构图 */
+        .p02-trackb-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 32px 1fr;
+            gap: 4px;
+            align-items: stretch;
+            flex: 1;
+            min-height: 0;
+        }
+        .p02-tb-stage {
+            background: #ffffff;
+            border: 1.2px solid #cbd5e1;
+            border-top: 3px solid #0f2b5b;
+            border-radius: 7px;
+            padding: 5px 7px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 3px;
+        }
+        .p02-tb-stage.is-chery {
+            border-color: #93c5fd;
+            border-top: 3px solid #991b1b;
+            background: linear-gradient(180deg, #fffafa 0%, #ffffff 36%);
+        }
+        .p02-tb-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            padding-bottom: 3px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .p02-tb-title {
+            font-size: 10.4px;
+            font-weight: 800;
+            color: #0f2b5b;
+            line-height: 1.2;
+        }
+        .p02-tb-stage.is-chery .p02-tb-title { color: #7f1d1d; }
+        .p02-tb-badge {
+            font-size: 8.4px;
+            font-weight: 800;
+            padding: 1px 5px;
+            border-radius: 4px;
+            white-space: nowrap;
+            background: #eef3f9;
+            color: #0f2b5b;
+        }
+        .p02-tb-stage.is-chery .p02-tb-badge {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .p02-tb-rows {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+            gap: 5px;
+        }
+        .p02-tb-row {
+            font-size: 9.4px;
+            color: #334155;
+            line-height: 1.35;
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
+            border-radius: 5px;
+            padding: 4px 6px;
+        }
+        .p02-tb-row b { color: #0f2b5b; }
+        .p02-tb-row strong { color: #991b1b; }
+        .p02-tb-pay {
+            font-size: 8.9px;
+            font-weight: 800;
+            color: #0f2b5b;
+            background: #eef3f9;
+            border: 1px solid #bfdbfe;
+            border-radius: 4px;
+            padding: 2.5px 5px;
+            text-align: center;
+            line-height: 1.22;
+        }
+        .p02-tb-stage.is-chery .p02-tb-pay {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
+        }
+        .p02-tb-conn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            color: #0f2b5b;
+            font-size: 8.6px;
+            font-weight: 800;
+            line-height: 1.15;
+            text-align: center;
+        }
+        .p02-tb-conn-pill {
+            background: #eef3f9;
+            border: 1px solid #93c5fd;
+            border-radius: 6px;
+            padding: 4px 3px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
         .p02-arr-col {
             display: flex;
             align-items: stretch;
@@ -3003,42 +3112,44 @@
                     </div>
 
                     <div class="p02-card is-amplified">
-                        <div class="p02-card-hd"><span>主线 B｜市场化重资产规模拓展（正联合奇瑞绿能推进）</span><span class="p02-card-tag is-navy">企业级工程概算列支</span></div>
-                        <div class="p02-flywheel-wrap">
-                            <svg viewBox="0 0 380 184" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-                                <!-- 中心核：物理同源与商业自洽 -->
-                                <circle cx="190" cy="88" r="34" fill="#eef3f9" stroke="#bfdbfe" stroke-width="1.5"/>
-                                <text x="190" y="84" text-anchor="middle" fill="#0f2b5b" font-size="10.0" font-weight="800">成批标配</text>
-                                <text x="190" y="98" text-anchor="middle" fill="#991b1b" font-size="9.2" font-weight="800">持续服务 ↺</text>
+                        <div class="p02-card-hd"><span>主线 B｜商业重资产同源拓展（跳出纯财政预算）</span><span class="p02-card-tag is-navy">企业工程概算列支</span></div>
+                        <div class="p02-trackb-grid">
+                            <!-- 阶梯 1：奇瑞绿能重卡零碳走廊 -->
+                            <div class="p02-tb-stage is-chery">
+                                <div class="p02-tb-top">
+                                    <span class="p02-tb-title">⚡ 重卡零碳走廊场站</span>
+                                    <span class="p02-tb-badge">正与奇瑞绿能合作</span>
+                                </div>
+                                <div class="p02-tb-rows">
+                                    <div class="p02-tb-row"><b>【一机】算负荷：</b>预测进站重卡车流错峰备电 → <strong>压降需量电费 15%～20%</strong></div>
+                                    <div class="p02-tb-row"><b>【一筋】保安全：</b>抗强电磁无源监测 → 防<strong>边坡光伏滑移 ＋ 超充电缆过温</strong></div>
+                                </div>
+                                <div class="p02-tb-pay">建站工程建设概算 · 50～80 万/站成批标配</div>
+                            </div>
 
-                                <!-- 顺时针外弧 -->
-                                <path d="M 290 24 C 336 40 340 78 318 114" fill="none" stroke="#0f2b5b" stroke-width="2"/>
-                                <polygon points="313,110 315,120 324,114" fill="#0f2b5b"/>
-                                <path d="M 200 150 L 185 150" fill="none" stroke="#1e40af" stroke-width="2"/>
-                                <polygon points="187,145 179,150 187,155" fill="#1e40af"/>
-                                <path d="M 60 118 C 40 80 44 40 88 24" fill="none" stroke="#0f2b5b" stroke-width="2"/>
-                                <polygon points="84,19 95,22 87,30" fill="#0f2b5b"/>
+                            <!-- 中间单向同源延伸连接器 -->
+                            <div class="p02-tb-conn">
+                                <div class="p02-tb-conn-pill">
+                                    <span>同源</span>
+                                    <svg viewBox="0 0 22 14" width="20" height="12"><path d="M2 7 H16 M12 3 L18 7 L12 11" fill="none" stroke="#0f2b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    <span>扩域</span>
+                                </div>
+                            </div>
 
-                                <!-- 顶部：超级工程与路网真值底座 -->
-                                <rect x="96" y="4" width="188" height="40" rx="7" fill="#0f2b5b"/>
-                                <text x="190" y="21" text-anchor="middle" fill="#ffffff" font-size="10.4" font-weight="800">路网交调真值 × 无源光纤硬实力</text>
-                                <text x="190" y="36" text-anchor="middle" fill="#dbeafe" font-size="8.6">重卡车流预测 ＋ 抗强电磁应变/测温双防</text>
-
-                                <!-- 左下：奇瑞绿能重卡零碳走廊 -->
-                                <rect x="4" y="122" width="174" height="58" rx="7" fill="#ffffff" stroke="#0f2b5b" stroke-width="1.4"/>
-                                <path d="M 18 131 L 13 138 H 17 L 16 143 L 21 135 H 17 Z" fill="#0f2b5b"/>
-                                <text x="96" y="139" text-anchor="middle" fill="#0f2b5b" font-size="9.6" font-weight="800">重卡零碳走廊（奇瑞绿能合作）</text>
-                                <text x="91" y="154" text-anchor="middle" fill="#991b1b" font-size="8.6" font-weight="800">压降需量电费15–20% · 建站标配</text>
-                                <text x="91" y="169" text-anchor="middle" fill="#334155" font-size="8.0">边坡光伏防滑移 ＋ 超充电缆测温防护</text>
-
-                                <!-- 右下：深远海海工与重大工程 -->
-                                <rect x="202" y="122" width="174" height="58" rx="7" fill="#ffffff" stroke="#0f2b5b" stroke-width="1.4"/>
-                                <path d="M 216 131 L 221 133 V 137 C 221 140 218.5 142 216 143 C 213.5 142 211 140 211 137 V 133 Z" fill="#eef3f9" stroke="#0f2b5b" stroke-width="1.3"/>
-                                <text x="294" y="139" text-anchor="middle" fill="#0f2b5b" font-size="9.6" font-weight="800">海工风电平台 × 水利管廊延伸</text>
-                                <text x="289" y="154" text-anchor="middle" fill="#991b1b" font-size="8.6" font-weight="800">延续深水海油TLP实证 · 年度服务</text>
-                                <text x="289" y="169" text-anchor="middle" fill="#334155" font-size="8.0">省去高频出海检船 ＋ 大坝高边坡监测</text>
-                            </svg>
+                            <!-- 阶梯 2：海工风电与水利大坝 -->
+                            <div class="p02-tb-stage">
+                                <div class="p02-tb-top">
+                                    <span class="p02-tb-title">🛡️ 海工风电与水利大坝</span>
+                                    <span class="p02-tb-badge">2028 规模延伸</span>
+                                </div>
+                                <div class="p02-tb-rows">
+                                    <div class="p02-tb-row"><b>深远海平台：</b>延续<strong>深水海油 TLP 实证</strong> → 系泊缆监测，省去高频出海检船</div>
+                                    <div class="p02-tb-row"><b>大坝与边坡：</b>耐高压抗雷暴长寿命 → 大坝渗流与露天高边坡失稳预警</div>
+                                </div>
+                                <div class="p02-tb-pay">监测工程概算＋年度服务 · 80～200 万+/项</div>
+                            </div>
                         </div>
+                        <div class="p02-amp-note"><strong>商业自洽：</strong>不靠跨部门补贴——零碳走廊算清“省电费+保超充”经济账成批配套；海工水利切入强制安全监测预算。</div>
                     </div>
                 </div>
             </div>
