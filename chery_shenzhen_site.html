@@ -5,9 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>奇瑞绿能“迅龙秒充站”深港公交场站合作方案简报</title>
   <style>
+    :root {
+      --navy: #163a5f;
+      --navy-dark: #0d253f;
+      --navy-tint: #f1f5f9;
+      --gov-red: #991b1b;
+      --ink: #1e293b;
+      --ink-strong: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --surface: #f8fafc;
+    }
     @page {
       size: A4 portrait;
-      margin: 11mm 14mm;
+      margin: 12mm 14mm;
     }
     * {
       box-sizing: border-box;
@@ -21,10 +33,10 @@
       -webkit-text-size-adjust: 100%;
     }
     body {
-      font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
-      color: #111827;
+      font-family: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Helvetica Neue", sans-serif;
+      color: var(--ink);
       background: #ffffff;
-      line-height: 1.58;
+      line-height: 1.62;
       font-size: 13.5px;
     }
     .print-bar {
@@ -35,6 +47,7 @@
       max-width: 100%;
       margin: 0;
       background: #ffffff;
+      border-top: 4px solid var(--navy);
       padding: 16px 14px;
       display: flex;
       flex-direction: column;
@@ -46,61 +59,80 @@
       width: 100%;
       min-width: 0;
     }
+    /* 政务简报题头 */
     .header {
-      border-bottom: 2.5px solid #0f4c81;
       padding-bottom: 10px;
       margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
+      border-bottom: 2px solid var(--navy);
+      position: relative;
+    }
+    .header::after {
+      content: "";
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 1px;
+      background: var(--border);
+    }
+    .doc-kicker {
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.8px;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
     .header h1 {
-      font-size: 18px;
-      color: #0f4c81;
+      font-size: 18.5px;
+      color: var(--navy-dark);
       font-weight: 700;
       line-height: 1.35;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
     }
-    .header .subtitle {
-      font-size: 12.5px;
-      color: #111827;
-      margin-top: 4px;
+    .meta-bar {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      font-size: 12px;
+      color: var(--muted);
     }
-    .badge {
-      background: #0f4c81;
-      color: #ffffff;
-      font-size: 11.5px;
+    .meta-bar strong {
+      color: var(--ink-strong);
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 4px;
-      white-space: nowrap;
     }
     .section {
-      margin-bottom: 14px;
+      margin-bottom: 15px;
     }
     .section-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
-      color: #0f4c81;
-      border-left: 4px solid #0f4c81;
-      padding-left: 8px;
-      margin-bottom: 8px;
+      color: var(--navy-dark);
+      background: var(--navy-tint);
+      border-left: 4px solid var(--navy);
+      padding: 5px 10px;
+      margin-bottom: 9px;
+      letter-spacing: 0.2px;
     }
-    .theme-box {
-      background: #f4f8fd;
-      border: 1px solid #bfdbfe;
-      border-radius: 6px;
-      padding: 10px 12px;
-      color: #111827;
+    .lead-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 13px;
     }
-    .blue {
-      color: #0f4c81;
+    .lbl {
+      color: var(--ink-strong);
       font-weight: 700;
     }
-    .red {
-      color: #c81e1e;
+    .key {
+      color: var(--gov-red);
       font-weight: 700;
+    }
+    .doc-ref {
+      color: var(--navy);
+      font-weight: 600;
     }
     .grid-3, .grid-2 {
       display: grid;
@@ -108,39 +140,46 @@
       gap: 10px;
     }
     .card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
       padding: 10px 12px;
-      color: #111827;
       min-width: 0;
     }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-light);
+    }
     .card h3 {
-      font-size: 13.5px;
-      color: #0f4c81;
-      margin-bottom: 5px;
+      font-size: 13.2px;
+      color: var(--navy-dark);
       font-weight: 700;
     }
     .tag {
       display: inline-block;
-      background: #dbeafe;
-      color: #0f4c81;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1.5px 6px;
-      border-radius: 3px;
-      margin-bottom: 4px;
+      background: var(--navy-tint);
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      white-space: nowrap;
     }
     ul {
       padding-left: 16px;
     }
     li {
       margin-bottom: 5px;
-      color: #111827;
+      color: var(--ink);
     }
     li:last-child {
       margin-bottom: 0;
     }
+    /* 手机端表格转规整条目卡 */
     table, tbody, tr, td {
       display: block;
       width: 100%;
@@ -149,9 +188,9 @@
       display: none;
     }
     tbody tr {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--navy);
       padding: 10px 12px;
       margin-bottom: 10px;
     }
@@ -162,43 +201,45 @@
       border: none;
       padding: 3px 0;
       font-size: 13px;
-      color: #111827;
+      color: var(--ink);
     }
     tbody td:first-child {
       font-size: 13.5px;
+      color: var(--navy-dark);
+      font-weight: 700;
       padding-bottom: 5px;
-      border-bottom: 1px dashed #cbd5e1;
+      border-bottom: 1px solid var(--border-light);
       margin-bottom: 5px;
     }
     tbody td:first-child br {
       display: none;
     }
     .footer {
-      border-top: 1px solid #e5e7eb;
+      border-top: 1px solid var(--border);
       padding-top: 8px;
       font-size: 11.5px;
-      color: #111827;
+      color: var(--muted);
     }
 
-    /* 桌面端 & 打印版式 */
+    /* 桌面端 & 打印政务简报版式 */
     @media screen and (min-width: 900px), print {
       body {
-        background: #f3f4f6;
-        line-height: 1.6;
-        font-size: 12.8px;
+        background: #eef2f6;
+        line-height: 1.58;
+        font-size: 12.6px;
       }
       .print-bar {
         display: block;
         width: 210mm;
-        margin: 10px auto 0;
+        margin: 12px auto 0;
         text-align: right;
       }
       .print-btn {
-        background: #0f4c81;
-        color: #fff;
+        background: var(--navy);
+        color: #ffffff;
         border: none;
         padding: 6px 14px;
-        border-radius: 4px;
+        border-radius: 3px;
         cursor: pointer;
         font-size: 12px;
       }
@@ -206,32 +247,26 @@
         width: 210mm;
         max-width: 210mm;
         min-height: auto;
-        margin: 14px auto;
+        margin: 10px auto 20px;
         padding: 14mm 15mm;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
       }
       .header {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-end;
-        padding-bottom: 8px;
-        margin-bottom: 12px;
+        padding-bottom: 9px;
+        margin-bottom: 14px;
       }
       .header h1 {
-        font-size: 19px;
-      }
-      .header .subtitle {
-        font-size: 12px;
-        margin-top: 3px;
+        font-size: 20px;
       }
       .section {
-        margin-bottom: 12px;
+        margin-bottom: 13px;
       }
       .section-title {
-        font-size: 13.8px;
-        margin-bottom: 6px;
+        font-size: 13.5px;
+        padding: 4px 10px;
+        margin-bottom: 8px;
       }
-      .theme-box {
+      .lead-box {
         padding: 9px 12px;
       }
       .grid-3 {
@@ -248,9 +283,6 @@
       .card h3 {
         font-size: 12.8px;
       }
-      .tag {
-        font-size: 10.5px;
-      }
       li {
         margin-bottom: 4px;
       }
@@ -258,6 +290,8 @@
         display: table;
         width: 100%;
         border-collapse: collapse;
+        border-top: 2px solid var(--navy);
+        border-bottom: 2px solid var(--navy);
         font-size: 12px;
       }
       thead {
@@ -271,14 +305,13 @@
         width: auto;
         background: transparent;
         border: none;
-        border-radius: 0;
         padding: 0;
         margin-bottom: 0;
       }
       th, td, tbody td {
         display: table-cell;
-        border: 1px solid #cbd5e1;
-        padding: 6px 8px;
+        border: 1px solid var(--border);
+        padding: 6.5px 8px;
         text-align: left;
         vertical-align: top;
         font-size: 12px;
@@ -289,18 +322,22 @@
       }
       tbody td:first-child {
         font-size: 12px;
-        border-bottom: 1px solid #cbd5e1;
+        color: var(--navy-dark);
+        font-weight: 700;
+        border-bottom: 1px solid var(--border);
+        background: #fafbfc;
       }
       tbody td:first-child br {
         display: inline;
       }
       th {
-        background: #eff6ff;
-        color: #0f4c81;
+        background: var(--navy-tint);
+        color: var(--navy-dark);
         font-weight: 700;
+        border-bottom: 1.5px solid #94a3b8;
       }
       .footer {
-        padding-top: 6px;
+        padding-top: 7px;
         font-size: 11px;
       }
     }
@@ -309,6 +346,7 @@
       .page {
         margin: 0;
         padding: 0;
+        border-top: none;
         box-shadow: none;
         width: 100%;
         min-height: auto;
@@ -325,124 +363,141 @@
   <div class="page">
     <div>
       <div class="header">
-        <div>
-          <h1>奇瑞绿能“迅龙秒充站”深港公交场站合作方案简报</h1>
-          <div class="subtitle">合作目标：联合共建 深圳 <span class="red">2 处</span> + 香港 <span class="red">3 处</span> 兆瓦超充示范站 ｜ 合作主体：<span class="blue">安徽奇瑞绿能生态科技有限公司</span></div>
+        <div class="doc-kicker">交通与能源融合发展专项对接材料 · “十城·百站”深港示范计划</div>
+        <h1>奇瑞绿能“迅龙秒充站”深港公交场站合作方案简报</h1>
+        <div class="meta-bar">
+          <span><strong>拟建规模：</strong>深圳 2 处、香港 3 处兆瓦级示范站</span>
+          <span><strong>技术主体：</strong>安徽奇瑞绿能生态科技有限公司</span>
+          <span><strong>首批十城：</strong>广州、深圳、合肥、成都、重庆、海口、上海、芜湖、昆明、常州（联动香港）</span>
         </div>
-        <div class="badge">“十城·百站”｜深圳 + 香港</div>
       </div>
 
       <div class="section">
         <div class="section-title">一、 合作主旨与营运安全底线承诺</div>
-        <div class="theme-box">
+        <div class="lead-box">
           <ul>
-            <li><span class="blue">合作定位：</span>奇瑞秒充站 = <span class="red">“带资金 + 带车流 + 帮场站双向卖电创收”的共建方</span>（单枪 <span class="red">1.2～1.44MW / 1500A</span>，5 分钟续航 500 公里；标配能量魔方储能、构网型微网及奇瑞/滴滴双平台导流）。</li>
-            <li><span class="blue">“十城·百站”与深港联动：</span>首批 100 座 V2G 站覆盖 <span class="red">广州、深圳、合肥、成都、重庆、海口、上海、芜湖、昆明、常州</span> 十城，并重点推进 <span class="red">深圳 + 香港</span> 标杆站落地。</li>
-            <li><span class="blue">公交安全第一承诺：</span><span class="red">不动营运大巴一台车、不碰大巴电池与三电质保</span>——仅盘活场站<span class="blue">日间闲置配电容量与外围可物理隔离车位</span>；<span class="red">V2G（未来充电方式）</span>与调峰放电由站内<span class="blue">固定储能柜 + 社会乘用车（奇瑞自有车型兜底质保）</span>承担，确保公交发班 100% 安全准点。</li>
+            <li><span class="lbl">合作模式定位：</span>奇瑞绿能作为<strong>“带建设资金 + 带平台车流 + 助场站双向售电增收”</strong>的产业共建方，输出单枪 <strong>1.2～1.44MW / 1500A</strong>“迅龙秒充”（充电 5 分钟续航 500 公里）、模块化储能（能量魔方）、构网型微网及奇瑞车主/滴滴充电双平台流量。</li>
+            <li><span class="lbl">公交营运安全底线：</span>坚持<span class="key">“不动营运大巴一台车、不碰大巴动力电池与三电质保”</span>原则——仅盘活公交场站<strong>日间闲置配电余量与外围物理隔离车位</strong>；V2G（车网双向互动，未来主流充电演进方向）与削峰调峰完全由站内<strong>固定储能柜 + 社会乘用车（奇瑞自有车型兜底质保）</strong>承担，确保公交主业 100% 安全准点。</li>
           </ul>
         </div>
       </div>
 
       <div class="section">
-        <div class="section-title">二、 政策合规依据（公开红头文件支撑，合规增收）</div>
+        <div class="section-title">二、 政策合规依据（国家及深港公开政策文件支撑）</div>
         <div class="grid-3">
           <div class="card">
-            <span class="tag">国家部委授权</span>
-            <h3>场站盘活创收依据</h3>
+            <div class="card-head">
+              <h3>盘活场站资产依据</h3>
+              <span class="tag">国家部委</span>
+            </div>
             <ul>
-              <li>交通运输部、国家发改委等四部委《关于促进城市公交企业深化改革的指导意见》（2026.9）与 <span class="blue">国办发〔2023〕19号</span> 明确鼓励<span class="red">盘活公交场站闲置设施开展社会化充电商业服务</span>。</li>
+              <li>交通运输部、国家发改委等四部委<span class="doc-ref">《关于促进城市公交企业深化改革的指导意见》</span>（2026.9）及国务院办公厅<span class="doc-ref">国办发〔2023〕19号</span>明确鼓励公交企业盘活场站闲置设施，开展社会化充电等商业服务。</li>
             </ul>
           </div>
           <div class="card">
-            <span class="tag">深圳政策支撑</span>
-            <h3>超充与虚拟电厂试点</h3>
+            <div class="card-head">
+              <h3>超充与虚拟电厂试点</h3>
+              <span class="tag">深圳市级</span>
+            </div>
             <ul>
-              <li>深圳入选国家四部委首批<span class="red">车网互动（V2G）规模化试点</span>（含深港试点）；《超充设施专项规划》与 <span class="blue">深发改规〔2024〕4号</span> 明确支持公交场站升级超充并接入市虚拟电厂。</li>
+              <li>深圳入选国家四部委首批<strong>车网互动（V2G）规模化应用试点城市</strong>（含深港试点）；<span class="doc-ref">《深圳市新能源汽车超充设施专项规划》</span>与<span class="doc-ref">深发改规〔2024〕4号</span>明确支持公交场站升级超充并接入市虚拟电厂。</li>
             </ul>
           </div>
           <div class="card">
-            <span class="tag">香港政策支撑</span>
-            <h3>地契放宽与建桩津贴</h3>
+            <div class="card-head">
+              <h3>地契豁免与高速桩资助</h3>
+              <span class="tag">香港特区</span>
+            </div>
             <ul>
-              <li>港府地政总署已批出多宗巴士车厂开放充电<span class="red">地契豁免</span>；2026 路线图推动<span class="red">兆瓦级闪充</span>，高速桩计划补贴 <span class="red">10 万港元/支</span>（2026.9 已取消最少 5 支桩限制）。</li>
+              <li>特区政府地政总署已批出多宗专营巴士车厂日间开放充电<strong>地契豁免</strong>；2026 路线图推动兆瓦级闪充，「高速充电桩鼓励计划」对 ≥100kW 桩资助 <strong>10 万港元/支</strong>（2026.9 已取消最少 5 支桩门槛）。</li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="section">
-        <div class="section-title">三、 深港各区公交及超充已有情况盘点与本次切入建议</div>
+        <div class="section-title">三、 深港各区公交及超充已有建设情况与合作切入建议</div>
         <table>
           <thead>
             <tr>
-              <th style="width: 22%;">区域与公交主体</th>
+              <th style="width: 22%;">片区与主要公交主体</th>
               <th style="width: 44%;">各区公交及超充已有公开落地情况</th>
-              <th style="width: 34%;">本次兆瓦秒充合作切入定位</th>
+              <th style="width: 34%;">本次兆瓦秒充合作切入建议</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><span class="blue">福田 / 南山 / 罗湖 / 盐田<br>（深圳巴士集团为主）</span></td>
-              <td>深巴推进百站计划：福田已投运<span class="blue">深康驿站</span>（641kW 光储充放+V2G+港车欧标）、<span class="blue">安托山场站</span>（1080kW 昼夜错峰）、<span class="blue">公交大厦站</span>；南山投运<span class="blue">留创大厦、粤海驿站</span>；罗湖（莲塘/东晓/笋岗）与盐田（沙头角/盐田港）首末站已多点布桩。</td>
-              <td>避开已饱和 600kW 级站点，选取具备独立分区条件的场站，打造 <span class="red">1.44MW 超兆瓦秒充 + 社会车 V2G 升级标杆</span>。</td>
+              <td>福田 / 南山 / 罗湖 / 盐田<br>（深圳巴士集团为主）</td>
+              <td>深巴推进百站建设：福田已投运<strong>深康驿站</strong>（641kW 光储充放+V2G+欧标枪）、<strong>安托山场站</strong>（1080kW 昼夜错峰）、<strong>公交大厦站</strong>；南山投运<strong>留创大厦、粤海驿站</strong>；罗湖（莲塘/东晓/笋岗）与盐田（沙头角/盐田港）首末站已多点覆盖。</td>
+              <td>避开已饱和 600kW 级站点，优选具备外围独立分区条件的场站，共建 <strong>1.44MW 超兆瓦秒充 + 社会车 V2G 新一代示范标杆</strong>。</td>
             </tr>
             <tr>
-              <td><span class="blue">龙岗 / 坪山 / 大鹏<br>（东部公交为主）</span></td>
-              <td>东部公交已在龙岗<span class="blue">宝龙公馆、坂田、布吉、平吉</span>及<span class="blue">坪山吓陂村总站</span>、大鹏总站等开放社会充电（多方共建）；片区另有坪山深国际 1.44MW 重卡站、马峦山 V2G 站及大鹏新大等 600kW 站。</td>
-              <td>场站空间与配电余量充裕，重点选取干道或园区旁公交总站，共建<span class="red">“光储秒充 + 社会车/物流车补能”高收益示范站</span>。</td>
+              <td>龙岗 / 坪山 / 大鹏<br>（深圳东部公交为主）</td>
+              <td>东部公交已在龙岗<strong>宝龙公馆、坂田、布吉、平吉</strong>及<strong>坪山吓陂村总站</strong>、大鹏总站等开放社会充电（多方合作）；片区另建有坪山深国际 1.44MW 重卡站、马峦山 V2G 站及大鹏新大等 600kW 站。</td>
+              <td>场站空间与配电富余量充足，重点选取干道或产业园周边公交总站，建设<strong>“光储秒充 + 社会/商用车补能”增收样板站</strong>。</td>
             </tr>
             <tr>
-              <td><span class="blue">宝安 / 光明 / 龙华<br>（西部公汽为主）</span></td>
-              <td>光明已建<span class="blue">虹桥公园</span>兆瓦级 V2G 示范站；西部公汽在宝安/光明（如<span class="blue">新玉路场站</span>）推进智慧场站综合利用及无人物流/社会补能协同，大量存量场站具备专变潜力。</td>
-              <td>片区网约车与城市物流极密集，盘活外围场站日间闲置专变，<span class="red">零技改投入快速兑现高频充电分成</span>。</td>
+              <td>宝安 / 光明 / 龙华<br>（深圳西部公汽为主）</td>
+              <td>光明已建<strong>虹桥公园</strong>兆瓦级 V2G 示范站；西部公汽在宝安、光明（如<strong>新玉路场站</strong>）推进智慧场站综合利用与无人物流/社会补能协同，大量存量场站具备专变潜力。</td>
+              <td>片区网约车与城市物流车密集，盘活场站日间闲置专变容量，以<span class="key">零技改资金投入</span>快速形成稳定充电分润。</td>
             </tr>
             <tr>
-              <td><span class="blue">香港各区（3 处）<br>（九巴/城巴等车厂及枢纽）</span></td>
-              <td>九巴<span class="blue">荔枝角车厂</span>（2026.2 起）已试行日间向私家车开放快充（早间至 20:00 回厂前），正扩展至<span class="blue">九龙湾（合作的士车队）、沙田、屯门</span>等车厂。</td>
-              <td>复用成熟的<span class="red">“日间开放商用/私家车、夜间保巴士”</span>模式，依托大峰谷价差落地 <span class="red">3 处</span> 欧标 CCS2/国标秒充+储能站。</td>
+              <td>香港各区（拟建 3 处）<br>（专营巴士车厂及枢纽）</td>
+              <td>九巴<strong>荔枝角车厂</strong>（2026.2 起）已试行日间向私家车开放高速充电（早间至 20:00 回厂前），正逐步扩展至<strong>九龙湾（合作的士车队）、沙田、屯门</strong>等车厂。</td>
+              <td>复用已跑通的<strong>“日间开放商用/私家车、夜间保巴士”</strong>模式，结合峰谷电价差落地 3 处欧标 CCS2/国标秒充+储能站。</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="section">
-        <div class="section-title">四、 资金投入方式与公交集团多重收益</div>
+        <div class="section-title">四、 投资合作模式与公交企业综合效益</div>
         <div class="grid-2">
           <div class="card">
-            <h3>1. 三种灵活出资模式（减轻国企资本开支）</h3>
+            <div class="card-head">
+              <h3>1. 三种合作出资模式（减轻国企资本开支）</h3>
+            </div>
             <ul>
-              <li><span class="blue">模式 A（标杆首选）：</span>奇瑞绿能及联合产业基金投建设备，公交集团出场地与存量电力配合，<span class="red">零重资产技改投入</span>，收取保底租金 + 运营分成。</li>
-              <li><span class="blue">模式 B（共建联营）：</span>公交集团负责场地与报装协同，奇瑞投入秒充、储能、VPP 平台及流量，双方共享充电服务费与调峰收益。</li>
-              <li><span class="blue">模式 C（模块化采购）：</span>支持单模块轻量化起步，奇瑞提供全栈技术、品牌与平台导流赋能，并探索 <span class="red">Pre-REITs</span> 资产证券化盘活。</li>
+              <li><span class="lbl">模式 A（标杆直投）：</span>奇瑞绿能及联合产业基金全额投建设备，公交企业提供场地与存量电力配合，<span class="key">零重资产技改投入</span>，享保底租金 + 运营分成。</li>
+              <li><span class="lbl">模式 B（共建联营）：</span>公交企业负责场地与报装协同，奇瑞投入秒充、储能、虚拟电厂平台及导流，双方按约共享服务费与调峰收益。</li>
+              <li><span class="lbl">模式 C（模块化合作）：</span>支持单模块轻量化起步，奇瑞输出技术、品牌与流量赋能，并探索 Pre-REITs 资产证券化退出机制。</li>
             </ul>
           </div>
           <div class="card">
-            <h3>2. 公交集团获得的 3 大核心价值</h3>
+            <div class="card-head">
+              <h3>2. 公交企业获得的三大核心效益</h3>
+            </div>
             <ul>
-              <li><span class="blue">闲置资产直接变现：</span>把白天大巴出车后闲置的变压器容量与外围车位转化为稳定非票务收入（奇瑞车主 + 滴滴充电双流量保障周转）。</li>
-              <li><span class="blue">储能降费 + 双向增收：</span>“能量魔方”储能削峰填谷降低场站基础需量电费，叠加 <span class="red">V2G 与虚拟电厂响应</span>多赚一份峰谷电价差。</li>
-              <li><span class="blue">零风险树交能融合政绩：</span>在不触碰营运大巴安全红线前提下，率先落地超兆瓦秒充与深港车网互动国家级试点样板。</li>
+              <li><span class="lbl">盘活存量资产增收：</span>将白天大巴出车后闲置的专变容量与边角车位转化为持续非票务收入（奇瑞车主 + 滴滴充电双渠道导流）。</li>
+              <li><span class="lbl">储能降本与双向套利：</span>配套储能削峰填谷压降场站基础需量电费，叠加 V2G 与虚拟电厂响应获取峰谷电价差及辅助服务收益。</li>
+              <li><span class="lbl">安全合规树行业标杆：</span>在不触碰营运车辆安全红线前提下，高标准落实交能融合与深港车网互动国家级试点示范。</li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="section">
-        <div class="section-title">五、 候选场站工程配合条件与对接清单</div>
+        <div class="section-title">五、 候选场站工程配合条件与初步摸排表</div>
         <div class="grid-2">
           <div class="card">
-            <h3>1. 场站筛选配合条件（不设面积硬门槛）</h3>
+            <div class="card-head">
+              <h3>1. 场站工程配合条件（无固定面积下限）</h3>
+            </div>
             <ul>
-              <li><span class="blue">物理隔离（保障场内安全）：</span>场站边缘具备可物理隔离的<span class="red">社会车辆独立充电区或独立出入口</span>（支持 24h 开放最佳，或按日间错峰开放）。</li>
-              <li><span class="blue">配电与设备位：</span>既有专变有富余容量（或可向深圳供电局/香港中电·港灯增容），有独立小空地摆放<span class="red">储能柜与箱变</span>；<span class="red">无固定平米数下限</span>（按电定枪）。</li>
+              <li><span class="lbl">安全物理隔离：</span>场站外围具备可实施物理隔离的<strong>社会车辆独立充电区或独立出入口</strong>（支持 24h 开放最佳，或执行日间错峰开放）。</li>
+              <li><span class="lbl">配电与设备空间：</span>既有专变具备富余容量（或可向深圳供电局/香港中电·港灯申请增容），具备独立空地安放储能柜与箱变；<strong>不设固定平米数门槛</strong>（按电定枪）。</li>
             </ul>
           </div>
           <div class="card">
-            <h3>2. 建议初步提供以下 5 项场站信息启动勘测</h3>
+            <div class="card-head">
+              <h3>2. 候选场站联合勘测初步信息表（5 项）</h3>
+            </div>
             <ul>
-              <li><span class="blue">① 场站位置</span>（所属公司/行政区/场站名称） ｜ <span class="blue">② 可划车位</span>（外围可隔离车位数及开放时段）</li>
-              <li><span class="blue">③ 配电余量</span>（现有专变总容量 kVA 及日间富余量） ｜ <span class="blue">④ 设备空间</span>（储能柜摆放位/是否可加光伏或滑轨） ｜ <span class="blue">⑤ 意向模式</span>（模式 A / B / C）</li>
-              <li style="margin-top: 4px;"><span class="blue">官方了解渠道：</span>微信搜 <span class="red">“奇瑞绿能 / 奇瑞汽车”</span> 公众号，或下载 <span class="red">“迅龙秒充”App</span>。</li>
+              <li><span class="lbl">① 场站归属：</span>所属公交公司、所在行政区及场站名称；</li>
+              <li><span class="lbl">② 车位条件：</span>外围可物理隔离车位数及拟开放时段；</li>
+              <li><span class="lbl">③ 配电容量：</span>现有专变总容量（kVA）及日间富余负荷；</li>
+              <li><span class="lbl">④ 场地空间：</span>储能柜摆放位置（及是否具备光伏顶棚/滑轨条件）；</li>
+              <li><span class="lbl">⑤ 合作意向：</span>倾向模式 A / B / C（官方资讯可查阅“奇瑞绿能 / 奇瑞汽车”公众号或“迅龙秒充”App）。</li>
             </ul>
           </div>
         </div>
@@ -450,7 +505,7 @@
     </div>
 
     <div class="footer">
-      注：具体车位布局、动线隔离方案及精确配电接入容量，由奇瑞绿能工程团队联合公交场站管理部门现场勘测核定。
+      说明：具体车位平面布置、人车物理隔离动线及配电接入方案，由奇瑞绿能工程团队会同公交场站管理及安全部门现场勘测核定。
     </div>
   </div>
 </body>
