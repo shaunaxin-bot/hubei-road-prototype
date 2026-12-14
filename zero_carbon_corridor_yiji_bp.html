@@ -8299,13 +8299,13 @@
                     <div class="p04-win-bar">
                         <div class="p04-win-left">
                             <span class="p04-win-dots"><i></i><i></i><i></i></span>
-                            <span class="p04-win-title">宁波国省道养护动态监测与外场管控平台</span>
+                            <span class="p04-win-title">结构监测平台 · CAD截面布点与实时波形</span>
                         </div>
-                        <button type="button" class="p04-win-zoom" onclick="openP04Modal('huashu')">大屏/收费站 🔍</button>
+                        <button type="button" class="p04-win-zoom" onclick="openP04Modal('huashu')">CAD/大屏/收费站 🔍</button>
                     </div>
-                    <div class="p04-win-screen is-dark is-cover" onclick="openP04Modal('huashu')" title="点击放大查看宁波路网监测GIS大屏与收费站管控界面">
-                        <img src="./assets/case_3_huashu_gis.png" alt="宁波市公路养护动态监测平台现网GIS大屏"/>
-                        <span class="p04-screen-badge">现网GIS/收费站切换 🔍</span>
+                    <div class="p04-win-screen" onclick="openP04Modal('huashu')" title="点击放大查看结构CAD截面波形、宁波GIS大屏与收费站管控界面">
+                        <img src="./assets/case_3_huashu_cad.png" alt="宁波结构设施智慧监测大数据平台CAD截面布点与实时波形曲线"/>
+                        <span class="p04-screen-badge">CAD波形/GIS大屏切换 🔍</span>
                     </div>
                     <div class="p04-ui-body">
                         <div class="p04-case-hd"><strong>③ G15部级试点与宁波路网</strong><span>交通运输部试点×华曙数字(CCRC)</span></div>
@@ -9346,14 +9346,19 @@
             ]
         },
         huashu: {
-            title: '华曙数字现网平台 · 宁波国省道动态监测与外场管控',
+            title: '华曙数字现网平台 · 结构监测CAD波形、宁波路网GIS与收费站管控',
             ctaLabel: '',
             ctaUrl: '',
             tabs: [
                 {
+                    label: '结构设施监测CAD截面与实时波形',
+                    src: './assets/case_3_huashu_cad.png',
+                    desc: '真实投运的结构设施智慧监测大数据平台：集成桥梁横断面CAD测点实时状态图、多测点毫秒级位移列表与长周期高频动态波形曲线，已服务G15杭州湾南接线部级试点。'
+                },
+                {
                     label: '宁波国省道养护动态监测GIS大屏',
                     src: './assets/case_3_huashu_gis.png',
-                    desc: '汇集宁波全市国省道桥梁、隧道及高边坡实时监测在线率、健康状况评估与分级预警处置，已服务G15杭州湾南接线部级试点。'
+                    desc: '汇集宁波全市国省道桥梁、隧道及高边坡实时监测在线率、健康状况评估与分级预警处置。'
                 },
                 {
                     label: '柴桥收费站重点车辆主动预警管控',
