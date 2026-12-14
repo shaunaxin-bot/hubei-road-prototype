@@ -6572,6 +6572,546 @@
             border-color: #cbd5e1 !important;
             font-weight: 800 !important;
         }
+
+        /* ================= 移动端自适应（≤900px）：全9页零裁切、零横向溢出、顶栏与推演表完整可读 ================= */
+        @media screen and (max-width: 900px) {
+            html, body {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+            body {
+                padding: 0 8px 18px !important;
+            }
+            .topbar {
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                margin: 0 -8px 10px !important;
+                padding: 8px 10px 7px !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 6px !important;
+            }
+            .topbar-brand {
+                width: 100%;
+                white-space: normal !important;
+                font-size: 11.6px !important;
+                line-height: 1.32 !important;
+                align-items: flex-start !important;
+            }
+            .topbar-brand span.dot {
+                margin-top: 4px;
+                flex-shrink: 0;
+            }
+            .topbar-nav {
+                display: flex !important;
+                width: 100%;
+                gap: 4px !important;
+                padding-bottom: 2px;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+            }
+            .nav-pill {
+                font-size: 10.2px !important;
+                padding: 3px 7px !important;
+            }
+            .topbar-actions {
+                width: 100%;
+                display: flex !important;
+                justify-content: flex-end !important;
+                flex-wrap: wrap !important;
+                gap: 5px !important;
+            }
+            .btn-mode {
+                font-size: 10.4px !important;
+                padding: 3px 8px !important;
+            }
+            .deck {
+                max-width: 100%;
+                gap: 10px !important;
+            }
+            .slide {
+                border-radius: 10px !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+            .slide-hd,
+            #p01 .cover-hero-band {
+                padding: 10px 12px !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 6px !important;
+            }
+            .p01-hero-flex {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 6px !important;
+            }
+            .slide-title,
+            .slide-hd .slide-title,
+            #p01 h1,
+            #p01 .p01-hero-left h1,
+            #p01 .cover-hero-left h1 {
+                font-size: 17px !important;
+                line-height: 1.34 !important;
+                white-space: normal !important;
+                word-break: break-word;
+            }
+            .slide-sub,
+            .slide-hd .slide-sub,
+            #p01 .cover-slogan {
+                font-size: 11.4px !important;
+                line-height: 1.42 !important;
+                white-space: normal !important;
+            }
+            .slide-hd-right,
+            .p01-hero-right {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                flex-wrap: wrap;
+                gap: 6px !important;
+                width: 100%;
+            }
+            .slide-hd-org,
+            .slide-hd-link {
+                white-space: normal !important;
+            }
+            .slide-bd,
+            #p01 .cover-body,
+            #p02 .slide-bd,
+            #p03 .slide-bd,
+            #p04 .slide-bd,
+            #p05 .slide-bd,
+            #p06 .slide-bd,
+            #p07 .slide-bd,
+            #p08 .slide-bd,
+            #p09 .slide-bd {
+                padding: 10px 12px 12px !important;
+                gap: 10px !important;
+                overflow: visible !important;
+            }
+            .callout-bar,
+            #p03 .callout-bar,
+            #p09 .callout-bar {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 6px !important;
+                padding: 8px 10px !important;
+            }
+            .callout-bar .hero-crimson-chip {
+                white-space: normal !important;
+            }
+            .present-footer {
+                margin: 10px auto 0 !important;
+                padding: 7px 10px !important;
+            }
+
+            /* P01 移动端重构：左侧拓扑与指标全宽居上，右侧三支柱依次下排 */
+            .p01-main-grid {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+            }
+            .p01-visual-panel {
+                padding: 10px !important;
+                gap: 8px !important;
+            }
+            .p01-vp-hd,
+            .p01-hw-top {
+                flex-wrap: wrap !important;
+            }
+            .p01-vp-subtag {
+                white-space: normal !important;
+            }
+            .p01-hw-ports {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 4px !important;
+            }
+            .p01-hw-port {
+                white-space: normal !important;
+                line-height: 1.25 !important;
+                padding: 3px 2px !important;
+            }
+            .p01-hw-bridge {
+                grid-template-columns: 1fr !important;
+                gap: 4px !important;
+            }
+            .p01-br-pill,
+            .p01-br-mid {
+                white-space: normal !important;
+                text-align: center !important;
+            }
+            .p01-sub-hw {
+                position: static !important;
+                flex-direction: row !important;
+                justify-content: center !important;
+                gap: 8px !important;
+                margin: 4px 4px 2px !important;
+            }
+            .p01-dark-kpis {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 6px !important;
+            }
+            .p01-dkpi-val {
+                font-size: 15px !important;
+            }
+            .p01-dkpi-lbl {
+                white-space: normal !important;
+                line-height: 1.3 !important;
+            }
+            .p01-tier,
+            .p01-tier.is-pain,
+            .p01-tier.is-moat,
+            .p01-tier.is-scale {
+                padding: 10px 11px !important;
+            }
+            .p01-tier-hd,
+            .p01-tier-hl {
+                flex-wrap: wrap !important;
+            }
+            .p01-thesis,
+            .p01-tier.is-pain .p01-thesis {
+                font-size: 13.5px !important;
+            }
+            .p01-flow-ribbon {
+                grid-template-columns: 1fr !important;
+                gap: 6px !important;
+                padding: 8px 10px !important;
+            }
+            .p01-flow-sep {
+                transform: rotate(90deg);
+                line-height: 1;
+                font-size: 11px;
+            }
+
+            /* P02 移动端：三行全部转为单列纵排 */
+            .p02-sec-hd {
+                flex-wrap: wrap !important;
+                align-items: flex-start !important;
+                gap: 5px !important;
+            }
+            .p02-sec-hl {
+                flex-wrap: wrap !important;
+                min-width: 0;
+            }
+            .p02-sec-title,
+            .p02-sec-chip {
+                white-space: normal !important;
+            }
+            .p02-why-3,
+            .p02-fund-4 {
+                grid-template-columns: 1fr !important;
+                gap: 8px !important;
+            }
+            .p02-why-title,
+            .p02-scale-lbl,
+            .p02-scale-num,
+            .p02-fcard-hd strong,
+            .p02-fcard-amt,
+            .p02-fcard-sub,
+            .p02-fcard-win {
+                white-space: normal !important;
+            }
+            .p02-scale-3 {
+                grid-template-columns: 1fr !important;
+                gap: 4px !important;
+            }
+            .p02-scale-arr {
+                transform: rotate(90deg);
+                height: 14px;
+                font-size: 13px;
+            }
+            .p02-scale-top,
+            .p02-fcard-hd {
+                flex-wrap: wrap !important;
+                gap: 4px !important;
+            }
+            .p02-fcard-budget,
+            .p02-fcard.is-gold .p02-fcard-budget {
+                white-space: normal !important;
+                line-height: 1.3 !important;
+            }
+
+            /* P03 移动端：核心双卡、产品形态、三档方案卡全转单列 */
+            .p03-v3-top,
+            .p03-dual-forms,
+            .p03-v3-tiers,
+            .p03-prod-visual,
+            .p03-prod-visual.is-yijin {
+                grid-template-columns: 1fr !important;
+                gap: 8px !important;
+            }
+            .p03-core-hd,
+            .p03-core-hl,
+            .p03-t-hd,
+            .p03-t-price-box,
+            .p03-eco-strip {
+                flex-wrap: wrap !important;
+            }
+            .p03-core-chip,
+            .p03-pv-ports span,
+            .p03-eco-strip b,
+            .p03-eco-strip span,
+            .p03-t-badge {
+                white-space: normal !important;
+            }
+            .p03-t-sub {
+                text-align: left !important;
+            }
+
+            /* P04 移动端：左右双栏、三舱模块、工程图卡、背书胶囊全转单列 */
+            .p04-v3-thesis {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+            }
+            .p04-v3-thesis span {
+                white-space: normal !important;
+            }
+            .p04-v3-grid,
+            .p04-chambers-3,
+            .p04-cred-pills {
+                grid-template-columns: 1fr !important;
+                gap: 8px !important;
+            }
+            .p04-sec-hd,
+            .p04-rack-top,
+            .p04-test-hd,
+            .p04-v3-phd {
+                flex-wrap: wrap !important;
+            }
+            .p04-test-hd span,
+            .p04-v3-phd span {
+                white-space: normal !important;
+            }
+            .p04-v3-proj {
+                grid-template-columns: 1fr !important;
+            }
+            .p04-v3-proj img {
+                width: 100% !important;
+                height: 150px !important;
+                border-right: none !important;
+                border-bottom: 1px solid #dbe4f0;
+            }
+
+            /* P05 移动端：双泳道、4步动作卡、底部双智能体导引全转纵排 */
+            .p05-cmp-hd {
+                flex-wrap: wrap !important;
+            }
+            .p05-cmp-pill {
+                white-space: normal !important;
+            }
+            .p05-lane {
+                grid-template-columns: 1fr !important;
+                gap: 6px !important;
+                padding: 8px !important;
+            }
+            .p05-lane.is-new::before,
+            .p05-arr.is-wall::before,
+            .p05-st-arr::before {
+                display: none !important;
+            }
+            .p05-loop-bar {
+                margin: 2px 0 0 !important;
+                height: auto !important;
+                border: none !important;
+            }
+            .p05-loop-pill {
+                transform: none !important;
+                white-space: normal !important;
+                text-align: center !important;
+                padding: 4px 10px !important;
+            }
+            .p05-v3-steps,
+            .p05-agent-bridge {
+                grid-template-columns: 1fr !important;
+                gap: 7px !important;
+            }
+            .p05-st-arr {
+                height: 24px;
+            }
+            .p05-st-arr span {
+                transform: rotate(90deg);
+            }
+            .p05-st-top,
+            .p05-st-kpi {
+                flex-wrap: wrap !important;
+            }
+            .p05-ab-lead {
+                padding: 5px 9px !important;
+                justify-content: center;
+            }
+            .p05-ab-link {
+                flex-wrap: wrap !important;
+            }
+            .p05-ab-desc {
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+                flex: 1 1 100% !important;
+            }
+
+            /* P06 & P07 移动端：动画单列＋对照表转竖向卡片＋底部汇总条 */
+            #p07 .sim-box {
+                min-height: 0 !important;
+            }
+            .sim-head {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+            }
+            .sim-ctrls {
+                width: 100%;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+            .sim-rail,
+            #p06 .sim-rail,
+            #p07 .sim-rail {
+                grid-template-columns: 1fr !important;
+                gap: 4px !important;
+            }
+            .sim-grid {
+                grid-template-columns: 1fr !important;
+                gap: 8px !important;
+            }
+            .sim-pane-head {
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+            .sim-bp,
+            #p06 .sim-bp,
+            #p07 .sim-bp {
+                grid-template-columns: 1fr !important;
+                min-height: 0 !important;
+                height: auto !important;
+            }
+            .sim-svg {
+                border-right: none !important;
+                border-bottom: 1px solid #e2e8f0;
+                height: auto !important;
+            }
+            .p06-tbl-card {
+                overflow: visible !important;
+                border: none !important;
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+            #p06 table.meida-tbl,
+            #p07 table.meida-tbl,
+            #p06 table.meida-tbl tbody,
+            #p07 table.meida-tbl tbody,
+            #p06 table.meida-tbl tr,
+            #p07 table.meida-tbl tr,
+            #p06 table.meida-tbl td,
+            #p07 table.meida-tbl td {
+                display: block !important;
+                width: 100% !important;
+            }
+            #p06 table.meida-tbl thead,
+            #p07 table.meida-tbl thead {
+                display: none !important;
+            }
+            #p06 table.meida-tbl tr,
+            #p07 table.meida-tbl tr {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                border-left: 3px solid #0f2b5b !important;
+                border-radius: 7px !important;
+                padding: 6px 9px !important;
+                margin-bottom: 6px !important;
+            }
+            #p06 table.meida-tbl tr:last-child,
+            #p07 table.meida-tbl tr:last-child {
+                margin-bottom: 0 !important;
+            }
+            #p06 table.meida-tbl tr.sim-active,
+            #p07 table.meida-tbl tr.sim-active {
+                background: #f0f6ff !important;
+                border-color: #0f2b5b !important;
+            }
+            #p06 table.meida-tbl td,
+            #p07 table.meida-tbl td {
+                border-bottom: none !important;
+                padding: 2px 0 !important;
+                font-size: 11px !important;
+                line-height: 1.4 !important;
+            }
+            #p06 table.meida-tbl td:nth-child(1),
+            #p07 table.meida-tbl td:nth-child(1) {
+                border-bottom: 1px dashed #e2e8f0 !important;
+                padding-bottom: 4px !important;
+                margin-bottom: 3px !important;
+            }
+            #p06 table.meida-tbl td:nth-child(2)::before,
+            #p07 table.meida-tbl td:nth-child(2)::before {
+                content: "传统：";
+                font-weight: 800;
+                color: #475569;
+            }
+            #p06 table.meida-tbl td:nth-child(3)::before,
+            #p07 table.meida-tbl td:nth-child(3)::before {
+                content: "本方案：";
+                font-weight: 800;
+                color: #0f2b5b;
+            }
+            #p06 table.meida-tbl td:nth-child(4),
+            #p07 table.meida-tbl td:nth-child(4) {
+                padding-top: 3px !important;
+            }
+            .p06-agent-bar,
+            #p07 .p06-agent-bar {
+                grid-template-columns: 1fr !important;
+                gap: 7px !important;
+                padding: 8px 10px !important;
+            }
+
+            /* P08 移动端：4引擎卡片与2大底部支柱转单列 */
+            .p07-cards-4,
+            .p07-bottom-2 {
+                grid-template-columns: 1fr !important;
+                gap: 9px !important;
+            }
+            .p07-sc-hd,
+            .p07-sc-num-row,
+            .p07-pillar-hd,
+            .p07-pillar-hl {
+                flex-wrap: wrap !important;
+            }
+            .p07-sc-price,
+            .p07-sc-pct,
+            .p07-sc-partner,
+            .p07-pillar-chip {
+                white-space: normal !important;
+            }
+
+            /* P09 移动端：三方底座、三阶路线与三轨合作转单列 */
+            .p08-hub-bar {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 6px !important;
+            }
+            .p08-hub-chip,
+            .p08-col-sub,
+            .p08-stage-time,
+            .p08-kpi-chip,
+            .p08-track-tag,
+            .p08-role-tag {
+                white-space: normal !important;
+            }
+            .p08-partners-3,
+            .p08-mid-grid {
+                grid-template-columns: 1fr !important;
+                gap: 9px !important;
+            }
+            .p08-role-hd,
+            .p08-col-hd,
+            .p08-stage-hd,
+            .p08-track-hd,
+            .p08-kpi-row {
+                flex-wrap: wrap !important;
+            }
+        }
     </style>
 </head>
 <body class="present-mode">
@@ -8175,6 +8715,9 @@
         document.getElementById('slideIndicator').textContent = `P0${currentIdx + 1}/P0${slides.length}`;
         if (currentIdx === 5 && window.triggerMeidaSim) window.triggerMeidaSim();
         if (currentIdx === 6 && window.triggerWideningSim) window.triggerWideningSim();
+        if (document.body.classList.contains('present-mode') && window.innerWidth <= 900) {
+            window.scrollTo(0, 0);
+        }
     }
 
     function stepSlide(delta) {
