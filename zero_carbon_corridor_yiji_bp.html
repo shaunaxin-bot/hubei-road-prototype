@@ -6573,6 +6573,147 @@
             font-weight: 800 !important;
         }
 
+        /* ================= P04 工程案例（3×3等高合流矩阵＋内嵌DeepQA客户界面按钮） ================= */
+        #p04 .slide-bd {
+            gap: 8px !important;
+            padding: 10px 24px 11px !important;
+        }
+        #p04 .p04-v3-thesis {
+            padding: 6px 13px !important;
+        }
+        #p04 .p04-v3-grid {
+            grid-template-columns: 1.04fr 0.96fr !important;
+            gap: 14px !important;
+            align-items: stretch !important;
+        }
+        #p04 .p04-v3-col {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 7px !important;
+        }
+        .p04-cases-3 {
+            display: grid;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 8px;
+            flex: 1;
+            min-height: 0;
+        }
+        .p04-case-card {
+            background: #ffffff;
+            border: 1px solid #dbe2ea;
+            border-left: 3.5px solid #0f2b5b;
+            border-radius: 9px;
+            padding: 8px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 4.5px;
+            min-width: 0;
+        }
+        .p04-case-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .p04-case-hd strong {
+            font-size: 12px;
+            font-weight: 800;
+            color: #0f2b5b;
+            line-height: 1.25;
+        }
+        .p04-case-hd span {
+            font-size: 9.4px;
+            font-weight: 700;
+            color: #0f2b5b;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 1px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .p04-case-fact {
+            font-size: 10.5px;
+            line-height: 1.38;
+            color: #1f2937;
+        }
+        .p04-case-fact strong {
+            color: #0f2b5b;
+        }
+        .p04-case-reuse {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 4px 8px;
+            font-size: 10.1px;
+            line-height: 1.34;
+            color: #111827;
+        }
+        .p04-case-reuse b {
+            color: #0f2b5b;
+            font-weight: 800;
+        }
+        .p04-case-reuse .attn-red {
+            color: #9b1c1c !important;
+            font-weight: 800 !important;
+        }
+        .p04-case-reuse.is-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #f0f5fc;
+            border-color: #bfdbfe;
+        }
+        .p04-deepqa-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #0f2b5b;
+            color: #ffffff !important;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3.5px 9px;
+            border-radius: 5px;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 1px 4px rgba(15, 43, 91, 0.18);
+            transition: background 0.15s ease;
+        }
+        .p04-deepqa-btn:hover {
+            background: #9b1c1c;
+        }
+        #p04 .p04-v3-proj {
+            grid-template-columns: 132px 1fr !important;
+            border: 1px solid #dbe2ea !important;
+            border-radius: 9px !important;
+        }
+        #p04 .p04-v3-proj img {
+            width: 132px !important;
+            height: 100% !important;
+            max-height: 124px !important;
+            object-fit: cover !important;
+            border-right: 1px solid #dbe2ea !important;
+        }
+        #p04 .p04-v3-pmeta {
+            padding: 7px 11px !important;
+            justify-content: space-between !important;
+            gap: 4px !important;
+            min-width: 0;
+        }
+        #p04 .p04-v3-pdesc {
+            font-size: 10.4px !important;
+            line-height: 1.36 !important;
+        }
+        #p04 .callout-bar {
+            margin-top: 0 !important;
+            padding: 6px 13px !important;
+            font-size: 10.8px !important;
+            line-height: 1.36 !important;
+        }
+
         /* ================= 移动端自适应（≤900px）：全9页零裁切、零横向溢出、顶栏与推演表完整可读 ================= */
         @media screen and (max-width: 900px) {
             html, body {
@@ -6870,6 +7011,7 @@
                 white-space: normal !important;
             }
             .p04-v3-grid,
+            #p04 .p04-v3-grid,
             .p04-chambers-3,
             .p04-cred-pills {
                 grid-template-columns: 1fr !important;
@@ -6893,6 +7035,29 @@
                 height: 150px !important;
                 border-right: none !important;
                 border-bottom: 1px solid #dbe4f0;
+            }
+            .p04-cases-3 {
+                grid-template-rows: none !important;
+                grid-template-columns: 1fr !important;
+                gap: 8px !important;
+            }
+            .p04-case-hd,
+            .p04-case-reuse.is-action {
+                flex-wrap: wrap !important;
+            }
+            .p04-case-hd span,
+            .p04-deepqa-btn {
+                white-space: normal !important;
+            }
+            #p04 .p04-v3-proj {
+                grid-template-columns: 1fr !important;
+            }
+            #p04 .p04-v3-proj img {
+                width: 100% !important;
+                height: 150px !important;
+                max-height: none !important;
+                border-right: none !important;
+                border-bottom: 1px solid #dbe2ea !important;
             }
 
             /* P05 移动端：双泳道、4步动作卡、底部双智能体导引全转纵排 */
@@ -7125,7 +7290,7 @@
         <a class="nav-pill active" href="#p01" data-idx="0">P01 总览</a>
         <a class="nav-pill" href="#p02" data-idx="1">P02 市场空间</a>
         <a class="nav-pill" href="#p03" data-idx="2">P03 产品定价</a>
-        <a class="nav-pill" href="#p04" data-idx="3">P04 核心技术</a>
+        <a class="nav-pill" href="#p04" data-idx="3">P04 工程案例</a>
         <a class="nav-pill" href="#p05" data-idx="4">P05 业务闭环</a>
         <a class="nav-pill" href="#p06" data-idx="5">P06 汛期实演</a>
         <a class="nav-pill" href="#p07" data-idx="6">P07 扩建实演</a>
@@ -7639,12 +7804,12 @@
         </div>
     </section>
 
-    <!-- P04 核心技术护城河与机构级实证 -->
+    <!-- P04 工程案例：部省路网现网应用 × 国家级工程监测实绩 -->
     <section class="slide" id="p04">
         <div class="slide-hd">
             <div class="slide-hd-left">
-                <h2 class="slide-title">核心技术：<span class="title-yiji">42表自动对齐</span>×物理机理×多源实景校验</h2>
-                <div class="slide-sub">物理机理约束·部省数据平台实测×三大国家超级工程实证</div>
+                <h2 class="slide-title">工程案例：<span class="title-yiji">部省路网现网应用</span>×国家级工程监测实绩</h2>
+                <div class="slide-sub">三大底层工程模块均经部省平台、交通运输部试点及国家级工程现网运行验证，合流封装为专网标品</div>
             </div>
             <div class="slide-hd-right">
                 <span class="cover-num">P04/09</span>
@@ -7653,102 +7818,83 @@
         </div>
         <div class="slide-bd">
             <div class="p04-v3-thesis">
-                <strong>法定总账壁垒：国统制42表运行15+年<em class="attn-red" style="font-style:normal;">跨规划计划/工程建设/养护运营/财务应急</em>，轻量化桩号映射GIS、免除矢量冗余</strong>
-                <span>机理约束·结论100%可溯源</span>
+                <strong>工程合流底座：并非单点概念试制——左栏已跑通<em class="attn-red" style="font-style:normal;">部省42表治理、部级轻量化试点与外场管控</em>，右栏已跑通国家级工程深层解耦</strong>
+                <span>成熟模块合流·现网可核验</span>
             </div>
 
             <div class="p04-v3-grid">
-                <!-- 左栏：专网三舱架构 + 三处真实机构与路网实测 -->
+                <!-- 左栏：部省平台与路网现网应用（验证【一机】建账→联网→外场管控） -->
                 <div class="p04-v3-col">
                     <div class="p04-sec-hd">
-                        <span class="p04-sec-tag">A·架构与实测</span>
-                        <span class="p04-sec-title">【一机×一筋】专网三舱主机 × 三处真实场景校验</span>
+                        <span class="p04-sec-tag">A·部省平台与路网现网应用</span>
+                        <span class="p04-sec-title">验证【一机】跨省标准表建账 → 轻量化联网 → 外场秒级管控</span>
                     </div>
 
-                    <div class="p04-rack-card">
-                        <div class="p04-rack-top">
-                            <strong>【一机×一筋】深层灾变AI研判主机（专网单机 / 算力纯核）</strong>
-                            <div class="p04-rack-leds">
-                                <span><i class="p04-led"></i>PWR</span>
-                                <span><i class="p04-led is-ai"></i>AI</span>
-                            </div>
+                    <div class="p04-cases-3">
+                        <div class="p04-case-card">
+                            <div class="p04-case-hd"><strong>① 全国公路水运工程试验检测数据直报平台</strong><span>交通运输部安质司</span></div>
+                            <div class="p04-case-fact"><strong>现网建设：</strong>联合交通运输部安全与质量监督管理司规划建设全国跨省试验检测标准数据表直报与质量溯源底座。</div>
+                            <div class="p04-case-reuse"><b>本项目复用：</b>验证跨省统一国标表直连解析与全链路100%可溯源，支撑【一机】7天免清洗建账。</div>
                         </div>
-                        <div class="p04-chambers-3">
-                            <div class="p04-chamber">
-                                <div class="p04-ch-hd">1.全周期年报治理舱</div>
-                                <div class="p04-ch-body"><b>基础版15+年跨部门42表</b><span class="attn-red">不替代原系统免清洗直读</span>；<b>专业版</b>同桩融合CBMS/CPMS、定检报告与交通量。</div>
-                                <div class="p04-ch-foot">四条线总账·线性桩号对齐</div>
-                            </div>
-                            <div class="p04-chamber is-gold">
-                                <div class="p04-ch-hd">2.机理推理与解调舱</div>
-                                <div class="p04-ch-body"><b>14B行业专识＋渗流动载核</b>耦合强降水渗流×49吨动载，叠加【一筋】≤1με光栅真值。</div>
-                                <div class="p04-ch-foot">1～2秒定性·全程溯源</div>
-                            </div>
-                            <div class="p04-chamber">
-                                <div class="p04-ch-hd">3.物理单向安全网闸</div>
-                                <div class="p04-ch-body"><b>内网只读·白名单脱敏输出</b>直推百度/高德导航分流指令与改扩建安全管控包。</div>
-                                <div class="p04-ch-foot">原始数据绝对不出域</div>
-                            </div>
-                        </div>
-                        <div class="p04-rack-foot">承载「工程智能体」四步内核（感知→联判→推控→进化）· 90%以上出厂固化 · 7天部署免专职运维</div>
-                    </div>
 
-                    <div class="p04-tests-3">
-                        <div class="p04-test-card">
-                            <div class="p04-test-hd"><strong>交通运输部安质司数据直报平台</strong><span>部级数据底座</span></div>
-                            <div class="p04-test-desc">联合交通运输部安全与质量监督管理司规划建设全国公路水运工程试验检测数据直报平台，完成标准表直连验证与全链路100%可溯源。</div>
+                        <div class="p04-case-card">
+                            <div class="p04-case-hd"><strong>② 湖北省公路数据治理与汛前筛查专项</strong><span>湖北省公路事业发展中心·2026-57-3-2</span></div>
+                            <div class="p04-case-fact"><strong>现网建设：</strong>联合湖北省军民融合研究院（长江产业集团）等省属国企与华曙数字实施《面向公路数字化转型的数据分类分级及治理长效机制研究》。</div>
+                            <div class="p04-case-reuse is-action">
+                                <span><b>本项目复用：</b>跑通省级<em class="attn-red" style="font-style:normal;">跨部门42表隐患筛查闭环</em>并交付业务端</span>
+                                <a class="p04-deepqa-btn" href="https://shaunaxin-bot.github.io/hubei-road-prototype/?mode=standalone&view=deepqa" target="_blank" rel="noopener noreferrer">客户研判界面（DeepQA） ↗</a>
+                            </div>
                         </div>
-                        <div class="p04-test-card">
-                            <div class="p04-test-hd"><strong>湖北省公路事业发展中心专项实测</strong><span>2026-57-3-2</span></div>
-                            <div class="p04-test-desc">联合湖北省军民融合研究院（长江产业集团）等省属国企与华曙数字共担《面向公路数字化转型的数据分类分级及治理长效机制研究》，面向省公路真实业务场景验证汛前筛查。</div>
-                        </div>
-                        <div class="p04-test-card">
-                            <div class="p04-test-hd"><strong>华曙数字技术（浙江）有限公司</strong><span>宁波交投×中交养护系</span></div>
-                            <div class="p04-test-desc">宁波交投实控、中交养护参股（母公司具公路综合甲级＋桥隧专项），依托宁波智慧高速与信创算力校验。</div>
+
+                        <div class="p04-case-card">
+                            <div class="p04-case-hd"><strong>③ G15杭州湾南接线试点与宁波路网管控</strong><span>交通运输部试点×华曙数字(CCRC)</span></div>
+                            <div class="p04-case-fact"><strong>现网建设：</strong>承接G15杭州湾跨海大桥南接线桥群轻量化监测（部试点）、宁波国省道养护动态监测平台，及柴桥等收费站重点车预警、长溪岭等隧道群情报板/限速标/广播联动。</div>
+                            <div class="p04-case-reuse"><b>本项目复用：</b>现网跑通<em class="attn-red" style="font-style:normal;">轻量化监测＋重载车预警＋情报板/限速秒级管控</em>，直通P06/P07执行链。</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 右栏：三大国家超级工程实绩 + 科研专利硬核背书 -->
+                <!-- 右栏：国家级工程深层监测实绩（验证【一筋】解耦算法与极端耐候） -->
                 <div class="p04-v3-col">
                     <div class="p04-sec-hd">
-                        <span class="p04-sec-tag is-gold">B·科研与工程背书</span>
-                        <span class="p04-sec-title">交大为达科研平台 × 三大国家超级工程长期实绩</span>
+                        <span class="p04-sec-tag">B·国家级工程深层监测实绩</span>
+                        <span class="p04-sec-title">验证【一筋】≤1με解耦算法（GB/T 43256-2023）</span>
                     </div>
 
-                    <div class="p04-projs-3">
+                    <div class="p04-cases-3">
                         <div class="p04-v3-proj">
                             <img src="./assets/proj_1_huajiang.jpg" alt="花江峡谷大桥全桥实景"/>
                             <div class="p04-v3-pmeta">
-                                <div class="p04-v3-phd"><strong>花江峡谷大桥（世界第一高桥）</strong><span>运营期监测实证</span></div>
-                                <div class="p04-v3-pdesc">主跨<strong>1,420m</strong>、桥面高差<strong>625m</strong>；完成特大跨径悬索桥<strong>智慧缆索</strong>运营期隐蔽受力与温湿度长周期解耦验证。</div>
+                                <div class="p04-v3-phd"><strong>④ 花江峡谷大桥（世界第一高桥）</strong><span>主跨1,420m·运营期在役</span></div>
+                                <div class="p04-v3-pdesc">桥面高差<strong>625m</strong>；完成特大跨径悬索桥<strong>智慧缆索</strong>运营期隐蔽受力监测与季节温湿度长周期在线解耦。</div>
+                                <div class="p04-case-reuse"><b>本项目复用：</b>剥离季节温漂干扰，支撑存量重点桥梁与高边坡长周期劣化标定。</div>
                             </div>
                         </div>
+
                         <div class="p04-v3-proj">
                             <img src="./assets/proj_2_zhangjinggao.jpg" alt="张靖皋长江大桥双塔与猫道索实景"/>
                             <div class="p04-v3-pmeta">
-                                <div class="p04-v3-phd"><strong>张靖皋长江大桥（世界第一跨度）</strong><span>施工期安全实证</span></div>
-                                <div class="p04-v3-pdesc">主跨<strong>2,300m</strong>；服务特大型悬索桥<strong>智慧缆索与猫道索</strong>施工期高密度受力感知，沉淀隐蔽失稳边界经验。</div>
+                                <div class="p04-v3-phd"><strong>⑤ 张靖皋长江大桥（世界第一跨度）</strong><span>主跨2,300m·施工期业绩</span></div>
+                                <div class="p04-v3-pdesc">服务特大型悬索桥<strong>智慧缆索与猫道索</strong>施工期高密度受力感知，攻克强风振与施工机械高频扰动耦合难题。</div>
+                                <div class="p04-case-reuse"><b>本项目复用：</b>沉淀<em class="attn-red" style="font-style:normal;">施工强振噪剥离与微滑移识别算法</em>，同源用于P07改扩建开挖监测。</div>
                             </div>
                         </div>
+
                         <div class="p04-v3-proj">
                             <img src="./assets/proj_3_tlp.jpg" alt="深水张力腿海油 TLP 平台实景"/>
                             <div class="p04-v3-pmeta">
-                                <div class="p04-v3-phd"><strong>深水海油TLP平台（亚洲首座）</strong><span>极端工况在役验证</span></div>
-                                <div class="p04-v3-pdesc">承担深水张力腿平台<strong>智慧系泊缆</strong>与水下隐蔽结构在线安全研判，奠定央国企高门槛准入信用背书。</div>
+                                <div class="p04-v3-phd"><strong>⑥ 深水海油TLP平台（亚洲首座）</strong><span>极端深水工况在役</span></div>
+                                <div class="p04-v3-pdesc">承担深水张力腿平台<strong>智慧系泊缆</strong>与水下隐蔽结构全天候在线安全研判，通过海洋石油严苛工业级验收。</div>
+                                <div class="p04-case-reuse"><b>本项目复用：</b>验证无源光栅无电抗雷与高压浸泡长期可靠度，适配暴雨水毁暗涵监测。</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="p04-cred-box">
-                        <div class="p04-cred-pills">
-                            <div class="p04-cred-pill"><b>170+项</b><span>授权发明专利并入</span></div>
-                            <div class="p04-cred-pill"><b>GB/T 43256-2023</b><span>主导国家标准背书</span></div>
-                            <div class="p04-cred-pill"><b>2项二等奖</b><span>国家级学会科研成果</span></div>
-                        </div>
-                        <div class="p04-cred-note"><strong>交大为达 × 北京交通大学双教育部级平台：</strong>支撑央国企高标准技术准入与【一筋】物理量值溯源，摒弃全线高密度铺设重资产模式。</div>
-                    </div>
                 </div>
+            </div>
+
+            <div class="callout-bar">
+                <div><strong>案例合流结论：</strong>部省42表底座（已交付DeepQA客户界面）＋浙江现网轻量化监测与情报板管控＋三大工程≤1με解耦算法，合流封装为【一机×一筋】标准化产品。</div>
+                <span class="hero-crimson-chip" style="white-space:nowrap;">成熟模块合流·非概念试制</span>
             </div>
         </div>
     </section>
@@ -8590,11 +8736,11 @@
                 <div class="p08-partners-3">
                     <div class="p08-role-card">
                         <div class="p08-role-hd"><span>华曙数字技术（浙江）有限公司</span><span class="p08-role-tag">国资×央企参股</span></div>
-                        <div class="p08-role-desc">宁波交投实控（宁波交通试验检测90%＋宁波交投资源10%；中交基础设施养护集团参股母公司25%）；携公路综合甲级与桥隧专项资质、宁波智慧高速信创算力及湖北2026-57-3-2省厅项目实绩，提供数据工程与华中/长三角落地入口。</div>
+                        <div class="p08-role-desc">宁波交投实控（宁波交通试验检测90%＋宁波交投资源10%，中交养护参股母公司25%）；自身具CCRC信安资质、母公司具公路综合甲级与桥隧专项，携G15部级试点与湖北2026-57-3-2实绩提供华中/长三角入口。</div>
                     </div>
                     <div class="p08-role-card">
-                        <div class="p08-role-hd"><span>交大为达×北京交通大学双教育部级平台</span><span class="p08-role-tag">科研×实绩</span></div>
-                        <div class="p08-role-desc">依托双教育部级科研平台底座，并入170+专利、国标GB/T 43256-2023及花江、张靖皋、TLP三大超级工程背书。</div>
+                        <div class="p08-role-hd"><span>深层光栅感知与机理算法团队</span><span class="p08-role-tag">国标×工程实绩</span></div>
+                        <div class="p08-role-desc">编制国标GB/T 43256-2023，携花江、张靖皋、深水海油TLP三大国家级工程在役监测实绩，提供【一筋】解调核心件与机理算法底座。</div>
                     </div>
                     <div class="p08-role-card is-slot">
                         <div class="p08-role-hd"><span>属地检测×设计总包×生态伙伴</span><span class="p08-role-tag">合规协同×推广</span></div>
