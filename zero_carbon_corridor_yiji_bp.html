@@ -6732,7 +6732,7 @@
         }
         .p02-ag-anchor {
             display: grid;
-            grid-template-columns: 1.28fr 1.05fr 0.92fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 11px;
             flex-shrink: 0;
         }
@@ -6745,29 +6745,39 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 2px;
+            gap: 2.5px;
+        }
+        .p02-anc-item.is-right {
+            border-left-color: #9b1c1c;
         }
         .p02-anc-top {
             display: flex;
-            align-items: baseline;
+            align-items: center;
             justify-content: space-between;
             gap: 6px;
         }
         .p02-anc-lbl {
-            font-size: 10.4px;
-            font-weight: 800;
-            color: #334155;
-        }
-        .p02-anc-num {
-            font-size: 14.5px;
+            font-size: 10.6px;
             font-weight: 800;
             color: #0f2b5b;
+        }
+        .p02-anc-tag {
+            font-size: 8.8px;
+            font-weight: 800;
+            color: #9b1c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 0.5px 5.5px;
+            border-radius: 4px;
             white-space: nowrap;
         }
         .p02-anc-desc {
-            font-size: 9.6px;
-            line-height: 1.32;
-            color: #334155;
+            font-size: 9.7px;
+            line-height: 1.34;
+            color: #1f2937;
+        }
+        .p02-anc-desc strong {
+            color: #0f2b5b;
         }
 
         /* ================= P04 工程案例（上78%三联真实系统实机界面 ＋ 下22%三大工程紧凑矩阵 ＋ 页内高清灯箱） ================= */
@@ -8046,28 +8056,28 @@
                 </div>
             </div>
 
-            <!-- 底部1行锚点条：市场总盘与三年落地目标 -->
+            <!-- 底部1行痛点区：三大买单触发痛点（解释为什么必须列支上方经费） -->
             <div class="p02-ag-anchor">
                 <div class="p02-anc-item">
                     <div class="p02-anc-top">
-                        <span class="p02-anc-lbl">公路5年可触达经费总盘</span>
-                        <span class="p02-anc-num">120～180亿</span>
+                        <span class="p02-anc-lbl">痛点①｜存量管养·查不出且铺不起</span>
+                        <span class="p02-anc-tag">对应左舱排查费</span>
                     </div>
-                    <div class="p02-anc-desc">左舱存量盘45～75亿（防汛抗冰排查4～6亿＋年审保通10～20亿＋【一筋】专款30～50亿）＋ 右舱改扩建1.5%安全费75～100亿</div>
+                    <div class="p02-anc-desc">42表静态归档难识暗涵渗流与冻融滑移；全线高密铺硬件造价高、立项难，<strong>倒逼先用【一机】7天筛出1%～3%高危点再配【一筋】</strong>。</div>
                 </div>
                 <div class="p02-anc-item">
                     <div class="p02-anc-top">
-                        <span class="p02-anc-lbl">三年阶段性落地目标</span>
-                        <span class="p02-anc-num">年营收1～2亿级</span>
+                        <span class="p02-anc-lbl">痛点②｜防汛抗冰·事后报送难履职</span>
+                        <span class="p02-anc-tag">对应安全考核专款</span>
                     </div>
-                    <div class="p02-anc-desc">落地5～8省、部署80～120套【一机】，年均服务50～80个改扩建标段与40～60处【一筋】核心断面</div>
+                    <div class="p02-anc-desc">极端暴雨冻雨突发时人工巡查滞后，公路中心与运营方急需<strong>灾前≥30分钟可签批、全链路可溯源的事前排查与封控凭据</strong>。</div>
                 </div>
-                <div class="p02-anc-item">
+                <div class="p02-anc-item is-right">
                     <div class="p02-anc-top">
-                        <span class="p02-anc-lbl">2029跨行业延展空间</span>
-                        <span class="p02-anc-num">300～500亿级</span>
+                        <span class="p02-anc-lbl">痛点③｜改扩建·扰动易垮＋核减倒逼</span>
+                        <span class="p02-anc-tag">对应右舱1.5%安全费</span>
                     </div>
-                    <div class="p02-anc-desc">复用核心底座横向拓展水利2.5%安全费、矿山3.5%安全费及深水海洋防灾专项</div>
+                    <div class="p02-anc-desc">拼宽开挖扰动边坡与地下管线极易滑塌阻断；且建安<strong>1.5%法定安全费未合规支用将被审计核减</strong>，总包有刚性动机现款直采。</div>
                 </div>
             </div>
         </div>
