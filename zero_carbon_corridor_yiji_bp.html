@@ -1788,7 +1788,7 @@
                 background: #ffffff !important;
                 width: 100% !important;
             }
-            .topbar, .present-footer, #p04TableCtrls, .sim-play-btn { display: none !important; }
+            .topbar, .present-footer, #p04TableCtrls, .sim-play-btn, #p04Lightbox { display: none !important; }
             .deck {
                 display: block !important;
                 width: 100% !important;
@@ -6573,69 +6573,200 @@
             font-weight: 800 !important;
         }
 
-        /* ================= P04 工程案例（3×3等高合流矩阵＋内嵌DeepQA客户界面按钮） ================= */
+        /* ================= P04 工程案例（上78%三联真实系统实机界面 ＋ 下22%三大工程紧凑矩阵 ＋ 页内高清灯箱） ================= */
         #p04 .slide-bd {
-            gap: 8px !important;
-            padding: 10px 24px 11px !important;
+            gap: 6px !important;
+            padding: 8px 22px 9px !important;
+            justify-content: space-between !important;
         }
-        #p04 .p04-v3-thesis {
-            padding: 6px 13px !important;
-        }
-        #p04 .p04-v3-grid {
-            grid-template-columns: 1.04fr 0.96fr !important;
-            gap: 14px !important;
-            align-items: stretch !important;
-        }
-        #p04 .p04-v3-col {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 7px !important;
-        }
-        .p04-cases-3 {
-            display: grid;
-            grid-template-rows: repeat(3, 1fr);
+        #p04 .p04-sec-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             gap: 8px;
+            flex-shrink: 0;
+        }
+        #p04 .p04-sec-hd-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        #p04 .p04-sec-hint {
+            font-size: 9.8px;
+            font-weight: 700;
+            color: #0f2b5b;
+            background: #eef3f9;
+            border: 1px solid #bfdbfe;
+            padding: 1.5px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .p04-ui-grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 11px;
             flex: 1;
             min-height: 0;
+            align-items: stretch;
         }
-        .p04-case-card {
+        .p04-ui-card {
             background: #ffffff;
-            border: 1px solid #dbe2ea;
-            border-left: 3.5px solid #0f2b5b;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #0f2b5b;
             border-radius: 9px;
-            padding: 8px 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0;
+            box-shadow: 0 2px 7px rgba(15, 43, 91, 0.05);
+        }
+        .p04-ui-card.is-featured {
+            border-color: #0f2b5b;
+            border-top: 3px solid #9b1c1c;
+            box-shadow: 0 3px 12px rgba(15, 43, 91, 0.12);
+        }
+        .p04-win-bar {
+            background: #0f2b5b;
+            color: #f8fafc;
+            padding: 3.5px 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .p04-win-bar.is-featured {
+            background: linear-gradient(90deg, #0b1f44 0%, #163970 100%);
+        }
+        .p04-win-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+        .p04-win-dots {
+            display: inline-flex;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+        .p04-win-dots i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            display: block;
+        }
+        .p04-win-dots i:first-child { background: #f87171; }
+        .p04-win-dots i:nth-child(2) { background: #fbbf24; }
+        .p04-win-dots i:nth-child(3) { background: #34d399; }
+        .p04-win-title {
+            font-size: 9.8px;
+            font-weight: 700;
+            color: #e2e8f0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .p04-win-zoom,
+        .p04-win-link {
+            font-size: 9px;
+            font-weight: 700;
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 4px;
+            padding: 1px 6px;
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .p04-win-zoom:hover,
+        .p04-win-link:hover {
+            background: #9b1c1c;
+            border-color: #fecaca;
+        }
+        .p04-win-screen {
+            position: relative;
+            width: 100%;
+            height: 174px;
+            background: #f8fafc;
+            border-bottom: 1px solid #dbe2ea;
+            cursor: zoom-in;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .p04-win-screen.is-dark {
+            background: #041028;
+        }
+        .p04-win-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center top;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+        .p04-win-screen.is-cover img {
+            object-fit: cover;
+            object-position: center;
+        }
+        .p04-win-screen:hover img {
+            transform: scale(1.018);
+        }
+        .p04-screen-badge {
+            position: absolute;
+            right: 6px;
+            bottom: 6px;
+            background: rgba(15, 43, 91, 0.88);
+            color: #ffffff;
+            font-size: 9.2px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+        }
+        .p04-ui-card.is-featured .p04-screen-badge {
+            background: rgba(155, 28, 28, 0.92);
+        }
+        .p04-ui-body {
+            padding: 6.5px 9.5px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 4.5px;
-            min-width: 0;
+            gap: 4px;
+            flex: 1;
+            min-height: 0;
         }
         .p04-case-hd {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 6px;
         }
         .p04-case-hd strong {
-            font-size: 12px;
+            font-size: 11.4px;
             font-weight: 800;
             color: #0f2b5b;
-            line-height: 1.25;
+            line-height: 1.24;
         }
         .p04-case-hd span {
-            font-size: 9.4px;
+            font-size: 8.8px;
             font-weight: 700;
             color: #0f2b5b;
             background: #f8fafc;
             border: 1px solid #cbd5e1;
-            padding: 1px 7px;
+            padding: 1px 5.5px;
             border-radius: 4px;
             white-space: nowrap;
             flex-shrink: 0;
         }
         .p04-case-fact {
-            font-size: 10.5px;
-            line-height: 1.38;
+            font-size: 9.9px;
+            line-height: 1.34;
             color: #1f2937;
         }
         .p04-case-fact strong {
@@ -6645,9 +6776,9 @@
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 5px;
-            padding: 4px 8px;
-            font-size: 10.1px;
-            line-height: 1.34;
+            padding: 3.5px 7px;
+            font-size: 9.6px;
+            line-height: 1.3;
             color: #111827;
         }
         .p04-case-reuse b {
@@ -6662,7 +6793,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 6px;
             background: #f0f5fc;
             border-color: #bfdbfe;
         }
@@ -6672,10 +6803,10 @@
             justify-content: center;
             background: #0f2b5b;
             color: #ffffff !important;
-            font-size: 10px;
+            font-size: 9.4px;
             font-weight: 800;
-            padding: 3.5px 9px;
-            border-radius: 5px;
+            padding: 3px 7.5px;
+            border-radius: 4px;
             text-decoration: none;
             white-space: nowrap;
             flex-shrink: 0;
@@ -6685,34 +6816,196 @@
         .p04-deepqa-btn:hover {
             background: #9b1c1c;
         }
-        #p04 .p04-v3-proj {
-            grid-template-columns: 132px 1fr !important;
-            border: 1px solid #dbe2ea !important;
-            border-radius: 9px !important;
+        .p04-mini-projs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 11px;
+            flex-shrink: 0;
         }
-        #p04 .p04-v3-proj img {
-            width: 132px !important;
-            height: 100% !important;
-            max-height: 124px !important;
-            object-fit: cover !important;
-            border-right: 1px solid #dbe2ea !important;
-        }
-        #p04 .p04-v3-pmeta {
-            padding: 7px 11px !important;
-            justify-content: space-between !important;
-            gap: 4px !important;
+        .p04-mini-proj {
+            display: grid;
+            grid-template-columns: 74px 1fr;
+            background: #f8fafc;
+            border: 1px solid #dbe2ea;
+            border-left: 3px solid #0f2b5b;
+            border-radius: 7px;
+            overflow: hidden;
             min-width: 0;
         }
-        #p04 .p04-v3-pdesc {
-            font-size: 10.4px !important;
-            line-height: 1.36 !important;
+        .p04-mini-proj img {
+            width: 74px;
+            height: 100%;
+            min-height: 58px;
+            max-height: 66px;
+            object-fit: cover;
+            border-right: 1px solid #dbe2ea;
+            display: block;
+        }
+        .p04-mini-meta {
+            padding: 4.5px 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+            min-width: 0;
+        }
+        .p04-mini-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .p04-mini-hd strong {
+            font-size: 10.4px;
+            font-weight: 800;
+            color: #0f2b5b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .p04-mini-hd span {
+            font-size: 8.4px;
+            font-weight: 700;
+            color: #475569;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 0.5px 4px;
+            border-radius: 3px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .p04-mini-desc {
+            font-size: 9.2px;
+            line-height: 1.3;
+            color: #1f2937;
+        }
+        .p04-mini-desc .attn-red {
+            color: #9b1c1c;
+            font-weight: 800;
         }
         #p04 .callout-bar {
             margin-top: 0 !important;
-            padding: 6px 13px !important;
-            font-size: 10.8px !important;
-            line-height: 1.36 !important;
+            padding: 5px 12px !important;
+            font-size: 10.3px !important;
+            line-height: 1.34 !important;
         }
+        /* P04 页内高清截图灯箱 */
+        .p04-modal-mask {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .p04-modal-mask.is-open {
+            display: flex;
+        }
+        .p04-modal-box {
+            width: 100%;
+            max-width: 1120px;
+            max-height: 92vh;
+            background: #ffffff;
+            border: 1.5px solid #0f2b5b;
+            border-radius: 12px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .p04-modal-hd {
+            background: #0f2b5b;
+            color: #ffffff;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .p04-modal-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .p04-modal-tabs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .p04-modal-tab {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+        .p04-modal-tab.is-active {
+            background: #9b1c1c;
+            color: #ffffff;
+            border-color: #fecaca;
+        }
+        .p04-modal-close {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+        .p04-modal-body {
+            padding: 12px 16px;
+            background: #f1f5f9;
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .p04-modal-body img {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+        }
+        .p04-modal-ft {
+            padding: 9px 16px;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .p04-modal-desc {
+            font-size: 12px;
+            color: #1f2937;
+            line-height: 1.45;
+        }
+        .p04-modal-cta {
+            display: inline-flex;
+            align-items: center;
+            background: #0f2b5b;
+            color: #ffffff !important;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 13px;
+            border-radius: 6px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .p04-modal-cta:hover { background: #9b1c1c; }
 
         /* ================= 移动端自适应（≤900px）：全9页零裁切、零横向溢出、顶栏与推演表完整可读 ================= */
         @media screen and (max-width: 900px) {
@@ -7002,62 +7295,48 @@
                 text-align: left !important;
             }
 
-            /* P04 移动端：左右双栏、三舱模块、工程图卡、背书胶囊全转单列 */
-            .p04-v3-thesis {
-                flex-direction: column !important;
+            /* P04 移动端：上排三联实机界面、下排三大工程微卡全转单列 */
+            #p04 .p04-sec-hd,
+            #p04 .p04-sec-hd-left {
+                flex-wrap: wrap !important;
                 align-items: flex-start !important;
             }
-            .p04-v3-thesis span {
+            #p04 .p04-sec-hint {
                 white-space: normal !important;
             }
-            .p04-v3-grid,
-            #p04 .p04-v3-grid,
-            .p04-chambers-3,
-            .p04-cred-pills {
+            .p04-ui-grid3,
+            #p04 .p04-ui-grid3,
+            .p04-mini-projs,
+            #p04 .p04-mini-projs {
                 grid-template-columns: 1fr !important;
-                gap: 8px !important;
+                gap: 9px !important;
             }
-            .p04-sec-hd,
-            .p04-rack-top,
-            .p04-test-hd,
-            .p04-v3-phd {
-                flex-wrap: wrap !important;
+            .p04-win-screen {
+                height: auto !important;
+                min-height: 140px;
+                max-height: 220px;
             }
-            .p04-test-hd span,
-            .p04-v3-phd span {
-                white-space: normal !important;
-            }
-            .p04-v3-proj {
-                grid-template-columns: 1fr !important;
-            }
-            .p04-v3-proj img {
-                width: 100% !important;
-                height: 150px !important;
-                border-right: none !important;
-                border-bottom: 1px solid #dbe4f0;
-            }
-            .p04-cases-3 {
-                grid-template-rows: none !important;
-                grid-template-columns: 1fr !important;
-                gap: 8px !important;
+            .p04-win-screen img {
+                height: auto !important;
+                max-height: 220px !important;
             }
             .p04-case-hd,
-            .p04-case-reuse.is-action {
+            .p04-case-reuse.is-action,
+            .p04-mini-hd {
                 flex-wrap: wrap !important;
             }
             .p04-case-hd span,
-            .p04-deepqa-btn {
+            .p04-deepqa-btn,
+            .p04-mini-hd span,
+            .p04-mini-hd strong {
                 white-space: normal !important;
             }
-            #p04 .p04-v3-proj {
-                grid-template-columns: 1fr !important;
+            .p04-mini-proj {
+                grid-template-columns: 88px 1fr !important;
             }
-            #p04 .p04-v3-proj img {
-                width: 100% !important;
-                height: 150px !important;
+            .p04-mini-proj img {
+                width: 88px !important;
                 max-height: none !important;
-                border-right: none !important;
-                border-bottom: 1px solid #dbe2ea !important;
             }
 
             /* P05 移动端：双泳道、4步动作卡、底部双智能体导引全转纵排 */
@@ -7804,12 +8083,12 @@
         </div>
     </section>
 
-    <!-- P04 工程案例：部省路网现网应用 × 国家级工程监测实绩 -->
+    <!-- P04 工程案例：上排三联已成型软件实机界面（占主导） × 下排三大国家级工程压缩佐证 -->
     <section class="slide" id="p04">
         <div class="slide-hd">
             <div class="slide-hd-left">
                 <h2 class="slide-title">工程案例：<span class="title-yiji">部省路网现网应用</span>×国家级工程监测实绩</h2>
-                <div class="slide-sub">三大底层工程模块均经部省平台、交通运输部试点及国家级工程现网运行验证，合流封装为专网标品</div>
+                <div class="slide-sub">已交付系统实机运行画面直观呈现在前（支持页内高清放大与在线实操），三大重大工程底层算法合流封装为专网标品</div>
             </div>
             <div class="slide-hd-right">
                 <span class="cover-num">P04/09</span>
@@ -7817,84 +8096,117 @@
             </div>
         </div>
         <div class="slide-bd">
-            <div class="p04-v3-thesis">
-                <strong>工程合流底座：并非单点概念试制——左栏已跑通<em class="attn-red" style="font-style:normal;">部省42表治理、部级轻量化试点与外场管控</em>，右栏已跑通国家级工程深层解耦</strong>
-                <span>成熟模块合流·现网可核验</span>
+            <!-- 上层主舞台（占约78%）：已成型三套软件系统实机运行界面 -->
+            <div class="p04-sec-hd">
+                <div class="p04-sec-hd-left">
+                    <span class="p04-sec-tag">A·已交付系统实机界面与现网应用</span>
+                    <span class="p04-sec-title">国标表7天建账（数据本体AIP）→ 暴雨红色预警涉河桩号锁定与工单导出（DeepQA）→ 外场秒级管控</span>
+                </div>
+                <span class="p04-sec-hint">点击任意系统画面可高清放大核验</span>
             </div>
 
-            <div class="p04-v3-grid">
-                <!-- 左栏：部省平台与路网现网应用（验证【一机】建账→联网→外场管控） -->
-                <div class="p04-v3-col">
-                    <div class="p04-sec-hd">
-                        <span class="p04-sec-tag">A·部省平台与路网现网应用</span>
-                        <span class="p04-sec-title">验证【一机】跨省标准表建账 → 轻量化联网 → 外场秒级管控</span>
+            <div class="p04-ui-grid3">
+                <!-- ① 安质司直报平台 + 数据本体AIP工作台 -->
+                <div class="p04-ui-card">
+                    <div class="p04-win-bar">
+                        <div class="p04-win-left">
+                            <span class="p04-win-dots"><i></i><i></i><i></i></span>
+                            <span class="p04-win-title">数据本体AIP · 公路42表三栏血缘工作台</span>
+                        </div>
+                        <a class="p04-win-link" href="./business_model_aip_demo.html" target="_blank" rel="noopener noreferrer">在线交互 ↗</a>
                     </div>
+                    <div class="p04-win-screen" onclick="openP04Modal('aip')" title="点击放大查看数据本体AIP实机界面">
+                        <img src="./assets/case_1_aip_highway.png" alt="数据本体AIP公路资产数据运营三栏血缘工作台实机界面"/>
+                        <span class="p04-screen-badge">点击高清放大 🔍</span>
+                    </div>
+                    <div class="p04-ui-body">
+                        <div class="p04-case-hd"><strong>① 全国试验检测直报底座</strong><span>交通运输部安质司</span></div>
+                        <div class="p04-case-fact"><strong>现网建设：</strong>联合交通运输部安质司建设全国跨省试验检测标准表直报底座，打通公路资产与年报物理源表血缘。</div>
+                        <div class="p04-case-reuse"><b>本项目复用：</b>验证跨省国标表直连解析与全链路溯源，支撑【一机】7天免清洗建账。</div>
+                    </div>
+                </div>
 
-                    <div class="p04-cases-3">
-                        <div class="p04-case-card">
-                            <div class="p04-case-hd"><strong>① 全国公路水运工程试验检测数据直报平台</strong><span>交通运输部安质司</span></div>
-                            <div class="p04-case-fact"><strong>现网建设：</strong>联合交通运输部安全与质量监督管理司规划建设全国跨省试验检测标准数据表直报与质量溯源底座。</div>
-                            <div class="p04-case-reuse"><b>本项目复用：</b>验证跨省统一国标表直连解析与全链路100%可溯源，支撑【一机】7天免清洗建账。</div>
+                <!-- ② 湖北2026-57-3-2专项 + DeepQA第1题领导交付视角（C位重点） -->
+                <div class="p04-ui-card is-featured">
+                    <div class="p04-win-bar is-featured">
+                        <div class="p04-win-left">
+                            <span class="p04-win-dots"><i></i><i></i><i></i></span>
+                            <span class="p04-win-title">DeepQA客户端 · 暴雨预警涉河桩号＋工单导出</span>
                         </div>
-
-                        <div class="p04-case-card">
-                            <div class="p04-case-hd"><strong>② 湖北省公路数据治理与汛前筛查专项</strong><span>湖北省公路事业发展中心·2026-57-3-2</span></div>
-                            <div class="p04-case-fact"><strong>现网建设：</strong>联合湖北省军民融合研究院（长江产业集团）等省属国企与华曙数字实施《面向公路数字化转型的数据分类分级及治理长效机制研究》。</div>
-                            <div class="p04-case-reuse is-action">
-                                <span><b>本项目复用：</b>跑通省级<em class="attn-red" style="font-style:normal;">跨部门42表隐患筛查闭环</em>并交付业务端</span>
-                                <a class="p04-deepqa-btn" href="https://shaunaxin-bot.github.io/hubei-road-prototype/?mode=standalone&view=deepqa" target="_blank" rel="noopener noreferrer">客户研判界面（DeepQA） ↗</a>
-                            </div>
-                        </div>
-
-                        <div class="p04-case-card">
-                            <div class="p04-case-hd"><strong>③ G15杭州湾南接线试点与宁波路网管控</strong><span>交通运输部试点×华曙数字(CCRC)</span></div>
-                            <div class="p04-case-fact"><strong>现网建设：</strong>承接G15杭州湾跨海大桥南接线桥群轻量化监测（部试点）、宁波国省道养护动态监测平台，及柴桥等收费站重点车预警、长溪岭等隧道群情报板/限速标/广播联动。</div>
-                            <div class="p04-case-reuse"><b>本项目复用：</b>现网跑通<em class="attn-red" style="font-style:normal;">轻量化监测＋重载车预警＋情报板/限速秒级管控</em>，直通P06/P07执行链。</div>
+                        <button type="button" class="p04-win-zoom" onclick="openP04Modal('deepqa')">领导/SQL双视角 🔍</button>
+                    </div>
+                    <div class="p04-win-screen" onclick="openP04Modal('deepqa')" title="点击放大切换领导交付视角与SQL穿透审计链">
+                        <img src="./assets/case_2_deepqa_leader.png" alt="DeepQA客户研判界面运行暴雨红色预警第1题实机输出"/>
+                        <span class="p04-screen-badge">实机运行·点击切SQL视角 🔍</span>
+                    </div>
+                    <div class="p04-ui-body">
+                        <div class="p04-case-hd"><strong>② 湖北省公路数据治理专项</strong><span>省公路事业发展中心·2026-57-3-2</span></div>
+                        <div class="p04-case-fact"><strong>现网建设：</strong>联合湖北军民融合研究院（长江产业集团）与华曙数字实施省公路数据治理；挂载湖北年报库实测跑通第1题。</div>
+                        <div class="p04-case-reuse is-action">
+                            <span><b>实机输出：</b>锁定<em class="attn-red" style="font-style:normal;">涉河高风险桩号与PPP权属</em>并生成7份工单</span>
+                            <a class="p04-deepqa-btn" href="https://shaunaxin-bot.github.io/hubei-road-prototype/?mode=standalone&view=deepqa" target="_blank" rel="noopener noreferrer">客户研判界面 ↗</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- 右栏：国家级工程深层监测实绩（验证【一筋】解耦算法与极端耐候） -->
-                <div class="p04-v3-col">
-                    <div class="p04-sec-hd">
-                        <span class="p04-sec-tag">B·国家级工程深层监测实绩</span>
-                        <span class="p04-sec-title">验证【一筋】≤1με解耦算法（GB/T 43256-2023）</span>
+                <!-- ③ G15部级试点与宁波路网动态监测与外场管控 -->
+                <div class="p04-ui-card">
+                    <div class="p04-win-bar">
+                        <div class="p04-win-left">
+                            <span class="p04-win-dots"><i></i><i></i><i></i></span>
+                            <span class="p04-win-title">宁波国省道养护动态监测与外场管控平台</span>
+                        </div>
+                        <button type="button" class="p04-win-zoom" onclick="openP04Modal('huashu')">大屏/收费站 🔍</button>
                     </div>
+                    <div class="p04-win-screen is-dark is-cover" onclick="openP04Modal('huashu')" title="点击放大查看宁波路网监测GIS大屏与收费站管控界面">
+                        <img src="./assets/case_3_huashu_gis.png" alt="宁波市公路养护动态监测平台现网GIS大屏"/>
+                        <span class="p04-screen-badge">现网GIS/收费站切换 🔍</span>
+                    </div>
+                    <div class="p04-ui-body">
+                        <div class="p04-case-hd"><strong>③ G15部级试点与宁波路网</strong><span>交通运输部试点×华曙数字(CCRC)</span></div>
+                        <div class="p04-case-fact"><strong>现网建设：</strong>承接G15杭州湾南接线桥群轻量化监测（部试点）、宁波动态监测平台及柴桥收费站、长溪岭隧道群联动。</div>
+                        <div class="p04-case-reuse"><b>本项目复用：</b>跑通<em class="attn-red" style="font-style:normal;">轻量化监测＋重载车预警＋情报板秒级管控</em>，直通P06/P07。</div>
+                    </div>
+                </div>
+            </div>
 
-                    <div class="p04-cases-3">
-                        <div class="p04-v3-proj">
-                            <img src="./assets/proj_1_huajiang.jpg" alt="花江峡谷大桥全桥实景"/>
-                            <div class="p04-v3-pmeta">
-                                <div class="p04-v3-phd"><strong>④ 花江峡谷大桥（世界第一高桥）</strong><span>主跨1,420m·运营期在役</span></div>
-                                <div class="p04-v3-pdesc">桥面高差<strong>625m</strong>；完成特大跨径悬索桥<strong>智慧缆索</strong>运营期隐蔽受力监测与季节温湿度长周期在线解耦。</div>
-                                <div class="p04-case-reuse"><b>本项目复用：</b>剥离季节温漂干扰，支撑存量重点桥梁与高边坡长周期劣化标定。</div>
-                            </div>
-                        </div>
+            <!-- 下层辅助带（压小至约22%）：三大国家级工程支撑【一筋】国标算法验证 -->
+            <div class="p04-sec-hd">
+                <div class="p04-sec-hd-left">
+                    <span class="p04-sec-tag">B·国家级工程深层监测实绩</span>
+                    <span class="p04-sec-title">三大工程底层算法沉淀，验证【一筋】≤1με解耦算法（GB/T 43256-2023）与极端耐候可靠度</span>
+                </div>
+            </div>
 
-                        <div class="p04-v3-proj">
-                            <img src="./assets/proj_2_zhangjinggao.jpg" alt="张靖皋长江大桥双塔与猫道索实景"/>
-                            <div class="p04-v3-pmeta">
-                                <div class="p04-v3-phd"><strong>⑤ 张靖皋长江大桥（世界第一跨度）</strong><span>主跨2,300m·施工期业绩</span></div>
-                                <div class="p04-v3-pdesc">服务特大型悬索桥<strong>智慧缆索与猫道索</strong>施工期高密度受力感知，攻克强风振与施工机械高频扰动耦合难题。</div>
-                                <div class="p04-case-reuse"><b>本项目复用：</b>沉淀<em class="attn-red" style="font-style:normal;">施工强振噪剥离与微滑移识别算法</em>，同源用于P07改扩建开挖监测。</div>
-                            </div>
-                        </div>
+            <div class="p04-mini-projs">
+                <div class="p04-mini-proj">
+                    <img src="./assets/proj_1_huajiang.jpg" alt="花江峡谷大桥全桥实景"/>
+                    <div class="p04-mini-meta">
+                        <div class="p04-mini-hd"><strong>④ 花江峡谷大桥（1,420m）</strong><span>运营期在役</span></div>
+                        <div class="p04-mini-desc">桥面高差625m智慧缆索监测 → 剥离季节温漂干扰，复用存量重点桥梁与高边坡长周期劣化标定。</div>
+                    </div>
+                </div>
 
-                        <div class="p04-v3-proj">
-                            <img src="./assets/proj_3_tlp.jpg" alt="深水张力腿海油 TLP 平台实景"/>
-                            <div class="p04-v3-pmeta">
-                                <div class="p04-v3-phd"><strong>⑥ 深水海油TLP平台（亚洲首座）</strong><span>极端深水工况在役</span></div>
-                                <div class="p04-v3-pdesc">承担深水张力腿平台<strong>智慧系泊缆</strong>与水下隐蔽结构全天候在线安全研判，通过海洋石油严苛工业级验收。</div>
-                                <div class="p04-case-reuse"><b>本项目复用：</b>验证无源光栅无电抗雷与高压浸泡长期可靠度，适配暴雨水毁暗涵监测。</div>
-                            </div>
-                        </div>
+                <div class="p04-mini-proj">
+                    <img src="./assets/proj_2_zhangjinggao.jpg" alt="张靖皋长江大桥双塔与猫道索实景"/>
+                    <div class="p04-mini-meta">
+                        <div class="p04-mini-hd"><strong>⑤ 张靖皋长江大桥（2,300m）</strong><span>施工期业绩</span></div>
+                        <div class="p04-mini-desc">智慧缆索与猫道索感知 → 沉淀<em class="attn-red" style="font-style:normal;">施工强振噪剥离与微滑移算法</em>，同源用于P07改扩建开挖。</div>
+                    </div>
+                </div>
+
+                <div class="p04-mini-proj">
+                    <img src="./assets/proj_3_tlp.jpg" alt="深水张力腿海油 TLP 平台实景"/>
+                    <div class="p04-mini-meta">
+                        <div class="p04-mini-hd"><strong>⑥ 深水海油TLP平台（亚洲首座）</strong><span>极端深水在役</span></div>
+                        <div class="p04-mini-desc">深水智慧系泊缆在线研判 → 验证无源光栅无电抗雷与高压水浸可靠度，适配暴雨水毁暗涵监测。</div>
                     </div>
                 </div>
             </div>
 
             <div class="callout-bar">
-                <div><strong>案例合流结论：</strong>部省42表底座（已交付DeepQA客户界面）＋浙江现网轻量化监测与情报板管控＋三大工程≤1με解耦算法，合流封装为【一机×一筋】标准化产品。</div>
-                <span class="hero-crimson-chip" style="white-space:nowrap;">成熟模块合流·非概念试制</span>
+                <div><strong>案例合流结论：</strong>部省42表底座（已运行交付DeepQA暴雨联动工单终端）＋浙江现网轻量化监测与情报板管控＋三大工程≤1με解耦算法，合流封装为【一机×一筋】标准化产品。</div>
+                <span class="hero-crimson-chip" style="white-space:nowrap;">成熟系统合流·非概念试制</span>
             </div>
         </div>
     </section>
@@ -8834,6 +9146,24 @@
     </section>
 </main>
 
+<!-- P04 页内高清截图预览灯箱 -->
+<div class="p04-modal-mask" id="p04Lightbox" aria-hidden="true" onclick="if(event.target===this) closeP04Modal()">
+    <div class="p04-modal-box" role="dialog" aria-modal="true" aria-labelledby="p04ModalTitle">
+        <div class="p04-modal-hd">
+            <span class="p04-modal-title" id="p04ModalTitle">系统实机界面高清预览</span>
+            <div class="p04-modal-tabs" id="p04ModalTabs"></div>
+            <button type="button" class="p04-modal-close" onclick="closeP04Modal()">关闭 ✕</button>
+        </div>
+        <div class="p04-modal-body">
+            <img id="p04ModalImg" src="" alt="系统实机界面高清截图"/>
+        </div>
+        <div class="p04-modal-ft">
+            <div class="p04-modal-desc" id="p04ModalDesc"></div>
+            <a class="p04-modal-cta" id="p04ModalCta" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">打开在线交互系统 ↗</a>
+        </div>
+    </div>
+</div>
+
 <div class="present-footer">
     <button class="tab-btn" onclick="stepSlide(-1)">← 上一页</button>
     <span id="slideIndicator" style="font-weight:700; color:var(--ink);">P01/P09</span>
@@ -8884,6 +9214,107 @@
                 e.preventDefault();
             }
         });
+    });
+
+    const p04ModalConfig = {
+        aip: {
+            title: '数据本体AIP（公路资产数据运营三栏血缘工作台）',
+            ctaLabel: '打开数据本体AIP交互原型 ↗',
+            ctaUrl: './business_model_aip_demo.html',
+            tabs: [
+                {
+                    label: '公路42表三栏血缘视图',
+                    src: './assets/case_1_aip_highway.png',
+                    desc: '真实运行界面：选定【公路资产数据运营业务】后，自动建立42张国标年报、CBMS与GIS物理源表到业务本体与执行智能体的全链路血缘映射。'
+                }
+            ]
+        },
+        deepqa: {
+            title: 'DeepQA客户研判端 · 湖北省公路数据治理专项（第1题实机输出）',
+            ctaLabel: '进入客户研判界面（DeepQA）实操 ↗',
+            ctaUrl: 'https://shaunaxin-bot.github.io/hubei-road-prototype/?mode=standalone&view=deepqa',
+            tabs: [
+                {
+                    label: '领导交付视角（桩号表＋7份工单导出）',
+                    src: './assets/case_2_deepqa_leader.png',
+                    desc: '挂载湖北省2015/2025年报SQLite库实测输出第1题：自动锁定G207/G241涉河临桥高风险桩号、标定水库下游影响与中建二〇七PPP派单通道，并在右侧一键打包7份Excel巡查工单。'
+                },
+                {
+                    label: '技术溯源视角（多智能体底层SQL穿透链）',
+                    src: './assets/case_2b_deepqa_sql.png',
+                    desc: '右侧审计面板完整展示3类智能体协同与19次公路路线年报物理库SQL实时穿透记录（每步支持点开JSON原始参数核验），确保业务结论100%可溯源。'
+                }
+            ]
+        },
+        huashu: {
+            title: '华曙数字现网平台 · 宁波国省道动态监测与外场管控',
+            ctaLabel: '',
+            ctaUrl: '',
+            tabs: [
+                {
+                    label: '宁波国省道养护动态监测GIS大屏',
+                    src: './assets/case_3_huashu_gis.png',
+                    desc: '汇集宁波全市国省道桥梁、隧道及高边坡实时监测在线率、健康状况评估与分级预警处置，已服务G15杭州湾南接线部级试点。'
+                },
+                {
+                    label: '柴桥收费站重点车辆主动预警管控',
+                    src: './assets/case_3b_huashu_control.jpg',
+                    desc: '针对重点重载与危化运输车辆在收费站外广场及入口处实现实时视频抓拍识别、事件列表留痕与入口主动诱导拦停管控。'
+                }
+            ]
+        }
+    };
+
+    function selectP04Tab(key, tabIdx) {
+        const cfg = p04ModalConfig[key];
+        if (!cfg || !cfg.tabs[tabIdx]) return;
+        const tab = cfg.tabs[tabIdx];
+        document.getElementById('p04ModalImg').src = tab.src;
+        document.getElementById('p04ModalDesc').textContent = tab.desc;
+        Array.from(document.getElementById('p04ModalTabs').children).forEach((btn, idx) => {
+            btn.classList.toggle('is-active', idx === tabIdx);
+        });
+    }
+
+    function openP04Modal(key) {
+        const cfg = p04ModalConfig[key];
+        if (!cfg) return;
+        const mask = document.getElementById('p04Lightbox');
+        document.getElementById('p04ModalTitle').textContent = cfg.title;
+        const tabsEl = document.getElementById('p04ModalTabs');
+        tabsEl.innerHTML = '';
+        if (cfg.tabs.length > 1) {
+            cfg.tabs.forEach((t, idx) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'p04-modal-tab' + (idx === 0 ? ' is-active' : '');
+                b.textContent = t.label;
+                b.onclick = () => selectP04Tab(key, idx);
+                tabsEl.appendChild(b);
+            });
+        }
+        const cta = document.getElementById('p04ModalCta');
+        if (cfg.ctaUrl) {
+            cta.href = cfg.ctaUrl;
+            cta.textContent = cfg.ctaLabel;
+            cta.style.display = 'inline-flex';
+        } else {
+            cta.style.display = 'none';
+        }
+        selectP04Tab(key, 0);
+        mask.classList.add('is-open');
+        mask.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeP04Modal() {
+        const mask = document.getElementById('p04Lightbox');
+        if (!mask) return;
+        mask.classList.remove('is-open');
+        mask.setAttribute('aria-hidden', 'true');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeP04Modal();
     });
 
     document.addEventListener('keydown', (e) => {
