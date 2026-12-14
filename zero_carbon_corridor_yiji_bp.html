@@ -6573,6 +6573,251 @@
             font-weight: 800 !important;
         }
 
+        /* ================= P02 客户与经费（按「汛期防灾」×「改扩建安全」双智能体分舱标注客户与合规经费） ================= */
+        #p02 .slide-bd {
+            background: #ffffff !important;
+            padding: 8px 22px 9px !important;
+            gap: 7px !important;
+            justify-content: space-between !important;
+        }
+        .p02-ag-grid {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            align-items: stretch;
+        }
+        .p02-ag-cabin {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-top: 3.5px solid #0f2b5b;
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+        .p02-ag-cabin.is-right {
+            border-top-color: #9b1c1c;
+            background: #fcfcfd;
+        }
+        .p02-ag-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .p02-ag-hl {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+        .p02-ag-num {
+            font-size: 9.8px;
+            font-weight: 800;
+            color: #ffffff;
+            background: #0f2b5b;
+            padding: 2px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .p02-ag-cabin.is-right .p02-ag-num {
+            background: #9b1c1c;
+        }
+        .p02-ag-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f2b5b;
+            white-space: nowrap;
+        }
+        .p02-ag-pool {
+            font-size: 9.8px;
+            font-weight: 800;
+            color: #0f2b5b;
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .p02-ag-sub {
+            background: #eef3f9;
+            border: 1px solid #dbe2ea;
+            border-radius: 6px;
+            padding: 4px 9px;
+            font-size: 10.2px;
+            font-weight: 700;
+            color: #0f2b5b;
+            line-height: 1.32;
+            flex-shrink: 0;
+        }
+        .p02-ag-cabin.is-right .p02-ag-sub {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #7f1d1d;
+        }
+        .p02-ag-cards {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 7px;
+        }
+        .p02-ag-card {
+            background: #ffffff;
+            border: 1px solid #dbe2ea;
+            border-left: 3px solid #0f2b5b;
+            border-radius: 8px;
+            padding: 7px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 4px;
+            min-width: 0;
+        }
+        .p02-ag-cabin.is-right .p02-ag-card {
+            border-left-color: #9b1c1c;
+        }
+        .p02-ag-chd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .p02-ag-chd strong {
+            font-size: 11.6px;
+            font-weight: 800;
+            color: #0f2b5b;
+            line-height: 1.24;
+        }
+        .p02-ag-chd span {
+            font-size: 9px;
+            font-weight: 700;
+            color: #0f2b5b;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 1px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .p02-ag-line {
+            font-size: 10px;
+            line-height: 1.3;
+            color: #1f2937;
+        }
+        .p02-ag-line b {
+            color: #0f2b5b;
+            font-weight: 800;
+        }
+        .p02-ag-flist {
+            display: flex;
+            flex-direction: column;
+            gap: 3.5px;
+        }
+        .p02-ag-fitem {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 3.5px 7px;
+            font-size: 9.8px;
+            line-height: 1.32;
+            color: #1f2937;
+        }
+        .p02-ag-ftag {
+            display: inline-block;
+            background: #0f2b5b;
+            color: #ffffff;
+            font-size: 8.8px;
+            font-weight: 800;
+            padding: 0.5px 5px;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: 1px;
+        }
+        .p02-ag-ftag.is-cash {
+            background: #9b1c1c;
+        }
+        .p02-ag-fitem strong {
+            color: #0f2b5b;
+            font-weight: 800;
+        }
+        .p02-ag-cfoot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding-top: 3px;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 9.6px;
+            color: #334155;
+            line-height: 1.28;
+        }
+        .p02-ag-cfoot b {
+            color: #0f2b5b;
+        }
+        .p02-ag-win {
+            font-size: 9px;
+            font-weight: 800;
+            color: #0f2b5b;
+            background: #eef3f9;
+            border: 1px solid #bfdbfe;
+            padding: 1.5px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .p02-ag-win.is-red {
+            color: #9b1c1c;
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+        .p02-ag-anchor {
+            display: grid;
+            grid-template-columns: 1.32fr 1.05fr 0.92fr;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .p02-anc-item {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 3.5px solid #0f2b5b;
+            border-radius: 7px;
+            padding: 5.5px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+        }
+        .p02-anc-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .p02-anc-lbl {
+            font-size: 10.2px;
+            font-weight: 800;
+            color: #334155;
+        }
+        .p02-anc-num {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f2b5b;
+            white-space: nowrap;
+        }
+        .p02-anc-desc {
+            font-size: 9.4px;
+            line-height: 1.3;
+            color: #334155;
+        }
+
         /* ================= P04 工程案例（上78%三联真实系统实机界面 ＋ 下22%三大工程紧凑矩阵 ＋ 页内高清灯箱） ================= */
         #p04 .slide-bd {
             gap: 6px !important;
@@ -7220,52 +7465,30 @@
                 font-size: 11px;
             }
 
-            /* P02 移动端：三行全部转为单列纵排 */
-            .p02-sec-hd {
-                flex-wrap: wrap !important;
-                align-items: flex-start !important;
-                gap: 5px !important;
+            /* P02 移动端：双智能体分舱与底部锚点条全转单列纵排 */
+            .p02-ag-grid,
+            .p02-ag-anchor {
+                grid-template-columns: 1fr !important;
+                gap: 9px !important;
             }
-            .p02-sec-hl {
-                flex-wrap: wrap !important;
-                min-width: 0;
-            }
-            .p02-sec-title,
-            .p02-sec-chip {
-                white-space: normal !important;
-            }
-            .p02-why-3,
-            .p02-fund-4 {
+            .p02-ag-cards {
+                grid-template-rows: none !important;
                 grid-template-columns: 1fr !important;
                 gap: 8px !important;
             }
-            .p02-why-title,
-            .p02-scale-lbl,
-            .p02-scale-num,
-            .p02-fcard-hd strong,
-            .p02-fcard-amt,
-            .p02-fcard-sub,
-            .p02-fcard-win {
-                white-space: normal !important;
-            }
-            .p02-scale-3 {
-                grid-template-columns: 1fr !important;
-                gap: 4px !important;
-            }
-            .p02-scale-arr {
-                transform: rotate(90deg);
-                height: 14px;
-                font-size: 13px;
-            }
-            .p02-scale-top,
-            .p02-fcard-hd {
+            .p02-ag-hd,
+            .p02-ag-hl,
+            .p02-ag-chd,
+            .p02-ag-cfoot,
+            .p02-anc-top {
                 flex-wrap: wrap !important;
-                gap: 4px !important;
             }
-            .p02-fcard-budget,
-            .p02-fcard.is-gold .p02-fcard-budget {
+            .p02-ag-title,
+            .p02-ag-pool,
+            .p02-ag-chd span,
+            .p02-ag-win,
+            .p02-anc-num {
                 white-space: normal !important;
-                line-height: 1.3 !important;
             }
 
             /* P03 移动端：核心双卡、产品形态、三档方案卡全转单列 */
@@ -7567,7 +7790,7 @@
     </div>
     <nav class="topbar-nav" id="navPills">
         <a class="nav-pill active" href="#p01" data-idx="0">P01 总览</a>
-        <a class="nav-pill" href="#p02" data-idx="1">P02 市场空间</a>
+        <a class="nav-pill" href="#p02" data-idx="1">P02 客户经费</a>
         <a class="nav-pill" href="#p03" data-idx="2">P03 产品定价</a>
         <a class="nav-pill" href="#p04" data-idx="3">P04 工程案例</a>
         <a class="nav-pill" href="#p05" data-idx="4">P05 业务闭环</a>
@@ -7752,12 +7975,12 @@
         </div>
     </section>
 
-    <!-- P02 市场空间与资金路径：纯上→下三层横带 -->
+    <!-- P02 客户与经费：按「汛期防灾」×「改扩建安全」双工程智能体分类标注客户与合规经费 -->
     <section class="slide" id="p02">
         <div class="slide-hd">
             <div class="slide-hd-left">
-                <h2 class="slide-title">市场空间：<span class="title-yiji">百亿公路防灾刚需</span>与四大合规资金池</h2>
-                <div class="slide-sub">存量路网老龄化×改扩建集中期×财政降本增效，以合规预算切入“【一机】普查＋【一筋】复核”全周期闭环</div>
+                <h2 class="slide-title">客户与经费：<span class="title-yiji">双工程智能体</span>卖给谁、列支哪部分合规经费</h2>
+                <div class="slide-sub">紧扣交通政企「存量运营管养账」与「工程建设投资账」物理分立机制，按双智能体对齐买单主体、对接业务线与合规预算科目</div>
             </div>
             <div class="slide-hd-right">
                 <span class="cover-num">P02/09</span>
@@ -7765,141 +7988,142 @@
             </div>
         </div>
         <div class="slide-bd">
-            <!-- 第一层：为什么现在必须建设 -->
-            <div class="p02-band">
-                <div class="p02-sec-hd">
-                    <div class="p02-sec-hl">
-                        <span class="p02-sec-tag">01·行业背景</span>
-                        <span class="p02-sec-title">三大政策与工程驱动因素（存量老龄化×履职刚性化×财政集约化）</span>
+            <div class="p02-ag-grid">
+                <!-- 左舱：智能体 01 汛期防灾智能体 -->
+                <div class="p02-ag-cabin">
+                    <div class="p02-ag-hd">
+                        <div class="p02-ag-hl">
+                            <span class="p02-ag-num">智能体01</span>
+                            <span class="p02-ag-title">「汛期防灾智能体」· 存量运营管养盘</span>
+                        </div>
+                        <span class="p02-ag-pool">5年经费池 45～75亿</span>
                     </div>
-                    <span class="p02-sec-chip">三大行业驱动</span>
+                    <div class="p02-ag-sub">打法：【一机】直连42表7天低成本进门 ➔ 筛1%～3%高危点配【一筋】＋年审续费</div>
+
+                    <div class="p02-ag-cards">
+                        <!-- 客户① -->
+                        <div class="p02-ag-card">
+                            <div class="p02-ag-chd">
+                                <strong>客户①：省/市公路事务中心、交通运输主管部门</strong>
+                                <span>普通国省干线·事业盘</span>
+                            </div>
+                            <div class="p02-ag-line"><b>对接业务线：</b><em class="attn-red" style="font-style:normal;">养护管理线、路网应急防灾线、规划数字化线</em></div>
+                            <div class="p02-ag-flist">
+                                <div class="p02-ag-fitem">
+                                    <span class="p02-ag-ftag">列支①·快启</span><strong>防汛隐患排查 / 统计年报治理技术服务费</strong>：常规事业经费内调剂，采购【一机】基础版（38～50万/套）7天筛出高危清单。
+                                </div>
+                                <div class="p02-ag-fitem">
+                                    <span class="p02-ag-ftag">列支②·扩面</span><strong>老旧桥涵与高边坡防灾专项 / 养护大中修专款</strong>：凭【一机】清单于10～12月立项，重点断面加装【一筋】（均价100万/处）。
+                                </div>
+                            </div>
+                            <div class="p02-ag-cfoot">
+                                <span><b>签单抓手：</b>属地甲级公路试验检测合资企业按排查服务限额采购</span>
+                                <span class="p02-ag-win is-red">进门1～3个月（1～3月汛前）</span>
+                            </div>
+                        </div>
+
+                        <!-- 客户② -->
+                        <div class="p02-ag-card">
+                            <div class="p02-ag-chd">
+                                <strong>客户②：省/市交投集团、高速运营管理公司（含PPP）</strong>
+                                <span>收费高速·国企经营盘</span>
+                            </div>
+                            <div class="p02-ag-line"><b>对接业务线：</b><em class="attn-red" style="font-style:normal;">养护工程线、安全生产与运营管理线、机电信息线</em></div>
+                            <div class="p02-ag-flist">
+                                <div class="p02-ag-fitem">
+                                    <span class="p02-ag-ftag">列支①·必保</span><strong>国企年度安全生产与防汛考核专项预算</strong>：刚性必保科目，部署【一机】专业版（含CBMS/CPMS/定检）＋每年15%～20%阈值年审续费。
+                                </div>
+                                <div class="p02-ag-fitem">
+                                    <span class="p02-ag-ftag">列支②·降本</span><strong>高速公路日常与专项养护工程费</strong>：针对长大桥梁、隧道与高边坡，较全线高密度布设降本90%，易过投委会并配【一筋】。
+                                </div>
+                            </div>
+                            <div class="p02-ag-cfoot">
+                                <span><b>签单抓手：</b>通行费现金流自主立项；支持信创算力7天验效转正</span>
+                                <span class="p02-ag-win">立项1～3个月 · 次年1个月续签</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="p02-why-3">
-                    <div class="p02-why-card">
-                        <div class="p02-why-hd">
-                            <span class="p02-why-num">01</span>
-                            <span class="p02-why-title">存量养护与改扩建双高峰</span>
+
+                <!-- 右舱：智能体 02 改扩建安全智能体 -->
+                <div class="p02-ag-cabin is-right">
+                    <div class="p02-ag-hd">
+                        <div class="p02-ag-hl">
+                            <span class="p02-ag-num">智能体02</span>
+                            <span class="p02-ag-title">「改扩建安全智能体」· 工程基建投资盘</span>
                         </div>
-                        <div class="p02-why-desc">全国<strong>540万公里</strong>公路、<strong>107万座</strong>桥梁进入长周期病害高发与拼宽改扩建集中期。</div>
+                        <span class="p02-ag-pool">5年经费池 75～100亿</span>
                     </div>
-                    <div class="p02-why-card">
-                        <div class="p02-why-hd">
-                            <span class="p02-why-num">02</span>
-                            <span class="p02-why-title">安全生产与事前履职刚性化</span>
+                    <div class="p02-ag-sub">打法：在建由总包安全费快签 ➔ 拟建由设计概算锁盘 ➔ 竣工转左舱收年审续费</div>
+
+                    <div class="p02-ag-cards">
+                        <!-- 客户③ -->
+                        <div class="p02-ag-card">
+                            <div class="p02-ag-chd">
+                                <strong>客户③：大型施工总承包企业（中交/中铁/中建/省路桥）</strong>
+                                <span>已开工在建标段·现款快签</span>
+                            </div>
+                            <div class="p02-ag-line"><b>对接业务线：</b><em class="attn-red" style="font-style:normal;">施工总包安质环保线、工程技术与总工办</em>（涉拼宽/高边坡/管线标段）</div>
+                            <div class="p02-ag-flist">
+                                <div class="p02-ag-fitem">
+                                    <span class="p02-ag-ftag is-cash">列支①·现款</span><strong>建安工程造价1.5%法定安全生产费</strong>：法规强制足额提取、未支用审计核减；直采【一机】改扩建安全预警包（40～120万/标段）。
+                                </div>
+                                <div class="p02-ag-fitem">
+                                    <span class="p02-ag-ftag is-cash">列支②·工点</span><strong>危大工程施工安全监测专款（安全费/措施费项下）</strong>：面向深挖边坡、旧桥拼宽与地下管线工点，增配【一筋】≤1με监测包。
+                                </div>
+                            </div>
+                            <div class="p02-ag-cfoot">
+                                <span><b>签单抓手：</b>隔离财政长账期，<strong class="attn-red">签约开工首月预付50%现款</strong></span>
+                                <span class="p02-ag-win is-red">在建标段快签 1～3个月</span>
+                            </div>
                         </div>
-                        <div class="p02-why-desc">极端气候与施工扰动倒逼行业由“事后抢修”转向<strong>事前排查预警与可追溯履职</strong>。</div>
-                    </div>
-                    <div class="p02-why-card is-gold">
-                        <div class="p02-why-hd">
-                            <span class="p02-why-num">03</span>
-                            <span class="p02-why-title">财政降本增效约束最优解</span>
+
+                        <!-- 客户④ -->
+                        <div class="p02-ag-card">
+                            <div class="p02-ag-chd">
+                                <strong>客户④：交通规划设计院 ＋ 改扩建项目业主（项目公司）</strong>
+                                <span>工可初设期·全线批量锁盘</span>
+                            </div>
+                            <div class="p02-ag-line"><b>对接业务线：</b><em class="attn-red" style="font-style:normal;">设计院路线与路基桥涵设计线、项目业主工程安质线</em></div>
+                            <div class="p02-ag-flist">
+                                <div class="p02-ag-fitem">
+                                    <span class="p02-ag-ftag">列支①·概算</span><strong>工程初设概算 · 施工期监控量测与数字化专项费</strong>：工可初设前置写入概算，实现整条高速全标段覆盖【一机＋一筋】。
+                                </div>
+                                <div class="p02-ag-fitem">
+                                    <span class="p02-ag-ftag">列支②·集采</span><strong>施工总包招标文件1.5%安全费强制配置清单</strong>：纳入业主招标技术规范与集采名录，锁定后续中标总包企业批量采购。
+                                </div>
+                            </div>
+                            <div class="p02-ag-cfoot">
+                                <span><b>跨期闭环：</b>竣工即数字资产移交运营方，无缝转入每年防汛年审续费</span>
+                                <span class="p02-ag-win">概算前置6～12个月 · 竣工转存量</span>
+                            </div>
                         </div>
-                        <div class="p02-why-desc">全线高密度布设硬件投入高、立项难；先以【一机】全线普查再对1%～3%重点断面配置【一筋】，<strong>综合投入降幅超90%</strong>。</div>
                     </div>
                 </div>
             </div>
 
-            <!-- 第二层：目标是多大市场（横向三级递进） -->
-            <div class="p02-band">
-                <div class="p02-sec-hd">
-                    <div class="p02-sec-hl">
-                        <span class="p02-sec-tag">02·市场规模</span>
-                        <span class="p02-sec-title">三级市场空间测算（跨行业远期空间 ➔ 公路五年可触达规模 ➔ 三年落地目标）</span>
+            <!-- 底部1行锚点条：市场总盘与三年落地目标（深蓝数字口径闭环） -->
+            <div class="p02-ag-anchor">
+                <div class="p02-anc-item">
+                    <div class="p02-anc-top">
+                        <span class="p02-anc-lbl">公路5年可触达经费总盘</span>
+                        <span class="p02-anc-num">120～180亿</span>
                     </div>
-                    <span class="p02-sec-chip">自大而小·可核验口径</span>
+                    <div class="p02-anc-desc">左舱存量盘45～75亿（普查4～6亿＋年审10～20亿＋【一筋】专款30～50亿）＋ 右舱改扩建1.5%安全费75～100亿（软硬件供货约70～110亿）</div>
                 </div>
-                <div class="p02-scale-3">
-                    <div class="p02-scale-card is-s1">
-                        <div class="p02-scale-top">
-                            <span class="p02-scale-lbl">远期跨行业空间</span>
-                            <span class="p02-scale-num">300～500亿级</span>
-                        </div>
-                        <div class="p02-scale-desc">2029年复用核心底座，横向拓展<strong>水利2.5%安全费</strong>、<strong>矿山3.5%安全费</strong>及深水海洋专项。</div>
+                <div class="p02-anc-item">
+                    <div class="p02-anc-top">
+                        <span class="p02-anc-lbl">三年阶段性落地目标</span>
+                        <span class="p02-anc-num">年营收1～2亿级</span>
                     </div>
-                    <div class="p02-scale-arr">➔</div>
-                    <div class="p02-scale-card is-s2">
-                        <div class="p02-scale-top">
-                            <span class="p02-scale-lbl">公路核心可触达空间</span>
-                            <span class="p02-scale-num">120～180亿</span>
-                        </div>
-                        <div class="p02-scale-desc">5年期公路终端总规模（含存量复核、<strong>1.5%安全生产费</strong>及年度标定），核心软硬件供货约<strong>70～110亿</strong>。</div>
-                    </div>
-                    <div class="p02-scale-arr">➔</div>
-                    <div class="p02-scale-card is-s3">
-                        <div class="p02-scale-top">
-                            <span class="p02-scale-lbl">三年阶段性目标</span>
-                            <span class="p02-scale-num">年营收1～2亿级</span>
-                        </div>
-                        <div class="p02-scale-desc">落地<strong>5～8省</strong>、部署<strong>80～120套</strong>【一机】，年均服务<strong>50～80</strong>改扩建标段与<strong>40～60处</strong>【一筋】。</div>
-                    </div>
+                    <div class="p02-anc-desc">落地5～8省、部署80～120套【一机】，年均服务50～80个改扩建标段与40～60处【一筋】核心断面</div>
                 </div>
-            </div>
-
-            <!-- 第三层：找什么资金、找谁签、何时签（4列等宽资金大卡） -->
-            <div class="p02-band is-grow">
-                <div class="p02-sec-hd">
-                    <div class="p02-sec-hl">
-                        <span class="p02-sec-tag is-gold">03·合规经费路径</span>
-                        <span class="p02-sec-title">合规经费与立项指引：按标准化程度与审批周期，梯次衔接四类法定与常规预算</span>
+                <div class="p02-anc-item">
+                    <div class="p02-anc-top">
+                        <span class="p02-anc-lbl">2029跨行业延展空间</span>
+                        <span class="p02-anc-num">300～500亿级</span>
                     </div>
-                    <span class="p02-sec-chip">按标准化程度与审批周期排序</span>
-                </div>
-                <div class="p02-fund-4">
-                    <div class="p02-fcard">
-                        <div class="p02-fcard-hd">
-                            <strong>【一机】全线普查底座</strong>
-                            <span class="p02-fcard-idx">01·标品快启</span>
-                        </div>
-                        <div class="p02-fcard-budget"><span class="p02-find-tag">列支</span><span>防汛排查/年报技术服务费</span></div>
-                        <div class="p02-fcard-metric">
-                            <div class="p02-fcard-amt">4～6亿</div>
-                            <div class="p02-fcard-sub">800～1,200节点×38～50万/套</div>
-                        </div>
-                        <div class="p02-fcard-body">对接<strong>省市交投集团、省市公路事务中心</strong>；90%+标品直连15+年跨部门42表，衔接年度养护调剂或合资技术服务限额采购，跨省推广最快。</div>
-                        <div class="p02-fcard-win">审批周期1～3个月 · 1～3月汛前立项</div>
-                    </div>
-
-                    <div class="p02-fcard">
-                        <div class="p02-fcard-hd">
-                            <strong>年度防汛年审与平差</strong>
-                            <span class="p02-fcard-idx">02·持续服务</span>
-                        </div>
-                        <div class="p02-fcard-budget"><span class="p02-find-tag">列支</span><span>年度防汛考核与常规养护预算</span></div>
-                        <div class="p02-fcard-metric">
-                            <div class="p02-fcard-amt">2～5亿+/年</div>
-                            <div class="p02-fcard-sub">首购15%～20%/年·供货占比75%～85%</div>
-                        </div>
-                        <div class="p02-fcard-body">对接<strong>存量及竣工移交运营管理单位</strong>；纯软件标品零施工，紧随已部署【一机】按年开展阈值标定与42表平差，形成高粘性年度持续服务。</div>
-                        <div class="p02-fcard-win">次年起1个月内续签 · 10～12月纳入预算</div>
-                    </div>
-
-                    <div class="p02-fcard">
-                        <div class="p02-fcard-hd">
-                            <strong>【一筋】高危断面复核</strong>
-                            <span class="p02-fcard-idx">03·专项扩面</span>
-                        </div>
-                        <div class="p02-fcard-budget"><span class="p02-find-tag">列支</span><span>桥涵边坡防灾专项/大中修专款</span></div>
-                        <div class="p02-fcard-metric">
-                            <div class="p02-fcard-amt">30～50亿</div>
-                            <div class="p02-fcard-sub">干线3,000～5,000处×均价100万</div>
-                        </div>
-                        <div class="p02-fcard-body">对接<strong>省市公路养护及运营单位</strong>；依据【一机】高危隐患清单申报大中修或防灾专项，仅计76万公里干线，我方供应核心件（15～32亿）。</div>
-                        <div class="p02-fcard-win">审批周期3～6个月 · 10～12月专项立项</div>
-                    </div>
-
-                    <div class="p02-fcard is-gold">
-                        <div class="p02-fcard-hd">
-                            <strong>改扩建安全预警包</strong>
-                            <span class="p02-fcard-idx">04·概算配套</span>
-                        </div>
-                        <div class="p02-fcard-budget"><span class="p02-find-tag">列支</span><span>建安1.5%安全生产费（法定）</span></div>
-                        <div class="p02-fcard-metric">
-                            <div class="p02-fcard-amt">75～100亿/5年</div>
-                            <div class="p02-fcard-sub">年300亿+安全费×监测占5%～7%</div>
-                        </div>
-                        <div class="p02-fcard-body">对接<strong>大型施工总承包企业、交通规划设计院</strong>；须前置纳入设计概算与总承包集采名录，准入门槛高、前期周期长，签约开工首月预付50%。</div>
-                        <div class="p02-fcard-win">前期周期6～12个月 · 开工首月预付50%</div>
-                    </div>
+                    <div class="p02-anc-desc">复用核心底座横向拓展水利2.5%安全费、矿山3.5%安全费及深水海洋防灾专项</div>
                 </div>
             </div>
         </div>
