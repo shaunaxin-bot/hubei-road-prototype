@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>新一代光栅阵列周界入侵报警与光视融合方案 · 产品一页纸</title>
+  <style>
+    :root {
+      --navy: #163a5f;
+      --navy-dark: #0d253f;
+      --navy-tint: #f1f5f9;
+      --gov-red: #991b1b;
+      --ink: #1e293b;
+      --ink-strong: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --surface: #f8fafc;
+    }
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Helvetica Neue", sans-serif;
+      color: var(--ink);
+      background: #eef2f6;
+      line-height: 1.52;
+      font-size: 13px;
+    }
+    .print-bar {
+      max-width: 820px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .print-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .page {
+      max-width: 820px;
+      margin: 10px auto 24px;
+      background: #ffffff;
+      border-top: 5px solid var(--navy);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      padding: 20px 22px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--navy);
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gov-red);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-strong);
+      line-height: 1.28;
+    }
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .badge-box {
+      flex-shrink: 0;
+      background: var(--navy-tint);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      text-align: right;
+    }
+    .badge-main {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .badge-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--navy);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .kpi.alert {
+      border-left-color: var(--gov-red);
+    }
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-strong);
+      line-height: 1.25;
+    }
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .section {
+      margin-bottom: 13px;
+    }
+    .sec-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      padding-left: 8px;
+      border-left: 3.5px solid var(--navy);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sec-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 9px 11px;
+    }
+    .box-h {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin-bottom: 4px;
+    }
+    .box p, .box li {
+      font-size: 12px;
+      color: var(--ink);
+    }
+    ul.clean {
+      padding-left: 16px;
+    }
+    ul.clean li {
+      margin-bottom: 3px;
+    }
+    table.spec {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.spec th, table.spec td {
+      border: 1px solid var(--border-light);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.spec th {
+      background: var(--navy-tint);
+      color: var(--navy-dark);
+      font-weight: 700;
+      width: 24%;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fff;
+    }
+    .step-no {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gov-red);
+      margin-bottom: 2px;
+    }
+    .step-h {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin-bottom: 3px;
+    }
+    .step-p {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      body { background: #ffffff; }
+      .print-bar { display: none; }
+      .page { margin: 0; box-shadow: none; padding: 14px 12px; }
+      .header { flex-direction: column; }
+      .badge-box { text-align: left; width: 100%; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+    @media print {
+      body { background: #ffffff; }
+      .print-bar { display: none; }
+      .page { margin: 0; box-shadow: none; padding: 0; border-top-width: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span>大湾区AI产品中心 · 协同交付产品一页纸（可直接打印或导出 A4 PDF）</span>
+    <button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+
+  <div class="page">
+    <div class="header">
+      <div>
+        <div class="eyebrow">大湾区AI产品中心 · 成熟交付产品（3-5阶段）</div>
+        <h1 class="title">新一代光栅阵列周界入侵报警与光视融合方案</h1>
+        <div class="subtitle">面向民航机场老旧围界替代、油库港口、地铁轨交及重点园区 · 挂网/埋地双模抗误报</div>
+      </div>
+      <div class="badge-box">
+        <div class="badge-main">正式采购 / 技改合同</div>
+        <div class="badge-sub">支持试点对比与预算编制</div>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi alert">
+        <div class="kpi-val">0.01%</div>
+        <div class="kpi-lbl">双缆联合部署综合误报率</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">50 公里</div>
+        <div class="kpi-lbl">单通道最大无源覆盖距离</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">3～10 米</div>
+        <div class="kpi-lbl">入侵事件空间精准定位</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">21+ 项目</div>
+        <div class="kpi-lbl">机场/石化/轨交投运实绩</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">
+        <span>一、直击现场痛点：为什么替代 10～20 年老旧周界设备</span>
+        <span class="sec-tag">对比传统振动电缆 / 红外对射</span>
+      </div>
+      <div class="grid-2">
+        <div class="box">
+          <div class="box-h">老旧系统三大通病</div>
+          <ul class="clean">
+            <li><strong>误报爆炸</strong>：大风、飞鸟、雨雪、周边施工导致普通设备日均误报上千至几千次，指控大厅值班员被迫屏蔽报警；</li>
+            <li><strong>定位粗放</strong>：按防区整段报警（动辄数百米），无法精确到具体几米点位，夜间复核效率低；</li>
+            <li><strong>室外易损</strong>：有源前端怕雷击、怕强电磁干扰，十年以上老旧线缆老化严重、备件停产。</li>
+          </ul>
+        </div>
+        <div class="box">
+          <div class="box-h">本方案核心替代价值</div>
+          <ul class="clean">
+            <li><strong>高保真识别人越界</strong>：基于光栅阵列传感区分攀爬、剪网、翻越与环境微扰，把误报压降至可控区间；</li>
+            <li><strong>长距离无源挂网</strong>：户外全程仅敷设铠装光缆（无源免供电、抗雷击），支持在既有防护栏网直接挂网改造；</li>
+            <li><strong>光视融合接入指控大厅</strong>：报警米数坐标直接联动既有监控球机抓拍复核，也可与机场鸟防、反无系统共平台接入。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">
+        <span>二、核心技术指标与部署形态</span>
+        <span class="sec-tag">可用于前期方案交流与预算参数参考</span>
+      </div>
+      <table class="spec">
+        <tr>
+          <th>传感光缆规格</th>
+          <td>铠装探测光缆（外径 ≥12mm，光栅间距 ≤10m），工作温度 <strong>-40℃ ～ +85℃</strong>，耐日晒、耐雨雪、防鼠咬与强电磁干扰。</td>
+        </tr>
+        <tr>
+          <th>解调主机能力</th>
+          <td>提供 1 / 2 / 3 / 4 通道规格，<strong>单通道覆盖 50km</strong>，整机典型功耗 50W（最大 80W），机房集中部署，户外零供电。</td>
+        </tr>
+        <tr>
+          <th>抗误报与融合架构</th>
+          <td>支持<strong>“围栏挂网”</strong>或<strong>“挂网+埋地双缆联合”</strong>部署（综合误报率 0.01%）；支持以报警坐标触发既有摄像头联动弹窗，复用客户原有视频资产。</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">
+        <span>三、标杆投运实绩与三步推进路径</span>
+        <span class="sec-tag">适配机场/政企长周期招采节奏</span>
+      </div>
+      <div class="box" style="margin-bottom: 8px;">
+        <p><strong>已验证行业实绩：</strong>完成<strong>鄂州花湖机场 1 年长期评测验证</strong>（全天候运行监测与算法迭代）；累计在<strong>中韩石化、日照港油库、扬子石化、襄阳高铁、武汉/宁波/温州/台州/太原地铁、白鹤滩/长龙山水电站</strong>等 <strong>21+</strong> 高安全等级单位投运。</p>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-no">STEP 01 · 先比测验证</div>
+          <div class="step-h">选 1 段高误报围界测试</div>
+          <div class="step-p">选取数百米～1 公里痛点防区挂网对比，采集本地环境样本调优，用真实低误报数据说话。</div>
+        </div>
+        <div class="step-card">
+          <div class="step-no">STEP 02 · 再写入预算</div>
+          <div class="step-h">固化技术参数与概算</div>
+          <div class="step-p">输出可进招标文件的光缆/主机参数表与改造概算口径，配合业主完成年度预算立项。</div>
+        </div>
+        <div class="step-card">
+          <div class="step-no">STEP 03 · 整场站交付</div>
+          <div class="step-h">替换老缆并接入指控大厅</div>
+          <div class="step-p">按标段正式供货施工，与既有视频监控、鸟防/反无系统打通联动，长期稳定运维。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>定位说明：本方案聚焦周界感知替代与光视协同，可按项目需要与既有安防平台/鸟防反无系统联合交付。</span>
+      <span>大湾区AI产品中心 · 产品资料 V1.0</span>
+    </div>
+  </div>
+</body>
+</html>
